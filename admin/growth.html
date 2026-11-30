@@ -181,17 +181,17 @@
           <button type="button" class="m-btn accent" onclick="grRefresh()">Refresh <span class="ref-cost-badge ref-cost-medium">Apps-first · PB</span></button>
         </div>
         <p class="section-explainer" style="margin-top:0.35rem">
-          Two sequential windowed pulls (site then <code>app:</code>). All time = last 90 days. Prefer Today.
-          Wake first if Refresh 404s.
+          Two sequential pulls (site window, then <code>app:</code> with a 31-day lookback for retention eligibility).
+          All time = last 90 days. Prefer Today. Wake first if Refresh 404s.
         </p>
         <div class="ref-status" id="grStatus">Sign in · no auto-load · Wake / Refresh when the DB is quiet (apps share it).</div>
         <div id="grBody"></div>
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130-r9"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130-r9"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130-r9"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -553,9 +553,6 @@
       const trial = grUniqueSessions(byKind.trial);
       const value = grUniqueSessions(byKind.value);
       const paying = grUniqueSessions(byKind.paying);
-      const d1 = grUniqueSessions(byKind.d1);
-      const d7 = grUniqueSessions(byKind.d7);
-      const d30 = grUniqueSessions(byKind.d30);
 
       const steps = [
         { key: "land", label: "Site landings", n: land, hint: "Unique sessions with a human pageview" },
@@ -647,12 +644,69 @@
         worst,
         channels,
         campaigns,
-        retention: { d1, d7, d30 },
+        // Retention filled by grAttachRetention (needs lookback opens + window returns).
+        retention: null,
+        byKind,
         opensByApp,
         installRefs,
         land,
         open,
       };
+    }
+
+    /** Earliest app_opened day (ET) per device/session — lookback rows required. */
+    function grFirstOpenByDevice(appRows) {
+      const map = new Map();
+      for (const r of appRows) {
+        const parsed = grParseApp(r);
+        if (!parsed || !grEventMatch(parsed.event, "open")) continue;
+        const sid = r.session_id || r.id;
+        if (!sid) continue;
+        const day = grDayKeyEt(r.created);
+        if (!day) continue;
+        if (!map.has(sid) || day < map.get(sid)) map.set(sid, day);
+      }
+      return map;
+    }
+
+    /**
+     * Retention: count return_day_* / session_day_* events in the UI window.
+     * Eligible = devices whose first app_opened in the lookback is ≥ N days before window end.
+     * Display "too early to read" when eligible===0 and returns===0 — never bare 0 for that case.
+     */
+    function grAttachRetention(m, appRowsLookback, win) {
+      const firstOpens = grFirstOpenByDevice(appRowsLookback);
+      let oldestCohort = null;
+      for (const day of firstOpens.values()) {
+        if (!oldestCohort || day < oldestCohort) oldestCohort = day;
+      }
+      function milestone(dayN, returnRows) {
+        const returned = grUniqueSessions(returnRows);
+        const cutoff = grAddDays(win.to, -dayN);
+        let eligible = 0;
+        for (const firstDay of firstOpens.values()) {
+          if (firstDay <= cutoff) eligible++;
+        }
+        const tooEarly = returned === 0 && eligible === 0;
+        return {
+          dayN,
+          n: returned,
+          eligible,
+          cutoff,
+          tooEarly,
+          // Bare "0" only when we have an eligible cohort and nobody returned.
+          display: tooEarly ? "too early to read" : String(returned),
+        };
+      }
+      const byKind = m.byKind || { d1: [], d7: [], d30: [] };
+      m.retention = {
+        d1: milestone(1, byKind.d1),
+        d7: milestone(7, byKind.d7),
+        d30: milestone(30, byKind.d30),
+        oldestCohort,
+        devicesWithOpen: firstOpens.size,
+      };
+      return m;
     }
 
     function grTrendChip(label, cur, prev) {
@@ -778,16 +832,35 @@
 
       const siteCur = (cache.site || []).filter((r) => grInWindow(r, win));
       const appCur = (cache.app || []).filter((r) => grInWindow(r, win));
+      // Lookback opens (up to 31d before window) stay in cache.app for eligibility.
+      const lookbackFrom = grAddDays(win.from, -31);
+      const appLookback = (cache.app || []).filter((r) => {
+        const day = grDayKeyEt(r.created);
+        if (!day) return false;
+        if (day < lookbackFrom) return false;
+        if (win.to && day > win.to) return false;
+        return true;
+      });
       const { site, apps } = grFilterPlat(siteCur, appCur);
-      const m = grMetrics(site, apps);
+      const lookFiltered = grFilterPlat([], appLookback);
+      const m = grAttachRetention(grMetrics(site, apps), lookFiltered.apps, win);
       const checkout = grCheckoutHealth(apps);
 
       let prevM = null;
       if (prevWin) {
         const sitePrev = (cache.site || []).filter((r) => grInWindow(r, prevWin));
         const appPrev = (cache.app || []).filter((r) => grInWindow(r, prevWin));
+        const prevLookFrom = grAddDays(prevWin.from, -31);
+        const appPrevLook = (cache.app || []).filter((r) => {
+          const day = grDayKeyEt(r.created);
+          if (!day) return false;
+          if (day < prevLookFrom) return false;
+          if (prevWin.to && day > prevWin.to) return false;
+          return true;
+        });
         const filtered = grFilterPlat(sitePrev, appPrev);
-        prevM = grMetrics(filtered.site, filtered.apps);
+        const prevLook = grFilterPlat([], appPrevLook);
+        prevM = grAttachRetention(grMetrics(filtered.site, filtered.apps), prevLook.apps, prevWin);
       }
 
       let verdictCls = "muted";
@@ -825,13 +898,20 @@
         </div>
         <div class="gr-card">
           <h3>Retention (came back)</h3>
-          <p class="sub">Unique devices that fired return_day / session_day milestones in this window.</p>
+          <p class="sub">
+            Unique devices that fired <code>return_day_*</code> / <code>session_day_*_return</code> in this window
+            (from <code>_site_visits</code> <code>app:</code> rows). Eligible = devices with a first
+            <code>app_opened</code> in the 31-day lookback that is at least N days before the window end.
+            “too early to read” = no eligible cohort yet — not a measured zero.
+            Oldest first-open in lookback: <strong>${m.retention.oldestCohort ? grEsc(grFmtDay(m.retention.oldestCohort)) : "none"}</strong>
+            · devices with open: <strong>${m.retention.devicesWithOpen}</strong>.
+          </p>
           <table class="gr-table">
-            <thead><tr><th>Milestone</th><th class="num">People</th></tr></thead>
+            <thead><tr><th>Milestone</th><th class="num">Returned</th><th class="num">Eligible</th></tr></thead>
             <tbody>
-              <tr><td>Day 1 return</td><td class="num">${m.retention.d1}</td></tr>
-              <tr><td>Day 7 return</td><td class="num">${m.retention.d7}</td></tr>
-              <tr><td>Day 30 return</td><td class="num">${m.retention.d30}</td></tr>
+              <tr><td>Day 1 return</td><td class="num">${grEsc(m.retention.d1.display)}</td><td class="num">${m.retention.d1.eligible}</td></tr>
+              <tr><td>Day 7 return</td><td class="num">${grEsc(m.retention.d7.display)}</td><td class="num">${m.retention.d7.eligible}</td></tr>
+              <tr><td>Day 30 return</td><td class="num">${grEsc(m.retention.d30.display)}</td><td class="num">${m.retention.d30.eligible}</td></tr>
             </tbody>
           </table>
         </div>
@@ -877,7 +957,9 @@
       if (prev && prev.from) from = prev.from;
       const start = grAddDays(from, -1);
       const end = grAddDays(to, 2);
-      return { start, end };
+      // App pull includes 31d before the UI window so Day 7/30 eligibility is computable.
+      const appStart = grAddDays(from, -32);
+      return { start, end, appStart };
     }
 
     async function grWakeDb() {
@@ -947,16 +1029,22 @@
           document.getElementById("pulse").classList.add("stale");
           return;
         }
-        const { start, end } = grDatePad();
+        const { start, end, appStart } = grDatePad();
         const dateBit =
           'created >= "' + start + ' 00:00:00.000Z" && created < "' + end + ' 00:00:00.000Z"';
+        const appDateBit =
+          'created >= "' +
+          appStart +
+          ' 00:00:00.000Z" && created < "' +
+          end +
+          ' 00:00:00.000Z"';
         const fields = "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent";
         // Sequential — never double-load PocketHost in parallel with itself.
         status.textContent = "Pulling site rows…";
         const site = await listAllRecords("_site_visits", 'page !~ "app:" && ' + dateBit, fields);
         await new Promise((r) => setTimeout(r, 600));
-        status.textContent = "Pulling app rows…";
-        const app = await listAllRecords("_site_visits", 'page ~ "app:" && ' + dateBit, fields);
+        status.textContent = "Pulling app rows (window + 31d retention lookback)…";
+        const app = await listAllRecords("_site_visits", 'page ~ "app:" && ' + appDateBit, fields);
         grCache = { site, app };
         grRender(grCache);
       } catch (e) {
