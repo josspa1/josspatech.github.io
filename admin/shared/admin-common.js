@@ -271,7 +271,37 @@
   function persistWmCache() { adminCacheWrite("wm", wmCache); }
   function persistOcrQuotaCache() { adminCacheWrite("ocr", ocrQuotaCache); }
 
-  let   token  = sessionStorage.getItem("pbj_dash_token") || null;
+  // Shared across every /admin/ page on this origin (and /stocks/).
+  // localStorage — not sessionStorage — so one sign-in covers all pages
+  // in the same browser until expiry or Sign out. Key name kept for
+  // compatibility with older sessionStorage copies (migrated on read).
+  const ADMIN_AUTH_TOKEN_KEY = "pbj_dash_token";
+
+  function adminAuthReadToken() {
+    try {
+      let t = localStorage.getItem(ADMIN_AUTH_TOKEN_KEY);
+      if (!t) {
+        t = sessionStorage.getItem(ADMIN_AUTH_TOKEN_KEY);
+        if (t) {
+          localStorage.setItem(ADMIN_AUTH_TOKEN_KEY, t);
+          sessionStorage.removeItem(ADMIN_AUTH_TOKEN_KEY);
+        }
+      }
+      return t || null;
+    } catch {
+      return null;
+    }
+  }
+
+  function adminAuthWriteToken(t) {
+    try {
+      if (t) localStorage.setItem(ADMIN_AUTH_TOKEN_KEY, t);
+      else localStorage.removeItem(ADMIN_AUTH_TOKEN_KEY);
+      sessionStorage.removeItem(ADMIN_AUTH_TOKEN_KEY);
+    } catch { /* private mode / quota */ }
+  }
+
+  let   token  = adminAuthReadToken();
   let   tick   = null;
   let   intervalSec = 0;  // PocketBase grid — manual by default (auto uses PB /api only, not Worker KV)
   let   logTailTick = null;
@@ -292,6 +322,43 @@
   }
 
   // ─── Auth ──────────────────────────────────────────────
+  /**
+   * Validate a stored superuser token against PocketBase before showing data.
+   * Returns true when the token is good (or only the network/host is down —
+   * keep the session so a hibernating PocketHost does not force re-login).
+   * Returns false only for missing / definitively rejected tokens.
+   */
+  async function adminAuthValidateToken(tok) {
+    if (!tok) return false;
+    try {
+      let res = await timedFetch(`${PB_URL}/api/collections/_superusers/auth-refresh`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${tok}` },
+      });
+      if (res.status === 404) {
+        res = await timedFetch(`${PB_URL}/api/admins/auth-refresh`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${tok}` },
+        });
+      }
+      if (res.ok) {
+        try {
+          const data = await res.json();
+          if (data && data.token) {
+            token = data.token;
+            adminAuthWriteToken(token);
+          }
+        } catch { /* keep existing token */ }
+        return true;
+      }
+      if (res.status === 401 || res.status === 403) return false;
+      // 503 / rate limit / unexpected — keep stored token; page can Wake.
+      return true;
+    } catch {
+      return true;
+    }
+  }
+
   async function wakePocketBase(statusEl) {
     const set = (t) => {
       if (statusEl) {
@@ -353,7 +420,7 @@
       }
       const data = await res.json();
       token = data.token;
-      sessionStorage.setItem("pbj_dash_token", token);
+      adminAuthWriteToken(token);
       showDashboard();
     } catch (e) {
       const msg = String(e && e.message ? e.message : e);
@@ -376,7 +443,7 @@
   }
 
   function doLogout() {
-    sessionStorage.removeItem("pbj_dash_token");
+    adminAuthWriteToken(null);
     token = null;
     if (tick) clearInterval(tick);
     document.getElementById("dashboard").style.display = "none";

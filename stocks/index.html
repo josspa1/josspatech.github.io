@@ -205,7 +205,10 @@
         }
         if (!res.ok) throw new Error("Auth failed (" + res.status + ")");
         const data = await res.json();
-        sessionStorage.setItem("pbj_dash_token", data.token);
+        try {
+          localStorage.setItem("pbj_dash_token", data.token);
+          sessionStorage.removeItem("pbj_dash_token");
+        } catch (_) { /* private mode */ }
         showDash();
       } catch (e) {
         err.textContent = e.message || "Login failed.";
@@ -214,7 +217,10 @@
     }
 
     function doLogout() {
-      sessionStorage.removeItem("pbj_dash_token");
+      try {
+        localStorage.removeItem("pbj_dash_token");
+        sessionStorage.removeItem("pbj_dash_token");
+      } catch (_) { /* private mode */ }
       document.getElementById("dashboard").style.display = "none";
       document.getElementById("login").style.display = "block";
     }
@@ -682,7 +688,20 @@
     document.getElementById("watchInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") document.getElementById("watchAdd").click();
     });
-    if (sessionStorage.getItem("pbj_dash_token")) showDash();
+    (function bootAuth() {
+      let t = null;
+      try {
+        t = localStorage.getItem("pbj_dash_token");
+        if (!t) {
+          t = sessionStorage.getItem("pbj_dash_token");
+          if (t) {
+            localStorage.setItem("pbj_dash_token", t);
+            sessionStorage.removeItem("pbj_dash_token");
+          }
+        }
+      } catch (_) { /* private mode */ }
+      if (t) showDash();
+    })();
   </script>
 </body>
 </html>

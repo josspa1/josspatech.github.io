@@ -5246,11 +5246,22 @@ function wmOpenCostChart(chartId) {
     injectAdminNav();
     wireLoginEnterKey();
 
-    if (token) {
-      showDashboard();
-    } else {
-      document.getElementById("login").style.display = "block";
-    }
+    const loginEl = document.getElementById("login");
+    const boot = async () => {
+      if (!token) {
+        if (loginEl) loginEl.style.display = "block";
+        return;
+      }
+      const ok = await adminAuthValidateToken(token);
+      if (ok) {
+        showDashboard();
+      } else {
+        adminAuthWriteToken(null);
+        token = null;
+        if (loginEl) loginEl.style.display = "block";
+      }
+    };
+    boot();
   });
 
   /* ─── Hub: refresh all workers Light + static JSON panels ─── */
