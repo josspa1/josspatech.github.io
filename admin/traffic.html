@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>JosspaTech — Website</title>
-  <link rel="stylesheet" href="shared/admin.css">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130">
   <script>window.ADMIN_PAGE = "traffic";</script>
+  <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
   <style>
     /* Same Mixpanel pattern as Funnels/Screens — website acquisition. */
     #dashboard main.page-main {
@@ -239,9 +240,9 @@
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-common.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-app.js?v=auth-share-337c630b"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
   <script>
     let trRange = "today";
     let trPlat = "all";
@@ -1440,6 +1441,8 @@
       return `${trHead(s, prev, title)}${trPanelDetail(s, "")}`;
     }
 
+    let trDataLoaded = false; // true after any successful Fill / cache hit with rows or empty span marked
+
     function trRender(rows) {
       const todayKey = trTodayKey();
       const win = trActiveWindow(todayKey);
@@ -1448,6 +1451,16 @@
       document.getElementById("trWindow").innerHTML = prevWin
         ? `Window: <strong>${win.label}</strong> <span>· vs previous ${prevWin.label}</span>`
         : `Window: <strong>${win.label}</strong> <span>(America/New_York days)</span>`;
+
+      if (!trDataLoaded && !(rows && rows.length) && trDayBuckets.size === 0) {
+        document.getElementById("trBody").innerHTML =
+          `<div class="tr-summary" role="status"><strong>No data loaded</strong> — click <em>Fill missing</em> when PocketBase is quiet (apps share it). Zeros are not shown until a fill runs.</div>`;
+        document.getElementById("trStatus").textContent =
+          "No data loaded · click Fill missing (Today / 7 days / 30 days run without a confirm dialog)";
+        document.getElementById("pulse").classList.add("stale");
+        trSyncOlderBtn();
+        return;
+      }
 
       const scoped = trFilterDevice(trFilterWindow(rows, win));
       const stats = trStats(scoped);
@@ -1470,10 +1483,11 @@
 
       document.getElementById("trBody").innerHTML = body;
       const rowNote = ` · ${rows.length} rows · ${trDayBuckets.size} days in tab`;
+      const asOf = new Date().toLocaleString();
       document.getElementById("trStatus").textContent =
-        `${win.label}${trPlat !== "all" ? " · " + trPlat : ""}: ${stats.landed} landed · ${stats.clicked} store · ${stats.lost} lost${rowNote} · ${new Date().toLocaleTimeString()}`;
+        `${win.label}${trPlat !== "all" ? " · " + trPlat : ""}: ${stats.landed} landed · ${stats.clicked} store · ${stats.lost} lost${rowNote} · as of ${asOf}`;
       document.getElementById("pulse").classList.remove("stale");
-      document.getElementById("lastRefresh").textContent = `updated ${new Date().toLocaleTimeString()}`;
+      document.getElementById("lastRefresh").textContent = `Data as of ${asOf}`;
       trSyncOlderBtn();
     }
 
@@ -1722,7 +1736,11 @@
         ? trEachDay(span.from, span.to)
         : trDaysMissing(span.from, span.to);
       const dayCount = previewMissing.length;
+      // Confirm against the *UI* window length — not the ±1 pad day used for
+      // ET/UTC skew. (Pad made a 7-day Fill look like 8 days and trip confirm.)
+      const needDayCount = trEachDay(need.from, need.to).length;
       if (!force && !dayCount) {
+        trDataLoaded = true;
         trRebuildCache(need);
         trRender(trCacheRows);
         status.textContent =
@@ -1730,11 +1748,13 @@
         return;
       }
 
-      if (dayCount > 7 || force) {
+      // Today / 7d / 30d proceed without a blocking confirm (health gate still
+      // protects apps). Confirm only for Re-pull or History windows > 30 days.
+      if (force || needDayCount > 30) {
         const kind = force ? "RE-PULL (drops cache for this window)" : "Fill missing";
         if (
           !confirm(
-            `${kind}: ${dayCount} day(s) from PocketBase.\n\nApps (HHH / PBJ / CVC / Unscribe) use this same PocketHost. Wide pulls can starve them.\n\nContinue only if the DB feels healthy?`
+            `${kind}: ${dayCount} day(s) from PocketBase (${needDayCount}-day window).\n\nApps (HHH / PBJ / CVC / Unscribe) use this same PocketHost. Wide pulls can starve them.\n\nContinue only if the DB feels healthy?`
           )
         ) {
           status.textContent = "Cancelled — no PocketBase request. Apps untouched.";
@@ -1768,6 +1788,7 @@
 
         let missing = trDaysMissing(span.from, span.to);
         if (!missing.length) {
+          trDataLoaded = true;
           trRebuildCache(need);
           trRender(trCacheRows);
           status.textContent =
@@ -1800,6 +1821,7 @@
           if (trAbort && !rows.length) break;
           trIngestRows(rows, ch.days);
           loadedChunks += 1;
+          trDataLoaded = true;
           trRebuildCache(need);
           trRender(trCacheRows);
           if (i < chunks.length - 1 && !trAbort) await trSleep(TR_CHUNK_PAUSE_MS);
@@ -1849,6 +1871,8 @@
       trTo = document.getElementById("trTo").value;
       const social = document.getElementById("trSocial");
       if (social) social.value = localStorage.getItem("jt_social_notes") || "";
+      // Initial paint: honest empty state (not bare zeros).
+      trRender([]);
 
       document.getElementById("trRange").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-range]");

@@ -1111,18 +1111,19 @@
         const webPct = Math.min(100, (webBytes / WEB_LIMIT_BYTES) * 100);
         const webMb = (webBytes / (1024 * 1024)).toFixed(1);
         const webState = webPct > 85 ? "crit" : webPct > 60 ? "warn" : "ok";
+        const asOf = formatDataAsOf(githubCache.fetchedAt) || relTime(githubCache.pushedAt);
         parts.push(card(
-          "Website repo size",
-          "GitHub Pages serves josspatech.com from this repo — measured by GitHub.",
+          "Website repo size (GitHub API)",
+          "GitHub <code>size</code> for this git repo (history included) — not the published Pages bundle. One live figure on Flywheel.",
           `${webMb} MB`,
-          `~${webPct.toFixed(1)}% of GitHub Pages 1 GB soft cap · last push ${relTime(githubCache.pushedAt)}`,
+          `~${webPct.toFixed(1)}% of 1 GB Pages soft-cap reference · last push ${relTime(githubCache.pushedAt)} · as of ${asOf}`,
           webState
         ));
       } else {
         parts.push(card(
-          "Website repo size",
+          "Website repo size (GitHub API)",
           "GitHub Pages serves josspatech.com from this repo.",
-          "unknown",
+          "no data loaded",
           "Couldn't reach github.com (rate limit or offline)."
         ));
       }
@@ -1338,6 +1339,35 @@
     updatePageFreshness();
   }
 
+  function adminAuthEnsureLoadingEl() {
+    let el = document.getElementById("authLoading");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "authLoading";
+    el.className = "auth-loading";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML = "<p>Checking sign-in…</p>";
+    document.body.prepend(el);
+    return el;
+  }
+
+  function adminAuthShowLoading() {
+    document.documentElement.classList.add("admin-authing");
+    const loginEl = document.getElementById("login");
+    if (loginEl) loginEl.style.display = "none";
+    const dash = document.getElementById("dashboard");
+    if (dash) dash.style.display = "none";
+    const el = adminAuthEnsureLoadingEl();
+    el.style.display = "block";
+  }
+
+  function adminAuthHideLoading() {
+    document.documentElement.classList.remove("admin-authing");
+    const el = document.getElementById("authLoading");
+    if (el) el.style.display = "none";
+  }
+
   // Shared auth boot — lives here (not admin-app.js) so every admin page
   // restores the localStorage session even if admin-app.js throws mid-load.
   function adminAuthBoot() {
@@ -1347,10 +1377,14 @@
     const run = async () => {
       token = adminAuthReadToken();
       if (!token) {
+        adminAuthHideLoading();
         if (loginEl) loginEl.style.display = "block";
         return;
       }
+      // Never flash the login form while validating a stored token.
+      adminAuthShowLoading();
       const ok = await adminAuthValidateToken(token);
+      adminAuthHideLoading();
       if (ok) {
         showDashboard();
       } else {
@@ -1361,6 +1395,14 @@
     };
     run();
   }
+
+  // Earliest paint: if a token exists, hide login before first paint of the form.
+  try {
+    if (adminAuthReadToken()) {
+      document.documentElement.classList.add("admin-authing");
+      adminAuthEnsureLoadingEl();
+    }
+  } catch (_) { /* private mode */ }
 
   if (document.readyState === "loading") {
     window.addEventListener("DOMContentLoaded", adminAuthBoot);

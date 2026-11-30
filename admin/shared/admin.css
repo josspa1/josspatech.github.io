@@ -33,6 +33,22 @@
     }
     a { color: var(--primary); text-decoration: none; }
 
+    /* While a stored token is validating — never flash the login form. */
+    html.admin-authing #login { display: none !important; }
+    .auth-loading {
+      display: none;
+      max-width: 420px;
+      margin: 12vh auto;
+      padding: 28px 32px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    html.admin-authing .auth-loading { display: block; }
+
     /* ─── Login ─────────────────────────────────────────────── */
     #login {
       max-width: 420px;
@@ -956,6 +972,18 @@
     .cron-card.yellow { border-left: 4px solid var(--warning); }
     .cron-card.red    { border-left: 4px solid var(--danger); }
     .cron-card.unknown{ border-left: 4px solid var(--text-muted); }
+    .cron-card.setup  { border-left: 4px solid var(--primary); background: var(--primary-soft, #EEF5FB); }
+    .hub-setup {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
     .cron-name { font-weight: 700; color: var(--primary); flex: 1; }
     .cron-last { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
 

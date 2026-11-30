@@ -8,8 +8,9 @@
   <meta name="bingbot"               content="noindex, nofollow, noarchive">
   <meta name="referrer"              content="no-referrer">
   <title>JosspaTech — Flywheel Operations</title>
-  <link rel="stylesheet" href="shared/admin.css">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130">
   <script>window.ADMIN_PAGE = "flywheel";</script>
+  <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -443,16 +444,6 @@
       </div>
 
       <div class="m-group">
-        <div class="m-group-title">GitHub repo size (static)</div>
-        <div class="m-desc">
-          Browser cannot call GitHub API without a token. Pack sizes come from
-          <code>shared/github-usage.json</code> — refresh with
-          <code>scripts/update-github-usage.ps1</code> (<code>git count-objects -vH</code> on each repo).
-        </div>
-        <div id="flywheelGithubUsage" class="infra-panel infra-panel--inline"></div>
-      </div>
-
-      <div class="m-group">
         <div class="m-group-title">Reports</div>
         <div class="m-desc">
           Quick canned reports. Each produces a downloadable file you can mail to yourself or check in.
@@ -646,8 +637,10 @@ powershell -ExecutionPolicy Bypass -File deploy_everything.ps1</pre>
 
         <h3>If something breaks</h3>
         <ul>
-          <li><strong>Dashboard shows "Last aggregation: never"</strong> — hooks aren't deployed. Run
-          <code>deploy_everything.ps1</code>.</li>
+          <li><strong>Dashboard shows "Last aggregation: never" / no <code>_cron_heartbeat</code></strong> —
+          bank-corrections aggregator is separate and already live; the flywheel heartbeat jobs
+          (<code>aggregate_submissions</code> / retention / anomaly) were never shipped. Creating the
+          collection alone does not light this up.</li>
           <li><strong>Queue card turns red (&gt;500)</strong> — aggregation isn't keeping up. Click
           <em>Run aggregation now</em> in the Force-run section.</li>
           <li><strong>Force-run buttons return 404</strong> — <code>ops_routes.pb.js</code> didn't
@@ -666,8 +659,8 @@ powershell -ExecutionPolicy Bypass -File deploy_everything.ps1</pre>
     </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-common.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-app.js?v=auth-share-337c630b"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
 </body>
 </html>

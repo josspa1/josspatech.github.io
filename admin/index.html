@@ -8,8 +8,9 @@
   <meta name="bingbot"               content="noindex, nofollow, noarchive">
   <meta name="referrer"              content="no-referrer">
   <title>JosspaTech — Control Center</title>
-  <link rel="stylesheet" href="shared/admin.css">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130">
   <script>window.ADMIN_PAGE = "hub";</script>
+  <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -139,14 +140,15 @@
           <p>PBJ OCR quota, Teller bank-sync, OpenCellID daily caps.</p>
         </a>
       </div>
+      <div id="hubKeySetup" class="hub-setup" hidden></div>
       <div class="hub-status" id="hubBriefStatus">
         <p class="section-explainer" style="margin-bottom:8px;">Brief status (health ping only — no KV reads on load).</p>
         <div id="hubStatusLines">Sign in to see ops summary.</div>
       </div>
     </section>
   </div>
-  <script src="shared/admin-nav.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-common.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-app.js?v=auth-share-337c630b"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
 </body>
 </html>

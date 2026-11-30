@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>JosspaTech — Growth</title>
-  <link rel="stylesheet" href="shared/admin.css">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130">
   <script>window.ADMIN_PAGE = "growth";</script>
+  <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
   <style>
     #dashboard main.page-main {
       display: block !important;
@@ -188,9 +189,9 @@
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-common.js?v=auth-share-337c630b"></script>
-  <script src="shared/admin-app.js?v=auth-share-337c630b"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -279,7 +280,10 @@
     }
     function grPct(n, d) {
       if (!d) return "—";
-      return ((100 * n) / d).toFixed(0) + "%";
+      // Step-to-step / rate copy must never read above 100%.
+      const raw = (100 * n) / d;
+      const capped = Math.min(100, Math.max(0, raw));
+      return capped.toFixed(0) + "%";
     }
     function grEsc(s) {
       return String(s || "")
@@ -554,8 +558,8 @@
       const d30 = grUniqueSessions(byKind.d30);
 
       const steps = [
-        { key: "land", label: "Site landings", n: land, hint: "Human pageviews (sessions)" },
-        { key: "taps", label: "Store badge taps", n: taps, hint: "Play / App Store clicks" },
+        { key: "land", label: "Site landings", n: land, hint: "Unique sessions with a human pageview" },
+        { key: "taps", label: "Store badge taps", n: taps, hint: "Unique sessions with a store badge click" },
         { key: "open", label: "App opens", n: open, hint: "app_opened_*" },
         { key: "trial", label: "Trials started", n: trial, hint: "Phone or store trial_started_*" },
         { key: "value", label: "Core value", n: value, hint: "Identify finished / import success" },
@@ -583,22 +587,24 @@
         }
       }
 
-      // Channel: site landings + store taps
+      // Channel: unique sessions (same definition as headline "Site landings")
       const chLand = new Map();
       const chTap = new Map();
       for (const r of pageviews) {
         const c = grNormSource(r);
-        chLand.set(c, (chLand.get(c) || 0) + 1);
+        if (!chLand.has(c)) chLand.set(c, new Set());
+        chLand.get(c).add(r.session_id || r.id);
       }
       for (const r of outbound) {
         const c = grNormSource(r);
-        chTap.set(c, (chTap.get(c) || 0) + 1);
+        if (!chTap.has(c)) chTap.set(c, new Set());
+        chTap.get(c).add(r.session_id || r.id);
       }
       const channels = [...new Set([...chLand.keys(), ...chTap.keys()])]
         .map((label) => {
-          const L = chLand.get(label) || 0;
-          const T = chTap.get(label) || 0;
-          return { label, land: L, taps: T, rate: L ? T / L : 0 };
+          const L = (chLand.get(label) || new Set()).size;
+          const T = (chTap.get(label) || new Set()).size;
+          return { label, land: L, taps: T, rate: L ? Math.min(1, T / L) : 0 };
         })
         .sort((a, b) => b.land - a.land || b.taps - a.taps)
         .slice(0, 12);
@@ -607,17 +613,19 @@
       const campTap = new Map();
       for (const r of pageviews) {
         const c = grCampaignKey(r);
-        campLand.set(c, (campLand.get(c) || 0) + 1);
+        if (!campLand.has(c)) campLand.set(c, new Set());
+        campLand.get(c).add(r.session_id || r.id);
       }
       for (const r of outbound) {
         const c = grCampaignKey(r);
-        campTap.set(c, (campTap.get(c) || 0) + 1);
+        if (!campTap.has(c)) campTap.set(c, new Set());
+        campTap.get(c).add(r.session_id || r.id);
       }
       const campaigns = [...new Set([...campLand.keys(), ...campTap.keys()])]
         .map((label) => {
-          const L = campLand.get(label) || 0;
-          const T = campTap.get(label) || 0;
-          return { label, land: L, taps: T, rate: L ? T / L : 0 };
+          const L = (campLand.get(label) || new Set()).size;
+          const T = (campTap.get(label) || new Set()).size;
+          return { label, land: L, taps: T, rate: L ? Math.min(1, T / L) : 0 };
         })
         .sort((a, b) => b.land - a.land || b.taps - a.taps)
         .slice(0, 12);
@@ -691,7 +699,7 @@
     function grChannelTable(rows, empty) {
       if (!rows.length) return `<p class="gr-empty">${grEsc(empty)}</p>`;
       return `<table class="gr-table">
-        <thead><tr><th>Source</th><th class="num">Landings</th><th class="num">Store taps</th><th class="num">Tap rate</th></tr></thead>
+        <thead><tr><th>Source</th><th class="num">Landings (sessions)</th><th class="num">Store taps (sessions)</th><th class="num">Tap rate</th></tr></thead>
         <tbody>${rows
           .map(
             (r) => `<tr>

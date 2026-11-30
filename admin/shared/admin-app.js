@@ -737,58 +737,58 @@ Generated ${new Date().toISOString()}.
     });
   }
 
-  /* ─── App Version Snapshot — manually maintained ─────────────
-     Update the rows when you ship. There's no free, auth-less
-     source of truth from Apple/Google for this; both stores
-     gate the relevant APIs behind App Store Connect Auth or Play
-     Console service-account keys. Keeping it manual is acceptable
-     because the act of submitting is already a manual gesture.
+  /* ─── App Version Snapshot — from shared/ship-versions.json ──
+     Listing IDs stay here (stable). Versions/as-of come from the
+     JSON so Flywheel and app pages cannot disagree.
      ──────────────────────────────────────────────────────────── */
-  const APP_VERSIONS = [
+  const APP_LISTING_META = [
     {
+      id: "pbj",
       app: "PocketBudJet (PBJ)",
-      ios:    { version: "1.0.0", build: "271", status: "testflight" },
-      android:{ version: "1.0.0", build: "271", status: "testflight" },
-      lastSubmitted: "2026-06-20",
       bundleId: "com.josspatech.pocketbudjet",
       appStoreId: "6761077263",
-      notes: "Build 271 — closed testing (alpha), 15-Day trial, shopping intelligence, Web Companion, SCHEMA v78+"
     },
     {
+      id: "hhh",
       app: "Handy Horology Helper (HHH)",
-      ios:    { version: null,   build: null,  status: "notship" },
-      android:{ version: null,   build: null,  status: "notship" },
-      lastSubmitted: null,
-      bundleId: "com.josspatech.handyhorology",   // Verify against actual bundle ID
+      bundleId: "com.josspatech.handyhorology",
       appStoreId: null,
-      notes: "AI calls migrated to Worker (Session 67). Awaiting first build."
     },
     {
+      id: "cvc",
       app: "Curator's Vault: Classics (CVC)",
-      ios:    { version: null,   build: null,  status: "notship" },
-      android:{ version: "1.0.4", build: "45", status: "open" },
-      lastSubmitted: "2026-07-30",
       bundleId: "com.josspatech.cts",
+      appStoreId: "6778571307",
+    },
+    {
+      id: "unscribe",
+      app: "Unscribe",
+      bundleId: "com.josspatech.unscribe",
       appStoreId: null,
-      notes: "Open testing (US) v1.0.4 (build 45). Crashlytics wired under Handy Horology Helper Firebase — needs next AAB ship for live metrics. iOS not shipped."
+    },
+    {
+      id: "pal",
+      app: "Pocket Allowance Ledger (PAL)",
+      bundleId: null,
+      appStoreId: null,
     },
   ];
 
-  function renderAppVersions() {
+  async function renderAppVersions() {
     const root = document.getElementById("appVersionsTable");
     if (!root) return;
+    if (!shipVersionsCache) {
+      shipVersionsCache = await adminLoadStaticJson("shared/ship-versions.json");
+    }
+    const fileAsOf = shipVersionsCache?.updatedAt || "—";
     const statusLabel = (s) => ({
       live: "Live", review: "In Review", rejected: "Rejected",
       notship: "Not Shipped", testflight: "TestFlight / Closed Testing",
       open: "Open Testing",
     }[s] || s);
-    const cell = (s) => s.version
-      ? `<span class="v-mono">${s.version} (${s.build})</span> <span class="v-status ${s.status}">${statusLabel(s.status)}</span>`
-      : `<span class="v-dim">—</span>`;
-    // Public-listings column — Play URL is constructible from the bundle ID
-    // (works the moment the listing goes live), so we link it any time the
-    // bundle ID is known. App Store URL needs the Apple-assigned numeric ID
-    // which is only known post-approval — placeholder dash until then.
+    const cell = (version, build, status) => version
+      ? `<span class="v-mono">${version}${build ? ` (${build})` : ""}</span> <span class="v-status ${status}">${statusLabel(status)}</span>`
+      : `<span class="v-dim">not shipped</span>`;
     const listings = (a) => {
       const playUrl = a.bundleId ? `https://play.google.com/store/apps/details?id=${a.bundleId}` : null;
       const appUrl  = a.appStoreId ? `https://apps.apple.com/us/app/id${a.appStoreId}` : null;
@@ -796,23 +796,38 @@ Generated ${new Date().toISOString()}.
       const android = playUrl ? `<a href="${playUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🤖 Play ↗</a>`     : `<span class="v-dim">🤖 —</span>`;
       return `<div style="display:flex; gap:10px; flex-direction:column; font-size:11px;">${ios}<br>${android}</div>`;
     };
+    const rows = APP_LISTING_META.map((meta) => {
+      const ship = shipVersionsCache?.apps?.[meta.id] || {};
+      const asOf = ship.asOf || ship.shippedAt || fileAsOf;
+      if (ship.notShipped || !ship.appVersion) {
+        return `
+            <tr>
+              <td class="v-app">${meta.app}</td>
+              <td colspan="2"><span class="v-dim">not shipped (private testing)</span></td>
+              <td class="v-mono">as of ${asOf}</td>
+              <td>${listings(meta)}</td>
+              <td style="color: var(--text-dim); font-size: 12px;">${ship.note || ""}</td>
+            </tr>`;
+      }
+      const ver = ship.appVersion;
+      const build = ship.appBuild || "";
+      return `
+            <tr>
+              <td class="v-app">${meta.app}</td>
+              <td>${cell(ver, build, "live")}</td>
+              <td>${cell(ver, build, "live")}</td>
+              <td class="v-mono">${ship.shippedAt || asOf}<div class="metric-hint">as of ${asOf}</div></td>
+              <td>${listings(meta)}</td>
+              <td style="color: var(--text-dim); font-size: 12px;">${ship.note || ""} · from ship-versions.json</td>
+            </tr>`;
+    }).join("");
     root.innerHTML = `
+      <p class="infra-panel-sub"><span class="static-json-badge">static JSON</span> · as of ${fileAsOf} · edit <code>admin/shared/ship-versions.json</code></p>
       <table>
         <thead><tr>
-          <th>App</th><th>iOS</th><th>Android</th><th>Last Submitted</th><th>Public Listings</th><th>Notes</th>
+          <th>App</th><th>iOS</th><th>Android</th><th>Shipped / as of</th><th>Public Listings</th><th>Notes</th>
         </tr></thead>
-        <tbody>
-          ${APP_VERSIONS.map(a => `
-            <tr>
-              <td class="v-app">${a.app}</td>
-              <td>${cell(a.ios)}</td>
-              <td>${cell(a.android)}</td>
-              <td class="v-mono">${a.lastSubmitted || '<span class="v-dim">—</span>'}</td>
-              <td>${listings(a)}</td>
-              <td style="color: var(--text-dim); font-size: 12px;">${a.notes}</td>
-            </tr>
-          `).join("")}
-        </tbody>
+        <tbody>${rows}</tbody>
       </table>`;
   }
 
@@ -1007,10 +1022,10 @@ Generated ${new Date().toISOString()}.
     const key = localStorage.getItem("pbj_shared_key") || "";
     if (!key) {
       root.innerHTML = `
-        <div class="cron-card unknown">
+        <div class="cron-card setup">
           <div>
-            <div class="cron-name">X-PBJ-Key not set in this browser</div>
-            <div class="cron-last">Log in through the existing dashboard auth flow so the shared key is stored; this panel uses the same key.</div>
+            <div class="cron-name">Setup · X-PBJ-Key not set in this browser</div>
+            <div class="cron-last">Use Workers → Set PBJ key (same as worker <code>PBJ_SHARED_KEY</code>). Lights up Teller / OCR / Stocks panels — not an outage.</div>
           </div>
         </div>`;
       return;
@@ -1263,10 +1278,10 @@ Generated ${new Date().toISOString()}.
     const key = localStorage.getItem("pbj_shared_key") || "";
     if (!key) {
       root.innerHTML = `
-        <div class="cron-card unknown">
+        <div class="cron-card setup">
           <div>
-            <div class="cron-name">X-PBJ-Key not set in this browser</div>
-            <div class="cron-last">Log in through the existing dashboard auth flow so the shared key is stored; this panel uses the same key.</div>
+            <div class="cron-name">Setup · X-PBJ-Key not set in this browser</div>
+            <div class="cron-last">Use Workers → Set PBJ key (same as worker <code>PBJ_SHARED_KEY</code>). Lights up OCR quota — not an outage.</div>
           </div>
         </div>`;
       return;
@@ -1343,10 +1358,10 @@ Generated ${new Date().toISOString()}.
     const key = localStorage.getItem("pbj_shared_key") || "";
     if (!key) {
       root.innerHTML = `
-        <div class="cron-card unknown">
+        <div class="cron-card setup">
           <div>
-            <div class="cron-name">X-PBJ-Key not set in this browser</div>
-            <div class="cron-last">Log in through the existing dashboard auth flow so the shared key is stored; this panel uses the same key.</div>
+            <div class="cron-name">Setup · X-PBJ-Key not set in this browser</div>
+            <div class="cron-last">Use Workers → Set PBJ key (same as worker <code>PBJ_SHARED_KEY</code>). Lights up OpenCellID / Stocks panels — not an outage.</div>
           </div>
         </div>`;
       return;
@@ -1478,8 +1493,8 @@ Generated ${new Date().toISOString()}.
       root.innerHTML = `
         <div class="cron-card unknown">
           <div>
-            <div class="cron-name"><code>_cron_heartbeat</code> not created yet — expected while <code>pb_hooks</code> isn't deployed</div>
-            <div class="cron-last">When ready: PocketBase admin → New collection → <code>_cron_heartbeat</code> with <code>name</code> (text) + <code>last_run</code> (date). Upload aggregation hooks to PocketHost.</div>
+            <div class="cron-name"><code>_cron_heartbeat</code> collection not created</div>
+            <div class="cron-last">Bank-corrections aggregator <em>is</em> deployed and does not write this collection. Heartbeat was planned for separate flywheel jobs (<code>aggregate_submissions</code> / <code>retention</code> / <code>anomaly_detection</code>) that were never shipped. Needs: PB collection <code>_cron_heartbeat</code> (fields <code>name</code> text + <code>last_run</code> date) plus those hooks — not a missing bank_corrections deploy.</div>
           </div>
         </div>`;
       return;
@@ -2387,7 +2402,13 @@ Generated ${new Date().toISOString()}.
   let wmActiveTab = localStorage.getItem("wm_active_tab") || "pbj";
 
   function wmGetUrl(app) {
-    return (localStorage.getItem(app.urlKey) || app.defaultUrl).replace(/\/$/, "");
+    let url = (localStorage.getItem(app.urlKey) || app.defaultUrl).replace(/\/$/, "");
+    // Heal stale/wrong PAL hostname (pal-identify-worker 404s; live worker is pal-worker).
+    if (app.id === "pal" && /pal-identify-worker/i.test(url)) {
+      try { localStorage.removeItem(app.urlKey); } catch (_) {}
+      url = app.defaultUrl.replace(/\/$/, "");
+    }
+    return url;
   }
 
   function wmSaveUrl(appId) {
@@ -2503,9 +2524,10 @@ Generated ${new Date().toISOString()}.
     return "var(--success)";
   }
 
-  function wmCardState(health, metrics) {
+  function wmCardState(health, metrics, app) {
     if (!health.ok) return "red";
-    if (health.gemini_configured === false) return "yellow";
+    // Usage-only workers (PAL) never expose gemini_configured — do not yellow them for it.
+    if (app?.statsKind !== "usage" && health.gemini_configured === false) return "yellow";
     if (metrics?.circuitBreaker) return "red";
     const pct = Math.max(metrics?.geminiPct || 0, metrics?.quotaPct || 0);
     if (pct >= 90) return "red";
@@ -3078,14 +3100,14 @@ function wmOpenCostChart(chartId) {
 
   function wmRenderDetailPanel(result) {
     const { app, health, stats, metrics } = result;
-    const cardState = wmCardState(health, metrics);
+    const cardState = wmCardState(health, metrics, app);
     const fetchedAt = formatDataAsOf(wmCache?.fetchedAt) || new Date().toLocaleTimeString();
     const url = wmGetUrl(app);
     const keySet = Boolean(wmGetKey(app, false));
 
     let statsBlock = "";
     if (!keySet) {
-      statsBlock = `<div class="cron-card unknown"><div><div class="cron-name">${app.authHeader} not set</div><div class="cron-last">Click "Set ${app.short} key" below or run a smoke test — you'll be prompted once.</div></div></div>`;
+      statsBlock = `<div class="cron-card setup"><div><div class="cron-name">Setup · ${app.authHeader} not set in this browser</div><div class="cron-last">Click <strong>Set ${app.short} key</strong> below (same secret as worker <code>${app.secretName}</code>). Lights up live stats on this page — not an outage.</div></div></div>`;
     } else if (stats.error === "auth") {
       statsBlock = `<div class="cron-card red"><div><div class="cron-name">Auth failed (401)</div><div class="cron-last">Key in this browser doesn't match ${app.secretName} on the worker.</div></div></div>`;
     } else if (stats.error && stats.error !== "skipped") {
@@ -3132,7 +3154,19 @@ function wmOpenCostChart(chartId) {
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:13px;margin-bottom:14px;">
           <div><span style="color:var(--text-muted);">Worker</span><br><strong>${health.ok ? "OK" : "Down / error"}</strong><div class="metric-hint">GET / returns JSON — false = DNS, deploy, or Worker error.</div></div>
-          <div><span style="color:var(--text-muted);">Gemini key</span><br><strong>${health.gemini_configured === false ? "Not configured" : health.gemini_configured === true ? "Configured" : "—"}</strong><div class="metric-hint">Worker secret GEMINI_API_KEY — required for receipt/PDF vision.</div></div>
+          <div><span style="color:var(--text-muted);">Gemini key</span><br><strong>${
+            app.statsKind === "usage"
+              ? "N/A (usage-only)"
+              : health.gemini_configured === false
+                ? "Not configured"
+                : health.gemini_configured === true
+                  ? "Configured"
+                  : "—"
+          }</strong><div class="metric-hint">${
+            app.statsKind === "usage"
+              ? "PAL worker has no identify/vision path — no GEMINI_API_KEY expected."
+              : "Worker secret GEMINI_API_KEY — required for receipt/PDF vision."
+          }</div></div>
           <div><span style="color:var(--text-muted);">Service</span><br><strong style="font-family:var(--mono);font-size:12px;">${health.service || "—"}</strong><div class="metric-hint">Worker self-identifies in health JSON.</div></div>
           <div><span style="color:var(--text-muted);">Health URL</span><br><a href="${url}/" target="_blank" rel="noopener">${url}/ ↗</a><div class="metric-hint">Public ping — no API key needed.</div></div>
         </div>
@@ -3232,7 +3266,7 @@ function wmOpenCostChart(chartId) {
         summaryEl.innerHTML = "";
       } else {
         summaryEl.innerHTML = results.map(r => {
-        const state = wmCardState(r.health, r.metrics);
+        const state = wmCardState(r.health, r.metrics, r.app);
         let costBlock;
         if (r.metrics && tier !== "light") {
           const chartId = `wm-${r.app.id}`;
@@ -4643,7 +4677,7 @@ function wmOpenCostChart(chartId) {
       } else if (r.status === 401 || r.status === 403) {
         infoIssues.push("PocketBase cron heartbeat — sign in again to read _cron_heartbeat (not a PocketBase outage).");
       } else if (r.status === 404) {
-        infoIssues.push("PocketBase aggregation cron — _cron_heartbeat not set up yet (pb_hooks not deployed). Expected; HHH/CVC unaffected.");
+        infoIssues.push("PocketBase _cron_heartbeat not set up (flywheel jobs never shipped; bank_corrections hook is separate and live). HHH/CVC unaffected.");
       }
     } catch {
       infoIssues.push("PocketBase cron heartbeat — could not poll (network or rate limit). Check /api/health or Cron Health panel.");
@@ -5281,7 +5315,26 @@ function wmOpenCostChart(chartId) {
     }
   }
 
-  let shipVersionsCache = null;
+  // Declared early so renderAppVersions / loadShipVersionStrip share one cache.
+  var shipVersionsCache = null;
+
+  /** Control Center: one neutral setup line when any worker key is unset. */
+  function renderHubKeySetupLine() {
+    const el = document.getElementById("hubKeySetup");
+    if (!el || typeof WORKER_APPS === "undefined") return;
+    const missing = WORKER_APPS.filter((a) => !wmGetKey(a, false));
+    if (!missing.length) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    const keys = missing.map((a) => a.authHeader).join(", ");
+    el.hidden = false;
+    el.innerHTML =
+      `<strong>Setup</strong> — missing worker keys in this browser: <code>${keys}</code>. ` +
+      `Setting them lights up Referrals, Creators, OCR, Stocks, and each app page’s live sections. ` +
+      `Use <a href="workers.html">Workers</a> → Set key (or the app page). Not an outage.`;
+  }
 
   async function loadShipVersionStrip() {
     const el = document.getElementById("shipVersionStrip");
@@ -5290,17 +5343,25 @@ function wmOpenCostChart(chartId) {
     if (!shipVersionsCache) {
       shipVersionsCache = await adminLoadStaticJson("shared/ship-versions.json");
     }
+    const fileAsOf = shipVersionsCache?.updatedAt || null;
     const app = shipVersionsCache?.apps?.[appId];
     if (!app) {
-      el.textContent = "Shipped: — (edit shared/ship-versions.json at ship time)";
+      el.innerHTML = `<span class="ship-version-label">Shipped:</span> not listed` +
+        (fileAsOf ? ` <span class="ship-version-meta">(file as of ${fileAsOf})</span>` : "") +
+        `<span class="static-json-badge">static JSON</span>`;
       return;
     }
-    const appPart = app.appVersion
-      ? `app ${app.appVersion}${app.appBuild ? ` build ${app.appBuild}` : ""}`
-      : "app not shipped";
+    const asOf = app.asOf || app.shippedAt || fileAsOf;
+    if (app.notShipped || !app.appVersion) {
+      el.innerHTML = `<span class="ship-version-label">Shipped:</span> not shipped (private testing)` +
+        (asOf ? ` <span class="ship-version-meta">· as of ${asOf}</span>` : "") +
+        `<span class="static-json-badge">static JSON</span>`;
+      return;
+    }
+    const appPart = `app ${app.appVersion}${app.appBuild ? ` build ${app.appBuild}` : ""}`;
     const workerPart = app.workerCommit ? `worker ${app.workerCommit}` : "worker —";
     el.innerHTML = `<span class="ship-version-label">Shipped:</span> ${appPart} · ${workerPart}` +
-      (app.shippedAt ? ` <span class="ship-version-meta">(${app.shippedAt})</span>` : "") +
+      (asOf ? ` <span class="ship-version-meta">· as of ${asOf}</span>` : "") +
       `<span class="static-json-badge">static JSON</span>`;
   }
 
@@ -5329,7 +5390,7 @@ function wmOpenCostChart(chartId) {
     if (!root) return;
     adminLoadStaticJson("shared/github-usage.json").then(data => {
       if (!data) {
-        root.innerHTML = '<p class="infra-panel-empty">github-usage.json not found</p>';
+        root.innerHTML = '<p class="infra-panel-empty">no data loaded — github-usage.json not found</p>';
         return;
       }
       const cap = 1024;
@@ -5342,16 +5403,16 @@ function wmOpenCostChart(chartId) {
         </tr>`).join("");
       root.innerHTML = `
         <h3>GitHub repo pack size</h3>
-        <p class="infra-panel-sub"><span class="static-json-badge">static JSON</span> · as of ${data.asOf || "—"} · no API token in browser</p>
+        <p class="infra-panel-sub"><span class="static-json-badge">static JSON</span> · as of ${data.asOf || "—"} · hub reference only</p>
         <div class="github-usage-bar" role="img" aria-label="Total ${data.totalMB} MB of ~1 GB soft cap">
           <div class="github-usage-bar-fill" style="width:${barW}%"></div>
         </div>
-        <div class="github-usage-total"><strong>${data.totalMB ?? "—"} MB</strong> total · ~${barW}% of 1 GB Pages soft cap</div>
+        <div class="github-usage-total"><strong>${data.totalMB ?? "—"} MB</strong> pack total · as of ${data.asOf || "—"}</div>
         <table class="infra-table">
           <thead><tr><th>Repo</th><th>Pack size</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="infra-panel-note">${data.note || "Run scripts/update-github-usage.ps1 to refresh."}</p>`;
+        <p class="infra-panel-note">Static pack sizes (not live). Flywheel Refresh grid shows the live GitHub API figure. ${data.note || ""}</p>`;
     });
   }
 
@@ -5359,7 +5420,7 @@ function wmOpenCostChart(chartId) {
     renderBackupStatusPanel("backupStatusPanel");
     renderBackupStatusPanel("flywheelBackupStatus");
     renderGithubUsagePanel("githubUsagePanel");
-    renderGithubUsagePanel("flywheelGithubUsage");
+    // Flywheel shows the live GitHub API repo-size card only (admin-common refresh).
   }
 
   function initAdminPage() {
@@ -5375,6 +5436,7 @@ function wmOpenCostChart(chartId) {
 
     if (page === "hub") {
       loadStaticInfraPanels();
+      renderHubKeySetupLine();
       updateOpsAlertBanner().catch(() => {});
       return;
     }
