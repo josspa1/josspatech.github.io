@@ -3392,8 +3392,10 @@ function wmOpenCostChart(chartId) {
   function refOnRangePresetChange() {
     const preset = document.getElementById("refRangePreset")?.value || "7";
     const showCustom = preset === "custom";
-    document.getElementById("refCustomFromWrap").style.display = showCustom ? "" : "none";
-    document.getElementById("refCustomToWrap").style.display = showCustom ? "" : "none";
+    const fromWrap = document.getElementById("refCustomFromWrap");
+    const toWrap = document.getElementById("refCustomToWrap");
+    if (fromWrap) fromWrap.style.display = showCustom ? "" : "none";
+    if (toWrap) toWrap.style.display = showCustom ? "" : "none";
   }
 
   function refSelectTab(tab) {
@@ -3401,9 +3403,11 @@ function wmOpenCostChart(chartId) {
     localStorage.setItem("ref_active_tab", tab);
     document.getElementById("refTabAll")?.classList.toggle("active", tab === "all");
     document.getElementById("refTabJj")?.classList.toggle("active", tab === "jj");
-    document.getElementById("refJjNote").hidden = tab !== "jj";
-    document.getElementById("refIncludeResourcesWrap").style.display = tab === "jj" ? "" : "none";
-    refRender();
+    const jjNote = document.getElementById("refJjNote");
+    if (jjNote) jjNote.hidden = tab !== "jj";
+    const resWrap = document.getElementById("refIncludeResourcesWrap");
+    if (resWrap) resWrap.style.display = tab === "jj" ? "" : "none";
+    if (document.getElementById("refRangePreset")) refRender();
   }
 
   function refRangeParams() {
@@ -3816,9 +3820,13 @@ function wmOpenCostChart(chartId) {
     w.document.close();
   }
 
-  document.getElementById("refIncludeResources")?.addEventListener("change", () => refRender());
-  refOnRangePresetChange();
-  refSelectTab(refActiveTab);
+  // Referrals-only top-level wiring. Must not run on other admin pages —
+  // a throw here aborts the rest of admin-app.js (including DOMContentLoaded boot).
+  if (document.getElementById("refRangePreset")) {
+    document.getElementById("refIncludeResources")?.addEventListener("change", () => refRender());
+    refOnRangePresetChange();
+    refSelectTab(refActiveTab);
+  }
 
   /* ─── Thresholds & Baselines — Joe ops reference tables ─── */
   const TB_TABS = [
@@ -5242,27 +5250,8 @@ function wmOpenCostChart(chartId) {
   // Auto-run once after the dashboard finishes loading. The existing
   // dashboard's grid renderer fires on login success — we hook off the
   // same window load to keep startup ordering predictable.
-  window.addEventListener("DOMContentLoaded", () => {
-    injectAdminNav();
-    wireLoginEnterKey();
-
-    const loginEl = document.getElementById("login");
-    const boot = async () => {
-      if (!token) {
-        if (loginEl) loginEl.style.display = "block";
-        return;
-      }
-      const ok = await adminAuthValidateToken(token);
-      if (ok) {
-        showDashboard();
-      } else {
-        adminAuthWriteToken(null);
-        token = null;
-        if (loginEl) loginEl.style.display = "block";
-      }
-    };
-    boot();
-  });
+  // Auth boot lives in admin-common.js so a later throw in this file cannot
+  // skip sign-in restore. Page-specific init still runs via initAdminPage().
 
   /* ─── Hub: refresh all workers Light + static JSON panels ─── */
   async function hubRefreshAllLight() {

@@ -1271,7 +1271,10 @@
     mCheckMaintenanceFlag().catch(() => {});
     injectDataFreshnessBar();
     injectStaleCacheBanner();
-    initAdminPage();
+    if (typeof initAdminPage === "function") {
+      try { initAdminPage(); }
+      catch (e) { console.warn("initAdminPage", e); }
+    }
     updatePageFreshness();
   }
 
@@ -1333,4 +1336,34 @@
     lines.push('Worker KV: manual refresh only · <a href="workers.html">Workers</a> · <a href="ocr-quota.html">OCR</a>');
     el.innerHTML = lines.join("<br>");
     updatePageFreshness();
+  }
+
+  // Shared auth boot — lives here (not admin-app.js) so every admin page
+  // restores the localStorage session even if admin-app.js throws mid-load.
+  function adminAuthBoot() {
+    if (typeof injectAdminNav === "function") injectAdminNav();
+    wireLoginEnterKey();
+    const loginEl = document.getElementById("login");
+    const run = async () => {
+      token = adminAuthReadToken();
+      if (!token) {
+        if (loginEl) loginEl.style.display = "block";
+        return;
+      }
+      const ok = await adminAuthValidateToken(token);
+      if (ok) {
+        showDashboard();
+      } else {
+        adminAuthWriteToken(null);
+        token = null;
+        if (loginEl) loginEl.style.display = "block";
+      }
+    };
+    run();
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", adminAuthBoot);
+  } else {
+    adminAuthBoot();
   }
