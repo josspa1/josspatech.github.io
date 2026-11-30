@@ -3887,6 +3887,7 @@ function wmOpenCostChart(chartId) {
           <div class="tb-sc-value">~$${s.mrr.toLocaleString("en-US", { maximumFractionDigits: 0 })}/mo net</div>
           <div class="tb-sc-sub">${s.note}</div>
         </div>`).join("");
+      }
     }
 
     const live = tbLiveUsage[tbActiveTab] || {};
@@ -5452,4 +5453,3 @@ function wmOpenCostChart(chartId) {
     }, 600);
     updatePageFreshness();
   }
-}
