@@ -198,17 +198,13 @@
         stops firing, crowd-data accumulates in the queue but never aggregates</strong> — the
         seed library stops growing, alias promotions stall, and the flywheel stalls.
         <br><br>
-        This card reads a heartbeat that the hook writes on every run. <strong style="color: var(--success);">Green</strong>
-        if the last run was within 90 minutes (cron is healthy). <strong style="color: var(--warning);">Yellow</strong>
-        90-180 min (might just be one missed cycle). <strong style="color: var(--danger);">Red</strong> if &gt;180 min
-        (cron is broken — investigate). <strong style="color: var(--text-muted);">Gray</strong> means the heartbeat
-        collection doesn't exist yet — create <code>_cron_heartbeat</code> in PocketBase admin
-        with fields <code>name</code> (text) and <code>last_run</code> (date), and the
-        aggregation hook will start writing to it on the next run.
+        This card was designed to read <code>_cron_heartbeat</code> rows written by flywheel
+        jobs (<code>aggregate_submissions</code> / retention / anomaly). <strong style="color: var(--text-muted);">Gray</strong>
+        means that collection/those jobs were never shipped — expected. The live
+        <code>bank_corrections_aggregator.pb.js</code> hook is separate and does not write this
+        heartbeat. Creating the collection alone will not light green until those jobs exist.
         <br><br>
-        <strong>PBJ only — not blocking HHH/CVC.</strong> This cron powers the crowd merchant
-        library for Pocket Budget Journal. The <code>pb_hooks</code> scripts in the PBJ repo are
-        not deployed to PocketHost yet, so gray/missing here is expected and not urgent.
+        <strong>PBJ flywheel housekeeping only — not blocking HHH/CVC.</strong>
         Quota alert emails come from the Cloudflare Worker cron instead (see
         <a href="#thresholdsBaselines">Thresholds &amp; Baselines</a>).
       </p>
