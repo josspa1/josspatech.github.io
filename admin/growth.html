@@ -177,6 +177,25 @@
             <button type="button" class="m-btn accent" onclick="rcRefresh()">Load RevenueCat</button>
           </div>
           <div id="rcBody"><p class="gr-rc-setup">Set the X-RC-Key to load.</p></div>
+          <h3 style="margin-top:18px">History (ours)</h3>
+          <p class="sub">PocketBase <code>money_events</code> copy from RevenueCat webhooks — labeled separately, never blended. RC stays the money arbiter.</p>
+          <div class="ref-actions" style="margin:0 0 10px">
+            <button type="button" class="m-btn" onclick="moneyRefresh()">Load our money history</button>
+          </div>
+          <div id="moneyBody"><p class="gr-empty">Click Load — needs money_events collection + rc-webhook.</p></div>
+        </div>
+        <div class="gr-card" id="cwPanel">
+          <h3>Clockworks two-way</h3>
+          <p class="sub">Inbound referrers / landings / offer page · outbound clicks to clockworks.com (utm_source=josspatech-app). From the same Growth site pull — no extra fetch.</p>
+          <div id="cwBody"><p class="gr-empty">Refresh Growth to populate from site rows.</p></div>
+        </div>
+        <div class="gr-card" id="ratingsPanel">
+          <h3>Store ratings</h3>
+          <p class="sub">Play | Apple side-by-side (never blended). Via store-ratings worker (daily cache).</p>
+          <div class="ref-actions" style="margin:0 0 10px">
+            <button type="button" class="m-btn" onclick="ratingsRefresh()">Load ratings</button>
+          </div>
+          <div id="ratingsBody"><p class="gr-empty">Waiting on store API keys in the worker.</p></div>
         </div>
         <div class="gr-range" id="grRange">
           <button type="button" data-range="today" class="active">Today</button>
@@ -346,6 +365,84 @@
         rcRender(rcCache);
       }
     }
+
+    async function moneyRefresh() {
+      const body = document.getElementById("moneyBody");
+      if (!body) return;
+      body.innerHTML = `<p class="gr-empty">Loading money_events…</p>`;
+      try {
+        const params = new URLSearchParams({
+          perPage: "100",
+          sort: "-event_created",
+          fields: "id,app,event_type,amount,currency,rc_event_id,event_created",
+        });
+        const res = await pbAuth(`/api/collections/money_events/records?${params}`);
+        if (!res.ok) {
+          body.innerHTML = `<p class="gr-empty">money_events unavailable (${res.status}). Create the collection + wire rc-webhook.</p>`;
+          return;
+        }
+        const data = await res.json();
+        const items = data.items || [];
+        if (!items.length) {
+          body.innerHTML = `<p class="gr-empty">0 money_events yet — webhook not receiving or no events.</p>`;
+          return;
+        }
+        body.innerHTML = `<table class="gr-table"><thead><tr><th>When</th><th>App</th><th>Type</th><th class="num">Amount</th><th>RC id</th></tr></thead><tbody>${items
+          .map((r) => {
+            const when = r.event_created
+              ? new Date(r.event_created).toLocaleString("en-US", { timeZone: "America/New_York" })
+              : "—";
+            return `<tr><td>${grEsc(when)}</td><td>${grEsc(r.app)}</td><td>${grEsc(r.event_type)}</td><td class="num">${grEsc(String(r.amount))} ${grEsc(r.currency || "")}</td><td><code>${grEsc(String(r.rc_event_id || "").slice(0, 16))}</code></td></tr>`;
+          })
+          .join("")}</tbody></table>`;
+      } catch (e) {
+        body.innerHTML = `<p class="gr-empty">Error: ${grEsc(e.message || e)}</p>`;
+      }
+    }
+
+    function grClockworksHtml(siteRows) {
+      const inboundRef = siteRows.filter((r) => /clockworks/i.test(String(r.referrer_host || "") + " " + String(r.referrer_raw || "")));
+      const landCw = siteRows.filter((r) => {
+        const p = String(r.page || "");
+        return /\/hhh\/clockworks|\/hhh\/get|\/cw(\/|$|\?)/i.test(p) && !grIsOutbound(r);
+      });
+      const outCw = siteRows.filter((r) => String(r.page || "").indexOf("outbound:clockworks") === 0);
+      const c2 = siteRows.filter((r) => /C2WK5R|c2wk5r/i.test(String(r.page || "") + " " + String(r.referrer_raw || "")));
+      return `<p><span class="gr-pill">Inbound ref ${grUniqueSessions(inboundRef)}</span>
+        <span class="gr-pill">Landings /hhh/clockworks|/hhh/get|/cw ${grUniqueSessions(landCw)}</span>
+        <span class="gr-pill">Outbound clockworks clicks ${grUniqueSessions(outCw)}</span>
+        <span class="gr-pill">C2WK5R mentions in rows ${c2.length}</span></p>
+        <p class="gr-reason">Redemption count for C2WK5R: offer page reads promo worker <code>/promo/campaign/clockworks</code> (remaining/limit). Admin has no separate read path yet — use that endpoint or park until exposed.</p>`;
+    }
+
+    async function ratingsRefresh() {
+      const body = document.getElementById("ratingsBody");
+      if (!body) return;
+      body.innerHTML = `<p class="gr-empty">Loading…</p>`;
+      try {
+        const r = await fetch("https://store-ratings.morning-star-b5e0.workers.dev/", {
+          headers: { Accept: "application/json" },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          body.innerHTML = `<p class="gr-empty">${grEsc(j.error || "HTTP " + r.status)} — keys may be unset.</p>`;
+          return;
+        }
+        const apps = Array.isArray(j.apps) ? j.apps : [];
+        body.innerHTML = `<p class="gr-reason">As of ${grEsc(j.as_of || "—")}${j.cached ? " · cached" : ""}</p>
+          <table class="gr-table"><thead><tr><th>App</th><th class="num">Play ★</th><th class="num">Play reviews</th><th class="num">Apple ★</th><th class="num">Apple reviews</th></tr></thead>
+          <tbody>${apps
+            .map(
+              (a) =>
+                `<tr><td>${grEsc(a.label || a.id)}</td><td class="num">${a.play_rating ?? "—"}</td><td class="num">${a.play_reviews ?? "—"}</td><td class="num">${a.apple_rating ?? "—"}</td><td class="num">${a.apple_reviews ?? "—"}</td></tr>`
+            )
+            .join("")}</tbody></table>`;
+      } catch (e) {
+        body.innerHTML = `<p class="gr-empty">Worker unreachable: ${grEsc(e.message || e)}</p>`;
+      }
+    }
+    window.moneyRefresh = moneyRefresh;
+    window.ratingsRefresh = ratingsRefresh;
 
     const GR_APPS = [
       { id: "hhh", label: "HHH" },
@@ -1252,6 +1349,8 @@
         </div>`;
 
       document.getElementById("grBody").innerHTML = body;
+      const cwBody = document.getElementById("cwBody");
+      if (cwBody) cwBody.innerHTML = grClockworksHtml(site);
       document.getElementById("grStatus").textContent =
         `${win.label}: ${(cache.site || []).length} site rows · ${(cache.app || []).length} app rows · ${new Date().toLocaleTimeString()}`;
       document.getElementById("pulse").classList.remove("stale");
