@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JosspaTech</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="/cvc/hi/?utm_source=video&utm_medium=social&utm_campaign=cvc-hi">
+<script>
+(function () {
+  var dest = "/cvc/hi/?utm_source=video&utm_medium=social&utm_campaign=cvc-hi";
+  var code = "cvc-hi";
+  var ref = document.referrer || '';
+  var host = '';
+  try { host = ref ? new URL(ref).hostname : ''; } catch (e) {}
+  var body = JSON.stringify({
+    page: '/v/' + code,
+    referrer_host: (host || '').slice(0, 120),
+    referrer_raw: ('utm:video|social|' + code + ' | ' + ref).slice(0, 500),
+    user_agent: (navigator.userAgent || '').slice(0, 300),
+    session_id: Math.random().toString(36).slice(2, 10),
+    source: 'video'
+  });
+  try {
+    navigator.sendBeacon(
+      'https://josspatech.pockethost.io/api/collections/_site_visits/records',
+      new Blob([body], { type: 'text/plain;charset=UTF-8' })
+    );
+  } catch (e) {}
+  location.replace(dest);
+})();
+</script>
+</head>
+<body>
+<p><a href="/cvc/hi/?utm_source=video&utm_medium=social&utm_campaign=cvc-hi">Continue</a></p>
+</body>
+</html>
