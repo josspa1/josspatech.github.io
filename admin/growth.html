@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>JosspaTech — Growth</title>
-  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130-r10">
   <script>window.ADMIN_PAGE = "growth";</script>
   <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
   <style>
@@ -115,6 +115,20 @@
     }
     .gr-pill.bad { background: #FDECEA; border-color: #F5C6C0; color: var(--danger); }
     .gr-pill.ok { background: #E8F7EE; border-color: #B7E0C5; color: #1E7A3F; }
+    .gr-rc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin: 0 0 12px;
+    }
+    .gr-rc-kpi {
+      padding: 10px 12px; border-radius: 8px; background: #EEF3FA; border: 1px solid #C5D4E8;
+    }
+    .gr-rc-kpi .k { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; }
+    .gr-rc-kpi .v { font-size: 20px; font-weight: 800; margin-top: 2px; line-height: 1.15; }
+    .gr-rc-kpi .h { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+    .gr-rc-setup {
+      font-size: 13px; font-weight: 600; color: var(--text-dim); line-height: 1.4;
+      padding: 10px 12px; border-radius: 8px; background: #EEF3FA; border: 1px solid #C5D4E8;
+    }
   </style>
 </head>
 <body>
@@ -153,8 +167,17 @@
           Joins site landings / store taps with in-app steps from <code>_site_visits</code>
           (in-window totals, not the same people). Checkout health below.
           <a href="traffic.html">Website</a> · <a href="funnels.html">Funnels</a>.
-          Paying → RevenueCat.
+          Paying → RevenueCat panel below (store truth).
         </p>
+        <div class="gr-card" id="rcCard">
+          <h3>RevenueCat (money — source of truth)</h3>
+          <p class="sub">Active trials, paying subscriptions, MRR from RevenueCat Overview. PocketBase funnel counts stay below — they are not the same people.</p>
+          <div class="ref-actions" style="margin:0 0 10px">
+            <button type="button" class="m-btn" onclick="rcSetKey()">Set X-RC-Key</button>
+            <button type="button" class="m-btn accent" onclick="rcRefresh()">Load RevenueCat</button>
+          </div>
+          <div id="rcBody"><p class="gr-rc-setup">Set the X-RC-Key to load.</p></div>
+        </div>
         <div class="gr-range" id="grRange">
           <button type="button" data-range="today" class="active">Today</button>
           <button type="button" data-range="7d">7 days</button>
@@ -189,9 +212,9 @@
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=cc-fix-20261130-r9"></script>
-  <script src="shared/admin-common.js?v=cc-fix-20261130-r9"></script>
-  <script src="shared/admin-app.js?v=cc-fix-20261130-r9"></script>
+  <script src="shared/admin-nav.js?v=cc-fix-20261130-r10"></script>
+  <script src="shared/admin-common.js?v=cc-fix-20261130-r10"></script>
+  <script src="shared/admin-app.js?v=cc-fix-20261130-r10"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -199,6 +222,110 @@
     let grFrom = "";
     let grTo = "";
     let grCache = null;
+
+    const RC_WORKER = "https://rc-stats.morning-star-b5e0.workers.dev";
+    const RC_KEY_STORAGE = "rc_shared_key";
+    let rcCache = null;
+
+    function rcGetKey() {
+      try { return (localStorage.getItem(RC_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+    }
+    function rcSetKey() {
+      const cur = rcGetKey();
+      const next = window.prompt(
+        "Paste RC_SHARED_KEY (same value as the Cloudflare worker secret).\nStored only in this browser — never sent to GitHub.",
+        cur || ""
+      );
+      if (next == null) return;
+      const trimmed = String(next).trim();
+      try {
+        if (trimmed) localStorage.setItem(RC_KEY_STORAGE, trimmed);
+        else localStorage.removeItem(RC_KEY_STORAGE);
+      } catch (e) {}
+      rcRefresh();
+    }
+    function rcMoney(n) {
+      if (n == null || !Number.isFinite(n)) return "—";
+      return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+    function rcNum(n) {
+      if (n == null || !Number.isFinite(n)) return "—";
+      return n.toLocaleString("en-US");
+    }
+    function rcPct(n) {
+      if (n == null || !Number.isFinite(n)) return "—";
+      const v = n <= 1 ? n * 100 : n;
+      return v.toFixed(1) + "%";
+    }
+    function rcRender(data) {
+      const body = document.getElementById("rcBody");
+      if (!body) return;
+      if (!rcGetKey()) {
+        body.innerHTML = `<p class="gr-rc-setup">Set the X-RC-Key to load.</p>`;
+        return;
+      }
+      if (!data) {
+        body.innerHTML = `<p class="gr-empty">Click Load RevenueCat.</p>`;
+        return;
+      }
+      if (data.error) {
+        body.innerHTML = `<p class="gr-empty">${grEsc(String(data.error))}</p>`;
+        return;
+      }
+      const asOf = data.as_of
+        ? new Date(data.as_of).toLocaleString("en-US", { timeZone: "America/New_York" }) + " ET"
+        : "—";
+      const totals = data.totals || {};
+      const apps = Array.isArray(data.apps) ? data.apps : [];
+      const rows = apps.map((a) => {
+        const err = a.error ? ` <span class="gr-pill bad">${grEsc(a.error)}</span>` : "";
+        return `<tr>
+          <td>${grEsc(a.label || a.id)}${err}</td>
+          <td class="num">${rcNum(a.active_trials)}</td>
+          <td class="num">${rcNum(a.active_subscriptions)}</td>
+          <td class="num">${rcMoney(a.mrr)}</td>
+          <td class="num">${rcPct(a.trial_conversion_rate)}</td>
+        </tr>`;
+      }).join("");
+      body.innerHTML = `
+        <div class="gr-rc-grid">
+          <div class="gr-rc-kpi"><div class="k">Active trials</div><div class="v">${rcNum(totals.active_trials)}</div><div class="h">All apps</div></div>
+          <div class="gr-rc-kpi"><div class="k">Paying subs</div><div class="v">${rcNum(totals.active_subscriptions)}</div><div class="h">Active paid</div></div>
+          <div class="gr-rc-kpi"><div class="k">MRR</div><div class="v">${rcMoney(totals.mrr)}</div><div class="h">${grEsc(data.currency || "USD")}</div></div>
+          <div class="gr-rc-kpi"><div class="k">Revenue 28d</div><div class="v">${rcMoney(totals.revenue_28d)}</div><div class="h">Gross</div></div>
+        </div>
+        <table class="gr-table">
+          <thead><tr><th>App</th><th class="num">Trials</th><th class="num">Paying</th><th class="num">MRR</th><th class="num">Trial→paid</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="gr-reason" style="margin-top:10px">As of ${grEsc(asOf)}${data.cached ? " · cached (≤10 min)" : ""}.</p>`;
+    }
+    async function rcRefresh() {
+      const body = document.getElementById("rcBody");
+      if (!body) return;
+      const key = rcGetKey();
+      if (!key) {
+        rcRender(null);
+        return;
+      }
+      body.innerHTML = `<p class="gr-empty">Loading RevenueCat…</p>`;
+      try {
+        const r = await fetch(RC_WORKER + "/overview", {
+          headers: { "X-RC-Key": key, Accept: "application/json" },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          rcCache = { error: j.error || ("HTTP " + r.status) };
+          rcRender(rcCache);
+          return;
+        }
+        rcCache = j;
+        rcRender(rcCache);
+      } catch (e) {
+        rcCache = { error: String(e && e.message ? e.message : e) };
+        rcRender(rcCache);
+      }
+    }
 
     const GR_APPS = [
       { id: "hhh", label: "HHH" },
@@ -1067,6 +1194,9 @@
       grFrom = document.getElementById("grFrom").value;
       grTo = document.getElementById("grTo").value;
 
+      if (rcGetKey()) rcRefresh();
+      else rcRender(null);
+
       document.getElementById("grRange").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-range]");
         if (!btn) return;
@@ -1108,6 +1238,8 @@
 
     window.grRefresh = grRefresh;
     window.grWakeDb = grWakeDb;
+    window.rcSetKey = rcSetKey;
+    window.rcRefresh = rcRefresh;
   </script>
 </body>
 </html>
