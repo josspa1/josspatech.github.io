@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>JosspaTech — Growth</title>
-  <link rel="stylesheet" href="shared/admin.css?v=cc-fix-20261130-r10">
+  <link rel="stylesheet" href="shared/admin.css?v=cc-stats-20261201-p2">
   <script>window.ADMIN_PAGE = "growth";</script>
   <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
   <style>
@@ -204,17 +204,18 @@
           <button type="button" class="m-btn accent" onclick="grRefresh()">Refresh <span class="ref-cost-badge ref-cost-medium">Apps-first · PB</span></button>
         </div>
         <p class="section-explainer" style="margin-top:0.35rem">
-          Two sequential pulls (site window, then <code>app:</code> with a 31-day lookback for retention eligibility).
-          All time = last 90 days. Prefer Today. Wake first if Refresh 404s.
+          Day-bucket cache (ET calendar days). Refresh pulls only missing days + today + a 3-day recent tail; closed days stay cached.
+          Retention lookback is a separate day-cached pull. All time = last 90 days. Window = America/New_York calendar days. Wake first if Refresh 404s.
         </p>
-        <div class="ref-status" id="grStatus">Sign in · no auto-load · Wake / Refresh when the DB is quiet (apps share it).</div>
+        <p class="gr-window" id="grAsOf" style="margin-top:0">As-of: —</p>
+        <div class="ref-status" id="grStatus">Sign in · camping on open (0 requests) · Refresh when the DB is quiet (apps share it).</div>
         <div id="grBody"></div>
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=cc-fix-20261130-r10"></script>
-  <script src="shared/admin-common.js?v=cc-fix-20261130-r10"></script>
-  <script src="shared/admin-app.js?v=cc-fix-20261130-r10"></script>
+  <script src="shared/admin-nav.js?v=cc-stats-20261201-p2"></script>
+  <script src="shared/admin-common.js?v=cc-stats-20261201-p2"></script>
+  <script src="shared/admin-app.js?v=cc-stats-20261201-p2"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -222,6 +223,25 @@
     let grFrom = "";
     let grTo = "";
     let grCache = null;
+    /** ET day → Map(id → row) for site (non-app) and app rows. Persisted for camping. */
+    const grSiteDayBuckets = new Map();
+    const grAppDayBuckets = new Map();
+    const GR_PAGE_SIZE = 500;
+    const GR_LS_SITE = "jt_growth_site_days_v1";
+    const GR_LS_APP = "jt_growth_app_days_v1";
+    const GR_LS_META = "jt_growth_meta_v1";
+    // country already on _site_visits. locale/visitor_id/first_*/engaged_seconds wait on schema (Part 1a) — unknown fields in `fields=` 400 the pull.
+    const GR_FIELDS =
+      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country";
+    let grMeta = {
+      asOf: null,
+      lastPullAt: null,
+      historyReconciledThrough: null,
+      lastReqCount: 0,
+      lastRowCount: 0,
+    };
+    let grFetchInFlight = false;
+    let grMeasureReqs = 0;
 
     const RC_WORKER = "https://rc-stats.morning-star-b5e0.workers.dev";
     const RC_KEY_STORAGE = "rc_shared_key";
@@ -497,9 +517,16 @@
       if (camp && content) return camp + " · " + content;
       return camp || content;
     }
+    function grSessionKey(r) {
+      return r.session_id || r.id || "";
+    }
     function grUniqueSessions(rows) {
-      const s = new Set(rows.map((r) => r.session_id).filter(Boolean));
-      return s.size || rows.length;
+      const s = new Set();
+      for (const r of rows || []) {
+        const k = grSessionKey(r);
+        if (k) s.add(k);
+      }
+      return s.size;
     }
     function grEventMatch(event, kind) {
       const e = String(event || "").toLowerCase();
@@ -711,18 +738,22 @@
         }
       }
 
-      // Channel: unique sessions (same definition as headline "Site landings")
+      // Channel: unique sessions (same key as headline "Site landings")
       const chLand = new Map();
       const chTap = new Map();
       for (const r of pageviews) {
         const c = grNormSource(r);
+        const k = grSessionKey(r);
+        if (!k) continue;
         if (!chLand.has(c)) chLand.set(c, new Set());
-        chLand.get(c).add(r.session_id || r.id);
+        chLand.get(c).add(k);
       }
       for (const r of outbound) {
         const c = grNormSource(r);
+        const k = grSessionKey(r);
+        if (!k) continue;
         if (!chTap.has(c)) chTap.set(c, new Set());
-        chTap.get(c).add(r.session_id || r.id);
+        chTap.get(c).add(k);
       }
       const channels = [...new Set([...chLand.keys(), ...chTap.keys()])]
         .map((label) => {
@@ -737,13 +768,17 @@
       const campTap = new Map();
       for (const r of pageviews) {
         const c = grCampaignKey(r);
+        const k = grSessionKey(r);
+        if (!k) continue;
         if (!campLand.has(c)) campLand.set(c, new Set());
-        campLand.get(c).add(r.session_id || r.id);
+        campLand.get(c).add(k);
       }
       for (const r of outbound) {
         const c = grCampaignKey(r);
+        const k = grSessionKey(r);
+        if (!k) continue;
         if (!campTap.has(c)) campTap.set(c, new Set());
-        campTap.get(c).add(r.session_id || r.id);
+        campTap.get(c).add(k);
       }
       const campaigns = [...new Set([...campLand.keys(), ...campTap.keys()])]
         .map((label) => {
@@ -1071,22 +1106,171 @@
       document.getElementById("lastRefresh").textContent = `updated ${new Date().toLocaleTimeString()}`;
     }
 
-    function grDatePad() {
+    function grEachDay(from, to) {
+      const out = [];
+      if (!from || !to) return out;
+      let d = from <= to ? from : to;
+      const end = from <= to ? to : from;
+      while (d <= end) {
+        out.push(d);
+        d = grAddDays(d, 1);
+      }
+      return out;
+    }
+
+    function grNeededSpan() {
       const todayKey = grTodayKey();
       const win = grActiveWindow(todayKey);
       const prev = grCompare ? grPreviousWindow(win) : null;
       let from = win.from;
       let to = win.to;
-      if (!from || !to) {
-        from = grAddDays(todayKey, -89);
-        to = todayKey;
-      }
       if (prev && prev.from) from = prev.from;
-      const start = grAddDays(from, -1);
-      const end = grAddDays(to, 2);
-      // App pull includes 31d before the UI window so Day 7/30 eligibility is computable.
-      const appStart = grAddDays(from, -32);
-      return { start, end, appStart };
+      return { from, to, win, prev };
+    }
+
+    function grRetentionSpan(win) {
+      // 31 calendar days before window start through window end (eligibility).
+      return { from: grAddDays(win.from, -31), to: win.to };
+    }
+
+    function grIngestInto(map, rows, markDays) {
+      for (const r of rows || []) {
+        const day = grDayKeyEt(r.created);
+        if (!day) continue;
+        if (!map.has(day)) map.set(day, new Map());
+        if (r.id) map.get(day).set(r.id, r);
+      }
+      for (const d of markDays || []) {
+        if (!map.has(d)) map.set(d, new Map());
+      }
+    }
+
+    function grRowsFrom(map, from, to) {
+      const out = [];
+      for (const d of grEachDay(from, to)) {
+        const bucket = map.get(d);
+        if (!bucket) continue;
+        for (const r of bucket.values()) out.push(r);
+      }
+      return out;
+    }
+
+    function grDaysMissing(map, from, to) {
+      return grEachDay(from, to).filter((d) => !map.has(d));
+    }
+
+    function grPersistBuckets() {
+      try {
+        const pack = (map) => {
+          const o = {};
+          for (const [day, inner] of map.entries()) {
+            o[day] = [...inner.values()];
+          }
+          return o;
+        };
+        localStorage.setItem(GR_LS_SITE, JSON.stringify(pack(grSiteDayBuckets)));
+        localStorage.setItem(GR_LS_APP, JSON.stringify(pack(grAppDayBuckets)));
+        localStorage.setItem(GR_LS_META, JSON.stringify(grMeta));
+      } catch (e) {}
+    }
+
+    function grLoadBuckets() {
+      try {
+        const unpack = (raw, map) => {
+          if (!raw) return;
+          const o = JSON.parse(raw);
+          for (const day of Object.keys(o || {})) {
+            const m = new Map();
+            for (const r of o[day] || []) {
+              if (r && r.id) m.set(r.id, r);
+            }
+            map.set(day, m);
+          }
+        };
+        unpack(localStorage.getItem(GR_LS_SITE), grSiteDayBuckets);
+        unpack(localStorage.getItem(GR_LS_APP), grAppDayBuckets);
+        const meta = JSON.parse(localStorage.getItem(GR_LS_META) || "null");
+        if (meta && typeof meta === "object") grMeta = Object.assign(grMeta, meta);
+      } catch (e) {}
+    }
+
+    function grRebuildCacheFromBuckets() {
+      const need = grNeededSpan();
+      const ret = grRetentionSpan(need.win);
+      const siteFrom = need.from;
+      const siteTo = need.to;
+      // App rows cover window + retention lookback.
+      const appFrom = ret.from < need.from ? ret.from : need.from;
+      const site = grRowsFrom(grSiteDayBuckets, siteFrom, siteTo);
+      const app = grRowsFrom(grAppDayBuckets, appFrom, need.to);
+      grCache = { site, app };
+      return grCache;
+    }
+
+    function grPaintAsOf() {
+      const el = document.getElementById("grAsOf");
+      if (!el) return;
+      if (!grMeta.lastPullAt) {
+        el.textContent = "As-of: never pulled · open costs 0 requests (camping)";
+        return;
+      }
+      const when = new Date(grMeta.lastPullAt);
+      const ageMin = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+      const recon = grMeta.historyReconciledThrough
+        ? ` · history reconciled through ${grMeta.historyReconciledThrough}`
+        : "";
+      el.textContent =
+        `As-of: ${when.toLocaleString("en-US", { timeZone: "America/New_York" })} ET · age ${ageMin}m` +
+        ` · last pull ${grMeta.lastReqCount || 0} req / ${grMeta.lastRowCount || 0} rows` +
+        recon;
+    }
+
+    async function grListPaged(filter) {
+      let page = 1;
+      const out = [];
+      const maxPages = 40;
+      while (page <= maxPages) {
+        const params = new URLSearchParams({
+          perPage: String(GR_PAGE_SIZE),
+          page: String(page),
+          filter,
+          fields: GR_FIELDS,
+        });
+        grMeasureReqs += 1;
+        const res = await pbAuth(
+          `/api/collections/${encodeURIComponent("_site_visits")}/records?${params}`
+        );
+        if (!res.ok) throw new Error(`List _site_visits failed (${res.status})`);
+        const data = await res.json();
+        const items = data.items || [];
+        out.push(...items);
+        if (out.length >= (data.totalItems || 0) || items.length === 0) break;
+        page += 1;
+        if (page <= maxPages) await new Promise((r) => setTimeout(r, 350));
+      }
+      return out;
+    }
+
+    async function grFetchDayChunk(kind, fromDay, toDay) {
+      const start = grAddDays(fromDay, -1);
+      const end = grAddDays(toDay, 2);
+      const prefix = kind === "app" ? 'page ~ "app:"' : 'page !~ "app:"';
+      const filter =
+        prefix +
+        ' && created >= "' +
+        start +
+        ' 00:00:00.000Z" && created < "' +
+        end +
+        ' 00:00:00.000Z"';
+      return grListPaged(filter);
+    }
+
+    function grWeekStartEt(dayKey) {
+      const d = new Date(dayKey + "T12:00:00");
+      // Monday-start week in local construction; dayKey is already ET calendar.
+      const wd = d.getDay(); // 0 Sun
+      const back = wd === 0 ? 6 : wd - 1;
+      return grAddDays(dayKey, -back);
     }
 
     async function grWakeDb() {
@@ -1118,11 +1302,13 @@
 
     function grRerenderLocal() {
       const status = document.getElementById("grStatus");
-      if (grCache) {
+      grRebuildCacheFromBuckets();
+      if (grCache && ((grCache.site && grCache.site.length) || (grCache.app && grCache.app.length) || grSiteDayBuckets.size)) {
         grRender(grCache);
+        grPaintAsOf();
         if (status) {
           status.textContent =
-            "Showing cached pull · click Refresh for a new PocketBase load (apps share this DB).";
+            `Camping · ${(grCache.site || []).length} site + ${(grCache.app || []).length} app rows from day cache · 0 requests · Refresh to update`;
         }
         return;
       }
@@ -1130,25 +1316,24 @@
         status.textContent =
           "No cache yet · click Refresh when the DB is quiet (apps share PocketHost).";
       }
+      grPaintAsOf();
       document.getElementById("pulse").classList.add("stale");
     }
 
     async function grRefresh() {
       const status = document.getElementById("grStatus");
-      if (grRange !== "today" || grCompare) {
-        if (
-          !confirm(
-            "Growth Refresh hits PocketBase twice (site + app rows).\n\nApps share this PocketHost — wide windows can starve them.\n\nContinue only if the DB feels healthy?"
-          )
-        ) {
-          status.textContent = "Cancelled — no PocketBase request.";
-          return;
-        }
+      if (grFetchInFlight) {
+        status.textContent = "Already loading — wait (don’t stack clicks — apps share this DB).";
+        return;
       }
-      status.textContent = "Loading (sequential, apps-first)…";
+      grFetchInFlight = true;
+      grMeasureReqs = 0;
+      let rowCount = 0;
       try {
+        status.textContent = "Health check…";
         const t0 = performance.now();
         const health = await timedFetch(PB_URL + "/api/health", { cache: "no-store" });
+        grMeasureReqs += 1;
         const ms = Math.round(performance.now() - t0);
         if (!health || !health.ok || ms > 2500) {
           status.textContent =
@@ -1156,24 +1341,78 @@
           document.getElementById("pulse").classList.add("stale");
           return;
         }
-        const { start, end, appStart } = grDatePad();
-        const dateBit =
-          'created >= "' + start + ' 00:00:00.000Z" && created < "' + end + ' 00:00:00.000Z"';
-        const appDateBit =
-          'created >= "' +
-          appStart +
-          ' 00:00:00.000Z" && created < "' +
-          end +
-          ' 00:00:00.000Z"';
-        const fields = "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent";
-        // Sequential — never double-load PocketHost in parallel with itself.
-        status.textContent = "Pulling site rows…";
-        const site = await listAllRecords("_site_visits", 'page !~ "app:" && ' + dateBit, fields);
-        await new Promise((r) => setTimeout(r, 600));
-        status.textContent = "Pulling app rows (window + 31d retention lookback)…";
-        const app = await listAllRecords("_site_visits", 'page ~ "app:" && ' + appDateBit, fields);
-        grCache = { site, app };
+
+        const todayKey = grTodayKey();
+        const need = grNeededSpan();
+        const ret = grRetentionSpan(need.win);
+
+        // Manual Refresh always re-pulls the full selected window (force drop those days).
+        for (const d of grEachDay(need.from, need.to)) {
+          grSiteDayBuckets.delete(d);
+          grAppDayBuckets.delete(d);
+        }
+        // Recent-tail: also re-pull last 3 ET days (late arrivals) even if outside window.
+        const tailDays = [0, 1, 2].map((n) => grAddDays(todayKey, -n));
+        for (const d of tailDays) {
+          grSiteDayBuckets.delete(d);
+          grAppDayBuckets.delete(d);
+        }
+
+        // Weekly reconciliation: first Refresh of the ET week re-pulls previous 7 days once.
+        const weekStart = grWeekStartEt(todayKey);
+        const prevWeekEnd = grAddDays(weekStart, -1);
+        const prevWeekStart = grAddDays(prevWeekEnd, -6);
+        let doWeekly = false;
+        if (!grMeta.historyReconciledThrough || grMeta.historyReconciledThrough < prevWeekEnd) {
+          doWeekly = true;
+          for (const d of grEachDay(prevWeekStart, prevWeekEnd)) {
+            grSiteDayBuckets.delete(d);
+            grAppDayBuckets.delete(d);
+          }
+        }
+
+        const siteMissing = [...new Set([...grDaysMissing(grSiteDayBuckets, need.from, need.to), ...tailDays, ...(doWeekly ? grEachDay(prevWeekStart, prevWeekEnd) : [])])];
+        const appWindowMissing = [...new Set([...grDaysMissing(grAppDayBuckets, need.from, need.to), ...tailDays])];
+        const appLookMissing = grDaysMissing(grAppDayBuckets, ret.from, grAddDays(need.win.from, -1));
+
+        async function pullDays(kind, days, label) {
+          const uniq = [...new Set(days)].filter(Boolean).sort();
+          if (!uniq.length) return;
+          // Chunk by 2 days newest-first
+          const newestFirst = uniq.slice().reverse();
+          for (let i = 0; i < newestFirst.length; i += 2) {
+            const slice = newestFirst.slice(i, i + 2).sort();
+            status.textContent = `${label} ${slice[0]}${slice.length > 1 ? " → " + slice[slice.length - 1] : ""}… (req ${grMeasureReqs})`;
+            const rows = await grFetchDayChunk(kind, slice[0], slice[slice.length - 1]);
+            rowCount += rows.length;
+            grIngestInto(kind === "app" ? grAppDayBuckets : grSiteDayBuckets, rows, slice);
+            if (i + 2 < newestFirst.length) await new Promise((r) => setTimeout(r, 500));
+          }
+        }
+
+        status.textContent = "Pulling site day buckets…";
+        await pullDays("site", siteMissing, "Site");
+        await new Promise((r) => setTimeout(r, 400));
+        status.textContent = "Pulling app window days…";
+        await pullDays("app", appWindowMissing, "App window");
+        await new Promise((r) => setTimeout(r, 400));
+        status.textContent = "Pulling retention lookback (once, day-cached)…";
+        await pullDays("app", appLookMissing, "Retention lookback");
+
+        if (doWeekly) {
+          grMeta.historyReconciledThrough = prevWeekEnd;
+        }
+        grMeta.lastPullAt = new Date().toISOString();
+        grMeta.asOf = grMeta.lastPullAt;
+        grMeta.lastReqCount = grMeasureReqs;
+        grMeta.lastRowCount = rowCount;
+        grPersistBuckets();
+        grRebuildCacheFromBuckets();
         grRender(grCache);
+        grPaintAsOf();
+        status.textContent =
+          `Done · ${grMeasureReqs} requests · ${rowCount} rows ingested · site days ${grSiteDayBuckets.size} · app days ${grAppDayBuckets.size}` +
+          (doWeekly ? ` · weekly recon through ${prevWeekEnd}` : "");
       } catch (e) {
         const msg = String(e && e.message ? e.message : e);
         const dead =
@@ -1184,6 +1423,8 @@
           ? "PocketBase timed out or 404'd. Stop — apps may be hurting. Wake only if needed, retry Today later."
           : "Error: " + msg;
         document.getElementById("pulse").classList.add("stale");
+      } finally {
+        grFetchInFlight = false;
       }
     }
 
@@ -1193,6 +1434,9 @@
       document.getElementById("grTo").value = today;
       grFrom = document.getElementById("grFrom").value;
       grTo = document.getElementById("grTo").value;
+
+      grLoadBuckets();
+      grRerenderLocal();
 
       if (rcGetKey()) rcRefresh();
       else rcRender(null);
