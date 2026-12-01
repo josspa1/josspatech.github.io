@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <title>JosspaTech — Journeys</title>
+  <link rel="stylesheet" href="shared/admin.css?v=cc-stats-20261201-p4">
+  <script>window.ADMIN_PAGE = "journeys";</script>
+  <script>try{if(localStorage.getItem("pbj_dash_token"))document.documentElement.classList.add("admin-authing")}catch(e){}</script>
+  <style>
+    #dashboard main.page-main { display:block!important; max-width:900px!important; width:100%!important; margin:0 auto; padding:16px 20px 48px; }
+    .jy-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:0 0 12px; }
+    .jy-card h3 { margin:0 0 4px; font-size:15px; }
+    .jy-meta { font-size:12px; color:var(--text-dim); margin:0 0 8px; }
+    .jy-tl { list-style:none; margin:0; padding:0; }
+    .jy-tl li { display:grid; grid-template-columns:110px 1fr; gap:8px; padding:6px 0; border-top:1px solid var(--border); font-size:13px; }
+    .jy-tl li:first-child { border-top:none; }
+    .jy-t { color:var(--text-dim); font-variant-numeric:tabular-nums; }
+    .jy-tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 10px; }
+    .jy-range button { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+    .jy-range button.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <div class="login-head">
+      <h1><span class="pbj-brand">Jossp<span class="amp">a</span>Tech</span><br>
+        <span style="font-weight:400;font-size:14px;color:var(--text-dim)">Visitor journeys</span></h1>
+    </div>
+    <p>Log in with your PocketBase superuser account.</p>
+    <input type="email" id="email" placeholder="Admin email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="doLogin()">Sign in</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+  <div id="dashboard" style="display:none">
+    <header>
+      <div class="brand">
+        <h1>Journeys <span class="subtitle">Timeline per visitor / session · from Nov 6, 2026</span></h1>
+      </div>
+      <div class="controls">
+        <span class="pulse stale" id="pulse"></span>
+        <span id="lastRefresh">Manual refresh</span>
+        <button onclick="doLogout()">Sign out</button>
+      </div>
+    </header>
+    <main class="page-main">
+      <section>
+        <p class="section-explainer">
+          Groups <code>_site_visits</code> by <code>visitor_id</code> when present; older rows (before Part 1) by <code>session_id</code> and labeled honestly.
+          App rows grouped by device/session. Window = America/New_York calendar days. Camping: open = 0 requests.
+        </p>
+        <div class="jy-range" id="jyRange">
+          <button type="button" data-range="7d" class="active">7 days</button>
+          <button type="button" data-range="30d">30 days</button>
+          <button type="button" data-range="all">Since Nov 6</button>
+        </div>
+        <div class="jy-tools">
+          <button type="button" class="m-btn" onclick="jyWakeDb()">Wake database</button>
+          <button type="button" class="m-btn accent" onclick="jyRefresh()">Refresh <span class="ref-cost-badge ref-cost-medium">Apps-first · PB</span></button>
+        </div>
+        <p class="gr-window" id="jyAsOf">As-of: —</p>
+        <div class="ref-status" id="jyStatus">Camping on open · Refresh when quiet.</div>
+        <div id="jyBody"></div>
+      </section>
+    </main>
+  </div>
+  <script src="shared/admin-nav.js?v=cc-stats-20261201-p4"></script>
+  <script src="shared/admin-common.js?v=cc-stats-20261201-p4"></script>
+  <script src="shared/admin-app.js?v=cc-stats-20261201-p4"></script>
+  <script>
+    const JY_EPOCH = "2026-11-06";
+    const JY_PAGE = 500;
+    const JY_LS = "jt_journeys_days_v1";
+    const JY_META = "jt_journeys_meta_v1";
+    const JY_FIELDS = "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country,visitor_id,locale,first_source,first_campaign";
+    const JY_FIELDS_SAFE = "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country";
+    let jyRange = "7d";
+    const jyDayBuckets = new Map();
+    let jyMeta = { lastPullAt: null, lastReqCount: 0, lastRowCount: 0 };
+    let jyInFlight = false;
+    let jyReqs = 0;
+    let jyFields = JY_FIELDS_SAFE;
+
+    function jyDayKeyEt(iso) {
+      if (!iso) return "";
+      try {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+        }).format(new Date(iso));
+      } catch (e) { return String(iso).slice(0, 10); }
+    }
+    function jyToday() { return jyDayKeyEt(new Date().toISOString()); }
+    function jyAddDays(day, n) {
+      const d = new Date(day + "T12:00:00");
+      d.setDate(d.getDate() + n);
+      return jyDayKeyEt(d.toISOString());
+    }
+    function jyEachDay(from, to) {
+      const out = [];
+      let d = from;
+      while (d <= to) { out.push(d); d = jyAddDays(d, 1); }
+      return out;
+    }
+    function jyWindow() {
+      const today = jyToday();
+      if (jyRange === "30d") return { from: jyAddDays(today, -29), to: today, label: "30 days ET" };
+      if (jyRange === "all") {
+        const from = JY_EPOCH < today ? JY_EPOCH : today;
+        return { from, to: today, label: `Since ${JY_EPOCH} (ET)` };
+      }
+      return { from: jyAddDays(today, -6), to: today, label: "7 days ET" };
+    }
+    function jyPersist() {
+      try {
+        const o = {};
+        for (const [day, m] of jyDayBuckets) o[day] = [...m.values()];
+        localStorage.setItem(JY_LS, JSON.stringify(o));
+        localStorage.setItem(JY_META, JSON.stringify(jyMeta));
+      } catch (e) {}
+    }
+    function jyLoad() {
+      try {
+        const o = JSON.parse(localStorage.getItem(JY_LS) || "null");
+        if (o) {
+          for (const day of Object.keys(o)) {
+            const m = new Map();
+            for (const r of o[day] || []) if (r && r.id) m.set(r.id, r);
+            jyDayBuckets.set(day, m);
+          }
+        }
+        const meta = JSON.parse(localStorage.getItem(JY_META) || "null");
+        if (meta) jyMeta = Object.assign(jyMeta, meta);
+      } catch (e) {}
+    }
+    function jyRows(from, to) {
+      const out = [];
+      for (const d of jyEachDay(from, to)) {
+        const b = jyDayBuckets.get(d);
+        if (!b) continue;
+        for (const r of b.values()) out.push(r);
+      }
+      return out;
+    }
+    function jyPaintAsOf() {
+      const el = document.getElementById("jyAsOf");
+      if (!jyMeta.lastPullAt) {
+        el.textContent = "As-of: never pulled · open costs 0 requests";
+        return;
+      }
+      const when = new Date(jyMeta.lastPullAt);
+      const age = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+      el.textContent = `As-of: ${when.toLocaleString("en-US", { timeZone: "America/New_York" })} ET · age ${age}m · last ${jyMeta.lastReqCount || 0} req / ${jyMeta.lastRowCount || 0} rows`;
+    }
+    function jyGroupKey(r) {
+      if (String(r.page || "").indexOf("app:") === 0) {
+        return { key: "app:" + (r.session_id || r.id), mode: "app session/device", app: true };
+      }
+      if (r.visitor_id) return { key: "v:" + r.visitor_id, mode: "visitor_id", app: false };
+      return { key: "s:" + (r.session_id || r.id), mode: "session_id (pre–visitor_id)", app: false };
+    }
+    function jyRender() {
+      const win = jyWindow();
+      const rows = jyRows(win.from, win.to).sort((a, b) => String(a.created).localeCompare(String(b.created)));
+      const groups = new Map();
+      for (const r of rows) {
+        const g = jyGroupKey(r);
+        if (!groups.has(g.key)) {
+          groups.set(g.key, { mode: g.mode, app: g.app, rows: [], first: r, last: r });
+        }
+        const o = groups.get(g.key);
+        o.rows.push(r);
+        o.last = r;
+      }
+      const list = [...groups.values()]
+        .sort((a, b) => String(b.last.created).localeCompare(String(a.last.created)))
+        .slice(0, 40);
+      const body = document.getElementById("jyBody");
+      if (!list.length) {
+        body.innerHTML = `<p class="gr-empty">No rows in cache for ${win.label}. Click Refresh.</p>`;
+        jyPaintAsOf();
+        return;
+      }
+      body.innerHTML = list.map((g) => {
+        const idLabel = g.app
+          ? (g.first.session_id || g.first.id || "app")
+          : (g.first.visitor_id || g.first.session_id || g.first.id || "—");
+        const src = g.first.first_source || g.first.source || "—";
+        const country = g.first.country || "—";
+        const items = g.rows.map((r) => {
+          const t = r.created
+            ? new Date(r.created).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+            : "—";
+          return `<li><span class="jy-t">${t}</span><span><code>${String(r.page || "").slice(0, 120)}</code> · ${r.source || "—"}</span></li>`;
+        }).join("");
+        return `<div class="jy-card">
+          <h3>${g.app ? "App" : "Site"} · ${idLabel.slice(0, 28)}</h3>
+          <p class="jy-meta">${g.mode} · ${g.rows.length} events · first-touch/source ${src} · country ${country}</p>
+          <ul class="jy-tl">${items}</ul>
+        </div>`;
+      }).join("");
+      jyPaintAsOf();
+      document.getElementById("pulse").classList.remove("stale");
+      document.getElementById("lastRefresh").textContent = `updated ${new Date().toLocaleTimeString()}`;
+    }
+    async function jyListPaged(filter) {
+      let page = 1;
+      const out = [];
+      while (page <= 40) {
+        const params = new URLSearchParams({
+          perPage: String(JY_PAGE), page: String(page), filter, fields: jyFields,
+        });
+        jyReqs += 1;
+        const res = await pbAuth(`/api/collections/_site_visits/records?${params}`);
+        if (!res.ok) {
+          if (res.status === 400 && jyFields !== JY_FIELDS_SAFE) {
+            jyFields = JY_FIELDS_SAFE;
+            return jyListPaged(filter);
+          }
+          throw new Error("List failed " + res.status);
+        }
+        const data = await res.json();
+        out.push(...(data.items || []));
+        if (out.length >= (data.totalItems || 0) || !(data.items || []).length) break;
+        page += 1;
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      return out;
+    }
+    async function jyWakeDb() {
+      const status = document.getElementById("jyStatus");
+      status.textContent = "Waking…";
+      for (let i = 1; i <= 4; i++) {
+        try {
+          const r = await timedFetch(PB_URL + "/api/health", { cache: "no-store" });
+          if (r && r.ok) { status.textContent = "Awake. Hit Refresh."; return; }
+        } catch (_) {}
+        status.textContent = `Wake try ${i}/4…`;
+        await new Promise((r) => setTimeout(r, 4000));
+      }
+      status.textContent = "Still asleep.";
+    }
+    async function jyRefresh() {
+      const status = document.getElementById("jyStatus");
+      if (jyInFlight) { status.textContent = "Already loading…"; return; }
+      jyInFlight = true;
+      jyReqs = 0;
+      let rowsIn = 0;
+      try {
+        const t0 = performance.now();
+        const health = await timedFetch(PB_URL + "/api/health", { cache: "no-store" });
+        jyReqs += 1;
+        const ms = Math.round(performance.now() - t0);
+        if (!health || !health.ok || ms > 2500) {
+          status.textContent = `Refused — health ${ms}ms.`;
+          return;
+        }
+        const win = jyWindow();
+        const today = jyToday();
+        const forceDays = new Set([...jyEachDay(win.from, win.to), today, jyAddDays(today, -1), jyAddDays(today, -2)]);
+        for (const d of forceDays) jyDayBuckets.delete(d);
+        const missing = [...forceDays].filter((d) => !jyDayBuckets.has(d)).sort().reverse();
+        for (let i = 0; i < missing.length; i += 2) {
+          const slice = missing.slice(i, i + 2).sort();
+          status.textContent = `Pull ${slice[0]}… (req ${jyReqs})`;
+          const start = jyAddDays(slice[0], -1);
+          const end = jyAddDays(slice[slice.length - 1], 2);
+          const filter = `created >= "${start} 00:00:00.000Z" && created < "${end} 00:00:00.000Z"`;
+          const rows = await jyListPaged(filter);
+          rowsIn += rows.length;
+          for (const r of rows) {
+            const day = jyDayKeyEt(r.created);
+            if (!day) continue;
+            if (!jyDayBuckets.has(day)) jyDayBuckets.set(day, new Map());
+            if (r.id) jyDayBuckets.get(day).set(r.id, r);
+          }
+          for (const d of slice) if (!jyDayBuckets.has(d)) jyDayBuckets.set(d, new Map());
+          if (i + 2 < missing.length) await new Promise((r) => setTimeout(r, 500));
+        }
+        jyMeta = { lastPullAt: new Date().toISOString(), lastReqCount: jyReqs, lastRowCount: rowsIn };
+        jyPersist();
+        jyRender();
+        status.textContent = `Done · ${jyReqs} req · ${rowsIn} rows · ${jyDayBuckets.size} days cached`;
+      } catch (e) {
+        status.textContent = "Error: " + (e.message || e);
+        document.getElementById("pulse").classList.add("stale");
+      } finally {
+        jyInFlight = false;
+      }
+    }
+    (function jyInit() {
+      jyLoad();
+      jyRender();
+      document.getElementById("jyStatus").textContent =
+        jyDayBuckets.size
+          ? `Camping · ${jyDayBuckets.size} days in cache · 0 requests`
+          : "No cache yet · Refresh when quiet.";
+      jyPaintAsOf();
+      document.getElementById("jyRange").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-range]");
+        if (!btn) return;
+        jyRange = btn.getAttribute("data-range");
+        [...document.querySelectorAll("#jyRange button")].forEach((b) => b.classList.toggle("active", b === btn));
+        jyRender();
+        document.getElementById("jyStatus").textContent = "Camping · range change · 0 requests";
+      });
+    })();
+    window.jyRefresh = jyRefresh;
+    window.jyWakeDb = jyWakeDb;
+  </script>
+</body>
+</html>
