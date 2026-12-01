@@ -268,8 +268,9 @@
     const TR_CHUNK_PAUSE_MS = 900;
     /** Refuse admin pulls if /api/health is slower than this (ms) — apps need headroom. */
     const TR_HEALTH_MAX_MS = 2500;
+    // country is live; locale/visitor_id/first_*/engaged_seconds wait on schema — omit from fields= until then.
     const TR_FIELDS =
-      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent";
+      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country";
     let trAbort = false;
 
     function trDayKeyEt(iso) {
@@ -970,6 +971,49 @@
       const productPv = pageviews.filter((r) => !trIsLegalPage(r.page)).length;
       const legalPv = pageviews.filter((r) => trIsLegalPage(r.page)).length;
 
+      function trRankField(rows, field) {
+        const map = new Map();
+        for (const r of rows) {
+          const label = String(r[field] || "").trim();
+          if (!label) continue;
+          const k = r.session_id || r.id;
+          if (!k) continue;
+          if (!map.has(label)) map.set(label, new Set());
+          map.get(label).add(k);
+        }
+        return [...map.entries()]
+          .map(([label, set]) => ({ label, n: set.size }))
+          .sort((a, b) => b.n - a.n)
+          .slice(0, 12);
+      }
+      const countries = trRankField(pageviews, "country");
+      const locales = trRankField(pageviews, "locale");
+      const firstSources = trRankField(pageviews, "first_source");
+      const firstCampaigns = trRankField(pageviews, "first_campaign");
+      const firstContents = trRankField(pageviews, "first_content");
+      const hasVisitor = pageviews.some((r) => r.visitor_id);
+      // new/returning filled in trRender from day-bucket cache (needs history before window).
+      let newVisitors = 0;
+      let returningVisitors = 0;
+      let engagedSum = 0;
+      let engagedN = 0;
+      const engagedByPage = new Map();
+      for (const r of pageviews) {
+        const sec = Number(r.engaged_seconds);
+        if (!Number.isFinite(sec) || sec < 0) continue;
+        engagedSum += sec;
+        engagedN += 1;
+        const p = String(r.page || "/").slice(0, 80);
+        if (!engagedByPage.has(p)) engagedByPage.set(p, { sum: 0, n: 0 });
+        engagedByPage.get(p).sum += sec;
+        engagedByPage.get(p).n += 1;
+      }
+      const avgEngaged = engagedN ? Math.round(engagedSum / engagedN) : null;
+      const engagedPages = [...engagedByPage.entries()]
+        .map(([label, v]) => ({ label, n: Math.round(v.sum / v.n), meta: v.n + " samples" }))
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 10);
+
       return {
         landed,
         clicked,
@@ -1012,6 +1056,17 @@
         fromPages,
         devices,
         recent,
+        countries,
+        locales,
+        firstSources,
+        firstCampaigns,
+        firstContents,
+        newVisitors,
+        returningVisitors,
+        visitorMode: hasVisitor ? "visitor_id" : "session_id (pre–visitor_id)",
+        avgEngaged,
+        engagedPages,
+        engagedN,
       };
     }
 
@@ -1387,9 +1442,37 @@
           ${trRankBars(s.entries, { empty: "No entry pages yet." })}
         </div>
         <div class="tr-card">
-          <h3>How they got here</h3>
-          <p class="sub">UTM / channel. Meta line = store taps and click rate from that source.</p>
+          <h3>How they got here <span class="gr-pill">last-touch</span></h3>
+          <p class="sub">UTM / channel. Meta line = store taps and click rate from that source. Not blended with first-touch.</p>
           ${trRankBars(s.sources)}
+        </div>
+        <div class="tr-card">
+          <h3>First-touch <span class="gr-pill">ever</span></h3>
+          <p class="sub">first_source / first_campaign / first_content — empty until schema fields land.</p>
+          ${trRankBars(s.firstSources || [], { empty: "No first_source yet." })}
+          ${trRankBars(s.firstCampaigns || [], { empty: "No first_campaign yet." })}
+          ${trRankBars(s.firstContents || [], { empty: "No first_content yet." })}
+        </div>
+        <div class="tr-card">
+          <h3>Country</h3>
+          <p class="sub">geo-stamp on visit rows (sessions).</p>
+          ${trRankBars(s.countries || [], { empty: "No country on rows yet." })}
+        </div>
+        <div class="tr-card">
+          <h3>Language</h3>
+          <p class="sub">locale on visit rows. Needs schema field.</p>
+          ${trRankBars(s.locales || [], { empty: "No locale on rows yet." })}
+        </div>
+        <div class="tr-card">
+          <h3>New vs returning</h3>
+          <p class="sub">By ${trEsc(s.visitorMode || "session")}. Growth page is authoritative when cache spans before the window.</p>
+          <p>New ${s.newVisitors || 0} · Returning ${s.returningVisitors || 0}</p>
+        </div>
+        <div class="tr-card">
+          <h3>Engagement time</h3>
+          <p class="sub">Avg engaged_seconds${s.engagedN ? " · " + s.engagedN + " samples" : " · no samples yet (needs schema)"}.</p>
+          <p>${s.avgEngaged == null ? "—" : s.avgEngaged + "s avg"}</p>
+          ${trRankBars(s.engagedPages || [], { empty: "" })}
         </div>
         <div class="tr-card">
           <h3>Campaigns</h3>
@@ -1464,6 +1547,34 @@
 
       const scoped = trFilterDevice(trFilterWindow(rows, win));
       const stats = trStats(scoped);
+      {
+        const earliest = new Map();
+        for (const bucket of trDayBuckets.values()) {
+          for (const r of bucket.values()) {
+            if (String(r.page || "").indexOf("app:") === 0) continue;
+            const vid = r.visitor_id || ("sess:" + (r.session_id || r.id || ""));
+            const day = trDayKeyEt(r.created);
+            if (!day) continue;
+            if (!earliest.has(vid) || day < earliest.get(vid)) earliest.set(vid, day);
+          }
+        }
+        const inWin = new Set();
+        for (const r of scoped) {
+          if (String(r.page || "").indexOf("outbound:") === 0) continue;
+          if (String(r.page || "").indexOf("app:") === 0) continue;
+          const vid = r.visitor_id || ("sess:" + (r.session_id || r.id || ""));
+          inWin.add(vid);
+        }
+        let neu = 0;
+        let ret = 0;
+        for (const vid of inWin) {
+          const first = earliest.get(vid);
+          if (first && win.from && first < win.from) ret += 1;
+          else neu += 1;
+        }
+        stats.newVisitors = neu;
+        stats.returningVisitors = ret;
+      }
       let prevStats = null;
       let body = trPanel(stats, "", null);
       if (prevWin) {

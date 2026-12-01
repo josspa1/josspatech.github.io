@@ -801,6 +801,75 @@
         .slice(0, 8)
         .forEach(([label, n]) => installRefs.push({ label, n }));
 
+      // Country / language / first-touch / new vs returning / engaged — from rows already pulled.
+      function rankSessions(rows, keyFn) {
+        const map = new Map();
+        for (const r of rows) {
+          const label = keyFn(r) || "(unknown)";
+          const k = grSessionKey(r);
+          if (!k) continue;
+          if (!map.has(label)) map.set(label, new Set());
+          map.get(label).add(k);
+        }
+        return [...map.entries()]
+          .map(([label, set]) => ({ label, n: set.size }))
+          .sort((a, b) => b.n - a.n)
+          .slice(0, 12);
+      }
+      const countries = rankSessions(pageviews, (r) =>
+        r.country ? String(r.country).toUpperCase() : ""
+      ).filter((x) => x.label);
+      const locales = rankSessions(pageviews, (r) => String(r.locale || "").slice(0, 16)).filter(
+        (x) => x.label
+      );
+      const firstSources = rankSessions(pageviews, (r) => String(r.first_source || "").slice(0, 40)).filter(
+        (x) => x.label
+      );
+      const firstCampaigns = rankSessions(pageviews, (r) =>
+        String(r.first_campaign || "").slice(0, 40)
+      ).filter((x) => x.label);
+      const firstContents = rankSessions(pageviews, (r) =>
+        String(r.first_content || "").slice(0, 40)
+      ).filter((x) => x.label);
+
+      // New vs returning: visitor whose earliest row in this pull predates the window = returning.
+      // Without visitor_id (pre-schema), falls back to session_id and labels honestly.
+      const byVisitor = new Map();
+      for (const r of siteRows) {
+        if (grIsOutbound(r) || grIsApp(r) || grIsLinkHop(r) || grIsBot(r)) continue;
+        const vid = r.visitor_id || ("sess:" + (r.session_id || r.id || ""));
+        const day = grDayKeyEt(r.created);
+        if (!day) continue;
+        if (!byVisitor.has(vid) || day < byVisitor.get(vid)) byVisitor.set(vid, day);
+      }
+      // Window bounds are applied by caller via filtered siteRows for metrics; for returning we need
+      // earliest across the cache — handled in grRender with full cache.site. Placeholder here.
+      let newVisitors = 0;
+      let returningVisitors = 0;
+      let visitorMode = "visitor_id";
+      const hasVisitor = pageviews.some((r) => r.visitor_id);
+      if (!hasVisitor) visitorMode = "session_id (pre–visitor_id rows)";
+
+      let engagedSum = 0;
+      let engagedN = 0;
+      const engagedByPage = new Map();
+      for (const r of pageviews) {
+        const sec = Number(r.engaged_seconds);
+        if (!Number.isFinite(sec) || sec < 0) continue;
+        engagedSum += sec;
+        engagedN += 1;
+        const p = String(r.page || "/").slice(0, 80);
+        if (!engagedByPage.has(p)) engagedByPage.set(p, { sum: 0, n: 0 });
+        const e = engagedByPage.get(p);
+        e.sum += sec;
+        e.n += 1;
+      }
+      const avgEngaged = engagedN ? Math.round(engagedSum / engagedN) : null;
+      const engagedPages = [...engagedByPage.entries()]
+        .map(([label, v]) => ({ label, n: Math.round(v.sum / v.n), samples: v.n }))
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 10);
+
       return {
         steps,
         worst,
@@ -813,6 +882,18 @@
         installRefs,
         land,
         open,
+        countries,
+        locales,
+        firstSources,
+        firstCampaigns,
+        firstContents,
+        newVisitors,
+        returningVisitors,
+        visitorMode,
+        byVisitor,
+        avgEngaged,
+        engagedPages,
+        engagedN,
       };
     }
 
@@ -927,6 +1008,14 @@
           )
           .join("")}</tbody></table>`;
     }
+    function grSimpleRankTable(rows, colLabel, empty) {
+      if (!rows || !rows.length) return `<p class="gr-empty">${grEsc(empty)}</p>`;
+      return `<table class="gr-table">
+        <thead><tr><th>${grEsc(colLabel)}</th><th class="num">Sessions</th></tr></thead>
+        <tbody>${rows
+          .map((r) => `<tr><td>${grEsc(r.label)}</td><td class="num">${r.n}</td></tr>`)
+          .join("")}</tbody></table>`;
+    }
 
     function grCheckoutHtml(ch) {
       const hot = ch.error >= 3;
@@ -1007,6 +1096,32 @@
       const lookFiltered = grFilterPlat([], appLookback);
       const m = grAttachRetention(grMetrics(site, apps), lookFiltered.apps, win);
       const checkout = grCheckoutHealth(apps);
+      // New vs returning from earliest day across the full cached site pull.
+      {
+        const earliest = new Map();
+        for (const r of cache.site || []) {
+          if (grIsOutbound(r) || grIsApp(r) || grIsLinkHop(r) || grIsBot(r)) continue;
+          const vid = r.visitor_id || ("sess:" + (r.session_id || r.id || ""));
+          const day = grDayKeyEt(r.created);
+          if (!day) continue;
+          if (!earliest.has(vid) || day < earliest.get(vid)) earliest.set(vid, day);
+        }
+        const inWin = new Set();
+        for (const r of site) {
+          if (grIsOutbound(r) || grIsApp(r) || grIsLinkHop(r) || grIsBot(r)) continue;
+          const vid = r.visitor_id || ("sess:" + (r.session_id || r.id || ""));
+          inWin.add(vid);
+        }
+        let neu = 0;
+        let ret = 0;
+        for (const vid of inWin) {
+          const first = earliest.get(vid);
+          if (first && win.from && first < win.from) ret += 1;
+          else neu += 1;
+        }
+        m.newVisitors = neu;
+        m.returningVisitors = ret;
+      }
 
       let prevM = null;
       if (prevWin) {
@@ -1078,13 +1193,50 @@
           </table>
         </div>
         <div class="gr-card">
-          <h3>Channels</h3>
-          <p class="sub">How they got to the site → store tap rate.</p>
+          <h3>Channels <span class="gr-pill">last-touch</span></h3>
+          <p class="sub">How they got to the site this visit → store tap rate. Not blended with first-touch.</p>
           ${grChannelTable(m.channels, "No channel data.")}
         </div>
         <div class="gr-card">
+          <h3>First-touch <span class="gr-pill">ever</span></h3>
+          <p class="sub">What brought them here first, ever (first_source / first_campaign / first_content). Empty until PocketBase schema fields land.</p>
+          ${grSimpleRankTable(m.firstSources, "Source", "No first_source yet.")}
+          ${grSimpleRankTable(m.firstCampaigns, "Campaign", "No first_campaign yet.")}
+          ${grSimpleRankTable(m.firstContents, "Content", "No first_content yet.")}
+        </div>
+        <div class="gr-card">
+          <h3>Country</h3>
+          <p class="sub">From geo-stamp on visit rows (sessions).</p>
+          ${grSimpleRankTable(m.countries, "Country", "No country on rows yet.")}
+        </div>
+        <div class="gr-card">
+          <h3>Language</h3>
+          <p class="sub">navigator.language on visit rows (sessions). Needs locale field on schema.</p>
+          ${grSimpleRankTable(m.locales, "Locale", "No locale on rows yet.")}
+        </div>
+        <div class="gr-card">
+          <h3>New vs returning</h3>
+          <p class="sub">Grouped by ${grEsc(m.visitorMode)}. Returning = first-ever row predates this window.</p>
+          <p><span class="gr-pill">New ${m.newVisitors}</span> <span class="gr-pill">Returning ${m.returningVisitors}</span></p>
+        </div>
+        <div class="gr-card">
+          <h3>Engagement time</h3>
+          <p class="sub">Average engaged_seconds on leave (needs schema field). ${m.engagedN ? m.engagedN + " samples." : "No samples yet."}</p>
+          <p>${m.avgEngaged == null ? "—" : m.avgEngaged + "s avg"}</p>
+          ${
+            m.engagedPages.length
+              ? `<table class="gr-table"><thead><tr><th>Page</th><th class="num">Avg sec</th><th class="num">n</th></tr></thead><tbody>${m.engagedPages
+                  .map(
+                    (r) =>
+                      `<tr><td>${grEsc(r.label)}</td><td class="num">${r.n}</td><td class="num">${r.samples}</td></tr>`
+                  )
+                  .join("")}</tbody></table>`
+              : ""
+          }
+        </div>
+        <div class="gr-card">
           <h3>Campaigns</h3>
-          <p class="sub">utm_campaign / utm_content from landings and store taps.</p>
+          <p class="sub">utm_campaign / utm_content from landings and store taps (last-touch).</p>
           ${grChannelTable(m.campaigns, "No campaign params in this window.")}
         </div>
         <div class="gr-card">
