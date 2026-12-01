@@ -12,18 +12,14 @@
  *   - GoatCounter path = pathname + search + hash (UTMs + #hhh / #pbj / #cvc)
  *   - GoatCounter events for store outbound clicks (Play / TestFlight / App Store)
  *   - Cloudflare Web Analytics (path without hash by CF default; first load only)
- *   - PocketBase _site_visits (pageviews + outbound:* rows)
+ *   - PocketBase _site_visits (pageviews + outbound:* + click:* rows)
  *
- * GoatCounter: open dashboard → Paths for landings; Events for store clicks
- *   (outbound-play-hhh, outbound-testflight-hhh, outbound-play-pbj, …).
- * Event paths must not start with "/".
+ * 2026-12-01: visitor_id (persistent), locale, first_* touch, country (geo-stamp),
+ * engaged_seconds on leave, data-track curated clicks.
  */
 (function () {
   if (window.__JOSSPATECH_ANALYTICS_BOOTED) return;
   window.__JOSSPATECH_ANALYTICS_BOOTED = true;
-
-  // HeyCatch is a static module in each page's head (scripts/heycatch-init.js).
-  // Do not inject it here — that starts after defer and drops the first pageview.
 
   var DEFAULTS = {
     goatcounter: 'https://josspatech.goatcounter.com/count',
@@ -31,16 +27,21 @@
     pocketbase: true,
     pbUrl: 'https://josspatech.pockethost.io',
     visitCollection: '_site_visits',
+    geoStampUrl: 'https://geo-stamp.morning-star-b5e0.workers.dev/',
   };
 
   var cfg = Object.assign({}, DEFAULTS, window.JOSSPATECH_ANALYTICS || {});
+  var VISITOR_KEY = 'jt_visitor_id_v1';
+  var FIRST_TOUCH_KEY = 'jt_first_touch_v1';
+  var GEO_SESSION_KEY = 'jt_geo_country_v1';
+  var lastVisitRecordId = null;
+  var pageShownAt = Date.now();
+  var engagedSent = false;
 
   function fullPath() {
     return (location.pathname + location.search + location.hash).slice(0, 400);
   }
 
-  // Short hops (/f /t /y …) replace into /?utm_source=heycatch&utm_campaign=LETTER.
-  // After that, document.referrer is empty or self → GoatCounter Sources shows Direct.
   var HEYCATCH_CAMPAIGN_SOURCE = {
     f: 'facebook',
     t: 'tiktok',
@@ -94,7 +95,7 @@
     var utmSource = (params.get('utm_source') || '').slice(0, 80);
     var utmMedium = (params.get('utm_medium') || '').slice(0, 80);
     var utmCampaign = (params.get('utm_campaign') || '').slice(0, 80);
-    // Product Hunt and many directories use ?ref=… rather than utm_source
+    var utmContent = (params.get('utm_content') || '').slice(0, 80);
     var refParam = (params.get('ref') || params.get('via') || '').slice(0, 80);
     var ref = document.referrer || '';
     var refHost = '';
@@ -125,14 +126,23 @@
     )
       source = 'social';
     else source = 'external';
-    var utmTag = [utmSource || (refParam ? 'ref:' + refParam : ''), utmMedium, utmCampaign]
+    var utmTag = [utmSource || (refParam ? 'ref:' + refParam : ''), utmMedium, utmCampaign, utmContent]
       .filter(Boolean)
       .join('|')
       .slice(0, 200);
-    return { source: source, refHost: refHost, ref: ref, utmTag: utmTag, channel: channel };
+    return {
+      source: source,
+      refHost: refHost,
+      ref: ref,
+      utmTag: utmTag,
+      channel: channel,
+      utmSource: utmSource,
+      utmMedium: utmMedium,
+      utmCampaign: utmCampaign,
+      utmContent: utmContent,
+    };
   }
 
-  /** GoatCounter Sources uses referrer; invent one from UTM when the hop wiped it. */
   function goatReferrer() {
     var meta = visitSourceMeta();
     var channel = meta.channel;
@@ -159,44 +169,188 @@
     return sid;
   }
 
+  function visitorId() {
+    try {
+      var id = localStorage.getItem(VISITOR_KEY);
+      if (id && /^[a-z0-9_-]{8,64}$/i.test(id)) return id;
+      id =
+        'v_' +
+        Math.random().toString(36).slice(2, 10) +
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 6);
+      localStorage.setItem(VISITOR_KEY, id);
+      return id;
+    } catch (e) {
+      return 'v_ephemeral_' + Math.random().toString(36).slice(2, 10);
+    }
+  }
+
+  function firstTouchFields(meta) {
+    var stored = null;
+    try {
+      var raw = localStorage.getItem(FIRST_TOUCH_KEY);
+      if (raw) stored = JSON.parse(raw);
+    } catch (e) {}
+    if (stored && stored.first_source) {
+      return {
+        first_source: String(stored.first_source || '').slice(0, 40),
+        first_medium: String(stored.first_medium || '').slice(0, 80),
+        first_campaign: String(stored.first_campaign || '').slice(0, 80),
+        first_content: String(stored.first_content || '').slice(0, 80),
+      };
+    }
+    var touch = {
+      first_source: String(meta.source || '').slice(0, 40),
+      first_medium: String(meta.utmMedium || '').slice(0, 80),
+      first_campaign: String(meta.utmCampaign || '').slice(0, 80),
+      first_content: String(meta.utmContent || '').slice(0, 80),
+    };
+    try {
+      localStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify(touch));
+    } catch (e2) {}
+    return touch;
+  }
+
+  function cachedCountry() {
+    try {
+      return sessionStorage.getItem(GEO_SESSION_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setCachedCountry(code) {
+    try {
+      if (code) sessionStorage.setItem(GEO_SESSION_KEY, String(code).slice(0, 2).toUpperCase());
+    } catch (e) {}
+  }
+
+  function ensureCountry(cb) {
+    var have = cachedCountry();
+    if (have) {
+      cb(have);
+      return;
+    }
+    var url = cfg.geoStampUrl || DEFAULTS.geoStampUrl;
+    if (!url) {
+      cb('');
+      return;
+    }
+    var done = false;
+    function finish(code) {
+      if (done) return;
+      done = true;
+      if (code) setCachedCountry(code);
+      cb(code || '');
+    }
+    var timer = setTimeout(function () {
+      finish('');
+    }, 1200);
+    try {
+      fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit' })
+        .then(function (r) {
+          return r.ok ? r.json() : {};
+        })
+        .then(function (j) {
+          clearTimeout(timer);
+          finish(j && j.country ? String(j.country) : '');
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          finish('');
+        });
+    } catch (e) {
+      clearTimeout(timer);
+      finish('');
+    }
+  }
+
+  function buildVisitPayload(page, extraRef, country) {
+    var ua = navigator.userAgent || '';
+    var meta = visitSourceMeta();
+    var touch = firstTouchFields(meta);
+    var refRaw =
+      (meta.utmTag ? 'utm:' + meta.utmTag + ' | ' : '') +
+      (extraRef ? extraRef + ' | ' : '') +
+      meta.ref;
+    var payload = {
+      page: String(page || fullPath()).slice(0, 400),
+      referrer_host: meta.refHost.slice(0, 120),
+      referrer_raw: refRaw.slice(0, 500),
+      user_agent: ua.slice(0, 300),
+      session_id: sessionId(),
+      source: meta.source,
+      visitor_id: visitorId(),
+      locale: String(navigator.language || '').slice(0, 32),
+      first_source: touch.first_source,
+      first_medium: touch.first_medium,
+      first_campaign: touch.first_campaign,
+      first_content: touch.first_content,
+    };
+    if (country) payload.country = String(country).slice(0, 2).toUpperCase();
+    return payload;
+  }
+
   function postPocketBase(page, extraRef) {
     if (cfg.pocketbase === false) return;
     try {
       var ua = navigator.userAgent || '';
-      // Skip obvious crawlers so admin matches GoatCounter-ish human traffic
-      if (isBotUa(ua) && String(page || '').indexOf('outbound:') !== 0) return;
+      if (isBotUa(ua) && String(page || '').indexOf('outbound:') !== 0 && String(page || '').indexOf('click:') !== 0)
+        return;
       var PB = cfg.pbUrl || DEFAULTS.pbUrl;
       var VISIT_COL = cfg.visitCollection || DEFAULTS.visitCollection;
-      var meta = visitSourceMeta();
-      var refRaw =
-        (meta.utmTag ? 'utm:' + meta.utmTag + ' | ' : '') +
-        (extraRef ? extraRef + ' | ' : '') +
-        meta.ref;
-      var body = JSON.stringify({
-        page: String(page || fullPath()).slice(0, 400),
-        referrer_host: meta.refHost.slice(0, 120),
-        referrer_raw: refRaw.slice(0, 500),
-        user_agent: ua.slice(0, 300),
-        session_id: sessionId(),
-        source: meta.source,
-      });
       var url = PB + '/api/collections/' + VISIT_COL + '/records';
-      // Prefer fetch+keepalive. sendBeacon(application/json) often returns true on
-      // cross-origin PocketBase POSTs but the request never lands (silent drop),
-      // which made GoatCounter >> admin/_site_visits.
+
+      function send(country) {
+        var bodyObj = buildVisitPayload(page, extraRef, country);
+        var body = JSON.stringify(bodyObj);
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body,
+          keepalive: true,
+          mode: 'cors',
+        })
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (j) {
+            if (j && j.id && String(page || '').indexOf('outbound:') !== 0 && String(page || '').indexOf('click:') !== 0) {
+              lastVisitRecordId = j.id;
+              pageShownAt = Date.now();
+              engagedSent = false;
+            }
+          })
+          .catch(function () {
+            try {
+              if (navigator.sendBeacon) {
+                navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+              }
+            } catch (e2) {}
+          });
+      }
+
+      ensureCountry(send);
+    } catch (e) {}
+  }
+
+  function patchEngagedSeconds() {
+    if (engagedSent || !lastVisitRecordId) return;
+    engagedSent = true;
+    try {
+      var secs = Math.max(0, Math.round((Date.now() - pageShownAt) / 1000));
+      if (secs < 1) return;
+      var PB = cfg.pbUrl || DEFAULTS.pbUrl;
+      var VISIT_COL = cfg.visitCollection || DEFAULTS.visitCollection;
+      var url = PB + '/api/collections/' + VISIT_COL + '/records/' + encodeURIComponent(lastVisitRecordId);
+      var body = JSON.stringify({ engaged_seconds: secs });
       fetch(url, {
-        method: 'POST',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: body,
         keepalive: true,
         mode: 'cors',
-      }).catch(function () {
-        try {
-          if (navigator.sendBeacon) {
-            navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
-          }
-        } catch (e2) {}
-      });
+      }).catch(function () {});
     } catch (e) {}
   }
 
@@ -227,7 +381,6 @@
     }, 50);
   }
 
-  /** Map store URLs → GoatCounter event name (no leading slash). */
   function classifyStoreHref(href) {
     try {
       var u = new URL(href, location.href);
@@ -274,20 +427,13 @@
 
   function trackStoreOutbound(info, href) {
     var now = Date.now();
-    // Dedupe pointerdown + click on the same badge
     if (_lastStoreTrack.href === href && now - _lastStoreTrack.t < 1500) return;
     _lastStoreTrack = { href: href, t: now };
-    // GoatCounter Events tab (event:true — path is the event name)
     countGoat(info.event, { title: info.title, event: true, no_session: true });
-    // PocketBase: filter page startsWith outbound:
     postPocketBase('outbound:' + info.event, 'href:' + String(href || '').slice(0, 200) + ' | from:' + fullPath());
   }
 
   function onStoreLinkIntent(e) {
-    // Do not bail on defaultPrevented: heycatch-init owns store navigation
-    // (preventDefault + window.open) so its beacon isn't cancelled. That runs
-    // first in capture; if we skip here, admin/traffic never gets outbound:*
-    // rows and store-tap rates go silently to zero while HeyCatch still counts.
     if (e.type === 'click' && e.button != null && e.button !== 0) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var el = e.target;
@@ -299,12 +445,26 @@
     trackStoreOutbound(info, a.href);
   }
 
-  // pointerdown fires before navigation; click covers keyboard activation
+  function onCuratedTrackClick(e) {
+    if (e.type === 'click' && e.button != null && e.button !== 0) return;
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var hit = el.closest('[data-track]');
+    if (!hit) return;
+    var name = hit.getAttribute('data-track');
+    if (!name || !/^[a-z0-9_.:-]{1,64}$/i.test(name)) return;
+    postPocketBase('click:' + name, 'from:' + fullPath());
+  }
+
   document.addEventListener('pointerdown', onStoreLinkIntent, true);
   document.addEventListener('click', onStoreLinkIntent, true);
+  document.addEventListener('click', onCuratedTrackClick, true);
 
-  // GoatCounter: include hash so /#hhh and /?utm…#hhh are distinct paths.
-  // referrer callback restores social source after /f|/t|… hops wipe document.referrer.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') patchEngagedSeconds();
+  });
+  window.addEventListener('pagehide', patchEngagedSeconds);
+
   try {
     if (cfg.goatcounter && typeof cfg.goatcounter === 'string') {
       window.goatcounter = window.goatcounter || {};
@@ -318,7 +478,6 @@
     }
   } catch (e) {}
 
-  // Cloudflare Web Analytics (first paint / full navigation only — no hash SPA API)
   try {
     if (cfg.cloudflareToken && typeof cfg.cloudflareToken === 'string') {
       var c = document.createElement('script');
@@ -331,11 +490,11 @@
 
   postPocketBaseVisit();
 
-  // In-page product switches (#hhh / #pbj / #cvc) — GoatCounter + PocketBase only
   var lastHashPath = fullPath();
   window.addEventListener('hashchange', function () {
     var next = fullPath();
     if (next === lastHashPath) return;
+    patchEngagedSeconds();
     lastHashPath = next;
     countGoat(next);
     postPocketBaseVisit();
