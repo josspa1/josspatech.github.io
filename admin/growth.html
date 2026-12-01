@@ -191,11 +191,19 @@
         </div>
         <div class="gr-card" id="ratingsPanel">
           <h3>Store ratings</h3>
-          <p class="sub">Play | Apple side-by-side (never blended). Via store-ratings worker (daily cache).</p>
+          <p class="sub">Play | Apple side-by-side (never blended). Via store-ratings worker (daily cache). Same secrets unlock Installs below.</p>
           <div class="ref-actions" style="margin:0 0 10px">
             <button type="button" class="m-btn" onclick="ratingsRefresh()">Load ratings</button>
           </div>
           <div id="ratingsBody"><p class="gr-empty">Waiting on store API keys in the worker.</p></div>
+        </div>
+        <div class="gr-card" id="installsPanel">
+          <h3>Store installs vs first-opens</h3>
+          <p class="sub">Store-reported installs (lag 24–48h / Play CSV 3–7d) beside our <code>app_opened</code> first-opens — labeled columns, never blended. One Part 8 secrets paste unlocks ratings + installs.</p>
+          <div class="ref-actions" style="margin:0 0 10px">
+            <button type="button" class="m-btn" onclick="installsRefresh()">Load installs</button>
+          </div>
+          <div id="installsBody"><p class="gr-empty">Waiting on store API keys in the worker. Refresh Growth first so first-opens can fill.</p></div>
         </div>
         <div class="gr-range" id="grRange">
           <button type="button" data-range="today" class="active">Today</button>
@@ -251,6 +259,8 @@
     const GR_LS_META = "jt_growth_meta_v1";
     const GR_FIELDS =
       "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country,locale,visitor_id,first_source,first_medium,first_campaign,first_content,engaged_seconds";
+    /** Last Growth metrics object — Installs panel reads first-opens from here (camping). */
+    let grLastMetrics = null;
     let grMeta = {
       asOf: null,
       lastPullAt: null,
@@ -440,8 +450,61 @@
         body.innerHTML = `<p class="gr-empty">Worker unreachable: ${grEsc(e.message || e)}</p>`;
       }
     }
+
+    /** First-opens in the current Growth window from already-pulled app rows (camping). */
+    function grFirstOpensByApp() {
+      const out = { hhh: 0, cvc: 0, pbj: 0, unscribe: 0 };
+      try {
+        const m = grLastMetrics;
+        if (!m || !m.opensByApp) return out;
+        const map = m.opensByApp;
+        for (const k of Object.keys(out)) {
+          out[k] = map instanceof Map ? Number(map.get(k) || 0) : Number(map[k] || 0);
+        }
+      } catch (_) {}
+      return out;
+    }
+
+    async function installsRefresh() {
+      const body = document.getElementById("installsBody");
+      if (!body) return;
+      body.innerHTML = `<p class="gr-empty">Loading store installs…</p>`;
+      try {
+        const r = await fetch("https://store-ratings.morning-star-b5e0.workers.dev/installs", {
+          headers: { Accept: "application/json" },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          body.innerHTML = `<p class="gr-empty">${grEsc(j.error || "HTTP " + r.status)} — keys may be unset.</p>`;
+          return;
+        }
+        const first = grFirstOpensByApp();
+        const apps = Array.isArray(j.apps) ? j.apps : [];
+        const rows = apps
+          .map((a) => {
+            const id = String(a.id || "").toLowerCase();
+            const fo = first[id] ?? "—";
+            const playErr = a.play_error ? `<br><span class="gr-reason">${grEsc(a.play_error)}</span>` : "";
+            const appleErr = a.apple_error ? `<br><span class="gr-reason">${grEsc(a.apple_error)}</span>` : "";
+            return `<tr>
+              <td>${grEsc(a.label || a.id)}</td>
+              <td class="num">Play ${a.play_installs ?? "—"}${a.play_as_of ? `<div class="gr-reason">as-of ${grEsc(a.play_as_of)}</div>` : ""}${playErr}</td>
+              <td class="num">Apple ${a.apple_installs ?? "—"}${a.apple_as_of ? `<div class="gr-reason">as-of ${grEsc(a.apple_as_of)}</div>` : ""}${appleErr}</td>
+              <td class="num">Ours ${fo}<div class="gr-reason">first-opens (this Growth window)</div></td>
+            </tr>`;
+          })
+          .join("");
+        body.innerHTML = `<p class="gr-reason">Worker as-of ${grEsc(j.as_of || "—")}${j.cached ? " · cached 24h" : ""} · store numbers lag; never blended with ours.</p>
+          <p class="gr-reason">${grEsc(j.one_paste || "")}</p>
+          <table class="gr-table"><thead><tr><th>App</th><th>Play installs (store)</th><th>Apple installs (store)</th><th>Our first-opens</th></tr></thead>
+          <tbody>${rows}</tbody></table>`;
+      } catch (e) {
+        body.innerHTML = `<p class="gr-empty">Worker unreachable: ${grEsc(e.message || e)}</p>`;
+      }
+    }
     window.moneyRefresh = moneyRefresh;
     window.ratingsRefresh = ratingsRefresh;
+    window.installsRefresh = installsRefresh;
 
     const GR_APPS = [
       { id: "hhh", label: "HHH" },
@@ -1191,6 +1254,7 @@
       const { site, apps } = grFilterPlat(siteCur, appCur);
       const lookFiltered = grFilterPlat([], appLookback);
       const m = grAttachRetention(grMetrics(site, apps), lookFiltered.apps, win);
+      grLastMetrics = m;
       const checkout = grCheckoutHealth(apps);
       // New vs returning from earliest day across the full cached site pull.
       {
