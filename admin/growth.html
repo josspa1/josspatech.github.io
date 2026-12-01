@@ -1152,6 +1152,203 @@
       return `<div>${parts.join("")}<p class="gr-apps">Opens by app (row counts): ${grEsc(appBits)}</p></div>`;
     }
 
+    /**
+     * Closed trial cohorts from pulled app rows (devices = grSessionKey).
+     * Does not change funnel window totals. Used-it = core value within 14d of trial start.
+     * Ended = trial start ≥15 calendar days ago (ET).
+     */
+    function grTrialCohorts(appRows) {
+      const today = grTodayKey();
+      let covFrom = null;
+      let covTo = null;
+      // app -> device -> { startDay, used, paid }
+      const byAppDev = new Map();
+      for (const a of GR_APPS) byAppDev.set(a.id, new Map());
+
+      for (const r of appRows || []) {
+        const day = grDayKeyEt(r.created);
+        if (day) {
+          if (!covFrom || day < covFrom) covFrom = day;
+          if (!covTo || day > covTo) covTo = day;
+        }
+        const parsed = grParseApp(r);
+        if (!parsed) continue;
+        const appMap = byAppDev.get(parsed.app);
+        if (!appMap) continue;
+        const dk = grSessionKey(r);
+        if (!dk) continue;
+        if (!appMap.has(dk)) appMap.set(dk, { startDay: null, used: false, paid: false });
+        const st = appMap.get(dk);
+        if (grEventMatch(parsed.event, "trial") && day) {
+          if (!st.startDay || day < st.startDay) st.startDay = day;
+        }
+        if (grEventMatch(parsed.event, "paying")) st.paid = true;
+        if (grEventMatch(parsed.event, "value") && day) {
+          // Defer used check until startDay known — second pass below stores value days.
+          if (!st._valueDays) st._valueDays = [];
+          st._valueDays.push(day);
+        }
+      }
+
+      function summarize(appMap) {
+        let started = 0;
+        let used = 0;
+        let still = 0;
+        let ended = 0;
+        let paid = 0;
+        let endedUsed = 0;
+        let endedUsedPaid = 0;
+        let endedUsedNoPay = 0;
+        let endedNever = 0;
+        let endedNeverPaid = 0;
+        let leftEdge = false;
+        for (const st of appMap.values()) {
+          if (!st.startDay) continue;
+          started += 1;
+          if (covFrom && st.startDay === covFrom) leftEdge = true;
+          let didUse = false;
+          for (const vd of st._valueDays || []) {
+            const d = grDaysBetween(st.startDay, vd);
+            if (d >= 0 && d <= 14) {
+              didUse = true;
+              break;
+            }
+          }
+          st.used = didUse;
+          if (didUse) used += 1;
+          const age = grDaysBetween(st.startDay, today);
+          if (age < 15) {
+            still += 1;
+          } else {
+            ended += 1;
+            if (st.paid) paid += 1;
+            if (didUse) {
+              endedUsed += 1;
+              if (st.paid) endedUsedPaid += 1;
+              else endedUsedNoPay += 1;
+            } else {
+              endedNever += 1;
+              if (st.paid) endedNeverPaid += 1;
+            }
+          }
+        }
+        const neverUsed = Math.max(0, started - used);
+        const didntPay = Math.max(0, ended - paid);
+        const headlinePct =
+          endedUsed > 0 ? Math.min(100, Math.max(0, (100 * endedUsedPaid) / endedUsed)) : null;
+        return {
+          started,
+          used,
+          neverUsed,
+          still,
+          ended,
+          paid,
+          didntPay,
+          endedUsed,
+          endedUsedPaid,
+          endedUsedNoPay,
+          endedNever,
+          endedNeverPaid,
+          headlinePct,
+          leftEdge,
+        };
+      }
+
+      const perApp = {};
+      const totalMap = new Map();
+      for (const a of GR_APPS) {
+        const appMap = byAppDev.get(a.id);
+        perApp[a.id] = summarize(appMap);
+        for (const [dk, st] of appMap.entries()) {
+          if (!st.startDay) continue;
+          const key = a.id + "::" + dk;
+          totalMap.set(key, st);
+        }
+      }
+      // Total = union of per-app device rows (same device in two apps counts twice as two trials).
+      const total = summarize(totalMap);
+      let incomplete = false;
+      if (!covFrom || !covTo) incomplete = true;
+      else {
+        for (const a of GR_APPS) {
+          if (perApp[a.id].leftEdge) incomplete = true;
+        }
+        if (total.leftEdge) incomplete = true;
+        // Use-window may extend past pull end for recent starts still in coverage.
+        if (covTo < today) incomplete = true;
+      }
+      return {
+        perApp,
+        total,
+        coverageFrom: covFrom,
+        coverageTo: covTo,
+        incomplete,
+        today,
+      };
+    }
+
+    function grTrialCohortsHtml(tc) {
+      if (!tc || (!tc.coverageFrom && !tc.total.started)) {
+        return `<div class="gr-card" id="trialCohortsPanel">
+          <h3>Trial cohorts</h3>
+          <p class="sub">Device counts from pulled app rows — Refresh first.</p>
+          <p class="gr-empty">No app rows in the camping pull yet.</p>
+        </div>`;
+      }
+      const covLabel =
+        tc.coverageFrom && tc.coverageTo
+          ? `${grFmtDay(tc.coverageFrom)} – ${grFmtDay(tc.coverageTo)}`
+          : "—";
+      const completeLabel = tc.incomplete
+        ? `<span class="gr-pill bad">Partial coverage — not a complete closed cohort</span>`
+        : `<span class="gr-pill ok">Coverage matches pull</span>`;
+      const cols = [...GR_APPS.map((a) => ({ id: a.id, label: a.label })), { id: "_total", label: "Total" }];
+      const cell = (n) => `<td class="num">${n}</td>`;
+      const row = (label, pick) => {
+        const cells = cols
+          .map((c) => {
+            const s = c.id === "_total" ? tc.total : tc.perApp[c.id];
+            return cell(pick(s));
+          })
+          .join("");
+        return `<tr><td>${grEsc(label)}</td>${cells}</tr>`;
+      };
+      const headPct = (s) =>
+        s.headlinePct == null ? "—" : s.headlinePct.toFixed(0) + "%";
+      const headlineBits = cols
+        .map((c) => {
+          const s = c.id === "_total" ? tc.total : tc.perApp[c.id];
+          return `<strong>${grEsc(c.label)}</strong> ${headPct(s)} paid of ended-who-used (${s.endedUsedPaid}/${s.endedUsed} devices)`;
+        })
+        .join(" · ");
+      return `<div class="gr-card" id="trialCohortsPanel">
+        <h3>Trial cohorts</h3>
+        <p class="sub">
+          Counts are <strong>devices</strong> (same key as Growth app rows: <code>session_id</code>), never event counts.
+          Started → used core value within 14 days · Ended = trial start ≥15 days ago (ET) · Paid = <code>trial_converted</code> among Ended.
+          Funnel window totals above are unchanged.
+        </p>
+        <p class="gr-reason">Pull coverage: ${grEsc(covLabel)} · as-of camping pull · ${completeLabel}</p>
+        <p class="gr-verdict ok" style="margin:10px 0">Headline (Ended who used it → paid): ${headlineBits}</p>
+        <table class="gr-table">
+          <thead><tr><th>Metric (devices)</th>${cols.map((c) => `<th class="num">${grEsc(c.label)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${row("Started", (s) => s.started)}
+            ${row("Used it", (s) => s.used)}
+            ${row("Never used it", (s) => s.neverUsed)}
+            ${row("Still in trial", (s) => s.still)}
+            ${row("Ended", (s) => s.ended)}
+            ${row("Paid (of Ended)", (s) => s.paid)}
+            ${row("Didn't pay (of Ended)", (s) => s.didntPay)}
+            ${row("Used it → Paid", (s) => s.endedUsedPaid)}
+            ${row("Used it → Didn't pay", (s) => s.endedUsedNoPay)}
+            ${row("Never-used among Ended", (s) => s.endedNever)}
+            ${row("Never-used Ended who paid", (s) => s.endedNeverPaid)}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
     function grChannelTable(rows, empty) {
       if (!rows.length) return `<p class="gr-empty">${grEsc(empty)}</p>`;
       return `<table class="gr-table">
@@ -1256,6 +1453,9 @@
       const m = grAttachRetention(grMetrics(site, apps), lookFiltered.apps, win);
       grLastMetrics = m;
       const checkout = grCheckoutHealth(apps);
+      // Trial cohorts: all pulled app rows (platform-filtered), not the funnel window slice.
+      const cohortApps = grFilterPlat([], cache.app || []).apps;
+      const trialCohorts = grTrialCohorts(cohortApps);
       // New vs returning from earliest day across the full cached site pull.
       {
         const earliest = new Map();
@@ -1333,6 +1533,7 @@
           <p class="sub">Site → store → open → trial → core value → paying.</p>
           ${grFunnelHtml(m)}
         </div>
+        ${grTrialCohortsHtml(trialCohorts)}
         <div class="gr-card">
           <h3>Retention (came back)</h3>
           <p class="sub">
