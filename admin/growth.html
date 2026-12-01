@@ -249,9 +249,8 @@
     const GR_LS_SITE = "jt_growth_site_days_v1";
     const GR_LS_APP = "jt_growth_app_days_v1";
     const GR_LS_META = "jt_growth_meta_v1";
-    // country already on _site_visits. locale/visitor_id/first_*/engaged_seconds wait on schema (Part 1a) — unknown fields in `fields=` 400 the pull.
     const GR_FIELDS =
-      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country";
+      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country,locale,visitor_id,first_source,first_medium,first_campaign,first_content,engaged_seconds";
     let grMeta = {
       asOf: null,
       lastPullAt: null,

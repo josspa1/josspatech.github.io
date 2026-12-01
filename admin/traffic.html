@@ -271,9 +271,8 @@
     const TR_CHUNK_PAUSE_MS = 900;
     /** Refuse admin pulls if /api/health is slower than this (ms) — apps need headroom. */
     const TR_HEALTH_MAX_MS = 2500;
-    // country is live; locale/visitor_id/first_*/engaged_seconds wait on schema — omit from fields= until then.
     const TR_FIELDS =
-      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country";
+      "id,page,created,session_id,referrer_host,referrer_raw,source,user_agent,country,locale,visitor_id,first_source,first_medium,first_campaign,first_content,engaged_seconds";
     let trAbort = false;
 
     function trDayKeyEt(iso) {
