@@ -255,8 +255,11 @@
     let trCacheFrom = null;
     let trCacheTo = null;
     let trFetchInFlight = false;
-    /** ET day → Map(id → row). Session-only; survives range switches without re-pull. */
+    /** ET day → Map(id → row). Persisted for camping (open = 0 requests). */
     const trDayBuckets = new Map();
+    const TR_LS_DAYS = "jt_traffic_days_v1";
+    const TR_LS_META = "jt_traffic_meta_v1";
+    let trMeta = { lastPullAt: null, lastReqCount: 0, lastRowCount: 0 };
     /** Soft History depth (All/History button). Grows via Load older up to TR_MAX_SPAN_DAYS. */
     let trHistoryDepth = 30;
     const TR_MAX_SPAN_DAYS = 90;
@@ -1661,6 +1664,29 @@
         if (!trDayBuckets.has(d)) trDayBuckets.set(d, new Map());
       }
     }
+    function trPersistBuckets() {
+      try {
+        const o = {};
+        for (const [day, inner] of trDayBuckets.entries()) o[day] = [...inner.values()];
+        localStorage.setItem(TR_LS_DAYS, JSON.stringify(o));
+        localStorage.setItem(TR_LS_META, JSON.stringify(trMeta));
+      } catch (e) {}
+    }
+    function trLoadBuckets() {
+      try {
+        const raw = localStorage.getItem(TR_LS_DAYS);
+        if (raw) {
+          const o = JSON.parse(raw);
+          for (const day of Object.keys(o || {})) {
+            const m = new Map();
+            for (const r of o[day] || []) if (r && r.id) m.set(r.id, r);
+            trDayBuckets.set(day, m);
+          }
+        }
+        const meta = JSON.parse(localStorage.getItem(TR_LS_META) || "null");
+        if (meta) trMeta = Object.assign(trMeta, meta);
+      } catch (e) {}
+    }
 
     function trRowsFromBuckets(from, to) {
       const out = [];
@@ -1946,6 +1972,9 @@
           status.textContent =
             `Done · ${loadedChunks} chunk(s) · ${trCacheRows.length} rows · ${trDayBuckets.size} days in tab · ${new Date().toLocaleTimeString()}`;
         }
+        trMeta.lastPullAt = new Date().toISOString();
+        trMeta.lastRowCount = (trCacheRows || []).length;
+        trPersistBuckets();
       } catch (e) {
         const msg = String(e && e.message ? e.message : e);
         const dead =
@@ -1982,8 +2011,24 @@
       trTo = document.getElementById("trTo").value;
       const social = document.getElementById("trSocial");
       if (social) social.value = localStorage.getItem("jt_social_notes") || "";
-      // Initial paint: honest empty state (not bare zeros).
-      trRender([]);
+      trLoadBuckets();
+      if (trDayBuckets.size) {
+        trDataLoaded = true;
+        const need = trNeededSpan();
+        trRebuildCache(need);
+        trRender(trCacheRows || []);
+        const status = document.getElementById("trStatus");
+        if (status) {
+          const age = trMeta.lastPullAt
+            ? Math.max(0, Math.round((Date.now() - new Date(trMeta.lastPullAt).getTime()) / 60000)) + "m ago"
+            : "unknown age";
+          status.textContent =
+            `Camping · ${(trCacheRows || []).length} rows · ${trDayBuckets.size} days · as-of ${age} · 0 requests`;
+        }
+      } else {
+        // Initial paint: honest empty state (not bare zeros).
+        trRender([]);
+      }
 
       document.getElementById("trRange").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-range]");

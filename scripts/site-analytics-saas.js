@@ -433,6 +433,16 @@
     postPocketBase('outbound:' + info.event, 'href:' + String(href || '').slice(0, 200) + ' | from:' + fullPath());
   }
 
+  function trackClockworksOutbound(href) {
+    var now = Date.now();
+    if (_lastStoreTrack.href === href && now - _lastStoreTrack.t < 1500) return;
+    _lastStoreTrack = { href: href, t: now };
+    postPocketBase(
+      'outbound:clockworks',
+      'href:' + String(href || '').slice(0, 200) + ' | from:' + fullPath()
+    );
+  }
+
   function onStoreLinkIntent(e) {
     if (e.type === 'click' && e.button != null && e.button !== 0) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -441,8 +451,16 @@
     var a = el.closest('a[href]');
     if (!a || !a.href) return;
     var info = classifyStoreHref(a.href);
-    if (!info) return;
-    trackStoreOutbound(info, a.href);
+    if (info) {
+      trackStoreOutbound(info, a.href);
+      return;
+    }
+    try {
+      var u = new URL(a.href, location.href);
+      if (/(^|\.)clockworks\.com$/i.test(u.hostname || '')) {
+        trackClockworksOutbound(a.href);
+      }
+    } catch (err) {}
   }
 
   function onCuratedTrackClick(e) {

@@ -87,6 +87,14 @@
           <h3>Website</h3>
           <p>Pages, referrers, store badge taps — PocketBase only, no Workers.</p>
         </a>
+        <a class="hub-card" href="growth.html">
+          <h3>Growth</h3>
+          <p>Leak funnel · RevenueCat · Clockworks · ratings · our money history.</p>
+        </a>
+        <a class="hub-card" href="journeys.html">
+          <h3>Journeys</h3>
+          <p>Visitor timelines from Nov 6 — camping day cache.</p>
+        </a>
         <a class="hub-card" href="funnels.html">
           <h3>Funnels</h3>
           <p>Where you lost them step by step · sale outcomes · Android/iPhone split.</p>
@@ -143,12 +151,47 @@
       <div id="hubKeySetup" class="hub-setup" hidden></div>
       <div class="hub-status" id="hubBriefStatus">
         <p class="section-explainer" style="margin-bottom:8px;">Brief status (health ping only — no KV reads on load).</p>
+        <div id="hubSiteToday" class="infra-panel" style="margin-bottom:10px">
+          <strong>Website · Today (ET)</strong>
+          <div id="hubSiteTodayBody" style="margin-top:6px;font-size:13px;color:var(--text-dim)">Camping from Traffic Fill cache…</div>
+        </div>
         <div id="hubStatusLines">Sign in to see ops summary.</div>
       </div>
     </section>
   </div>
-  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-nav.js?v=cc-stats-20261201-p9"></script>
+  <script src="shared/admin-common.js?v=cc-stats-20261201-p9"></script>
+  <script src="shared/admin-app.js?v=cc-stats-20261201-p9"></script>
+  <script>
+    (function hubSiteTodayFromTrafficCache() {
+      const el = document.getElementById("hubSiteTodayBody");
+      if (!el) return;
+      try {
+        const raw = localStorage.getItem("jt_traffic_days_v1");
+        const meta = JSON.parse(localStorage.getItem("jt_traffic_meta_v1") || "null");
+        if (!raw) {
+          el.textContent = "No Traffic Fill cache yet — open Website → Fill missing once; this row will then populate with 0 hub requests.";
+          return;
+        }
+        const o = JSON.parse(raw);
+        const today = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+        }).format(new Date());
+        const rows = o[today] || [];
+        const pageviews = rows.filter((r) => {
+          const p = String(r.page || "");
+          return p.indexOf("app:") !== 0 && p.indexOf("outbound:") !== 0;
+        });
+        const sessions = new Set(pageviews.map((r) => r.session_id).filter(Boolean)).size;
+        const taps = rows.filter((r) => String(r.page || "").indexOf("outbound:") === 0).length;
+        const age = meta && meta.lastPullAt
+          ? Math.max(0, Math.round((Date.now() - new Date(meta.lastPullAt).getTime()) / 60000)) + "m ago"
+          : "unknown";
+        el.innerHTML = `<strong>${sessions}</strong> sessions · <strong>${pageviews.length}</strong> pageviews · <strong>${taps}</strong> store taps · as-of ${age} · 0 requests (from Traffic Fill)`;
+      } catch (e) {
+        el.textContent = "Traffic cache unreadable.";
+      }
+    })();
+  </script>
 </body>
 </html>
