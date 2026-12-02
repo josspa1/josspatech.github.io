@@ -177,12 +177,6 @@
             <button type="button" class="m-btn accent" onclick="rcRefresh()">Load RevenueCat</button>
           </div>
           <div id="rcBody"><p class="gr-rc-setup">Set the X-RC-Key to load.</p></div>
-          <h3 style="margin-top:18px">History (ours)</h3>
-          <p class="sub">PocketBase <code>money_events</code> copy from RevenueCat webhooks — labeled separately, never blended. RC stays the money arbiter.</p>
-          <div class="ref-actions" style="margin:0 0 10px">
-            <button type="button" class="m-btn" onclick="moneyRefresh()">Load our money history</button>
-          </div>
-          <div id="moneyBody"><p class="gr-empty">Click Load — needs money_events collection + rc-webhook.</p></div>
         </div>
         <div class="gr-card" id="cwPanel">
           <h3>Clockworks two-way</h3>
@@ -375,40 +369,6 @@
       }
     }
 
-    async function moneyRefresh() {
-      const body = document.getElementById("moneyBody");
-      if (!body) return;
-      body.innerHTML = `<p class="gr-empty">Loading money_events…</p>`;
-      try {
-        const params = new URLSearchParams({
-          perPage: "100",
-          sort: "-event_created",
-          fields: "id,app,event_type,amount,currency,rc_event_id,event_created",
-        });
-        const res = await pbAuth(`/api/collections/money_events/records?${params}`);
-        if (!res.ok) {
-          body.innerHTML = `<p class="gr-empty">money_events unavailable (${res.status}). Create the collection + wire rc-webhook.</p>`;
-          return;
-        }
-        const data = await res.json();
-        const items = data.items || [];
-        if (!items.length) {
-          body.innerHTML = `<p class="gr-empty">0 money_events yet — webhook not receiving or no events.</p>`;
-          return;
-        }
-        body.innerHTML = `<table class="gr-table"><thead><tr><th>When</th><th>App</th><th>Type</th><th class="num">Amount</th><th>RC id</th></tr></thead><tbody>${items
-          .map((r) => {
-            const when = r.event_created
-              ? new Date(r.event_created).toLocaleString("en-US", { timeZone: "America/New_York" })
-              : "—";
-            return `<tr><td>${grEsc(when)}</td><td>${grEsc(r.app)}</td><td>${grEsc(r.event_type)}</td><td class="num">${grEsc(String(r.amount))} ${grEsc(r.currency || "")}</td><td><code>${grEsc(String(r.rc_event_id || "").slice(0, 16))}</code></td></tr>`;
-          })
-          .join("")}</tbody></table>`;
-      } catch (e) {
-        body.innerHTML = `<p class="gr-empty">Error: ${grEsc(e.message || e)}</p>`;
-      }
-    }
-
     function grClockworksHtml(siteRows) {
       const inboundRef = siteRows.filter((r) => /clockworks/i.test(String(r.referrer_host || "") + " " + String(r.referrer_raw || "")));
       const landCw = siteRows.filter((r) => {
@@ -502,7 +462,6 @@
         body.innerHTML = `<p class="gr-empty">Worker unreachable: ${grEsc(e.message || e)}</p>`;
       }
     }
-    window.moneyRefresh = moneyRefresh;
     window.ratingsRefresh = ratingsRefresh;
     window.installsRefresh = installsRefresh;
 
