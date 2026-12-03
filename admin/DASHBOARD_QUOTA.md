@@ -14,6 +14,7 @@ Live: https://josspatech.com/admin/
 | `/admin/workers.html` | `workers.html` | Worker Monitoring PBJ/HHH/CVC + Thresholds & Baselines |
 | `/admin/referrals.html` | `referrals.html` | HHH Partner Referrals — All stats (Joe) + JJ shareable tab + **JJ report (cache only)** |
 | `/admin/creators.html` | `creators.html` | Soft-gift / creator promo codes — HHH (+ CVC when seeded); point `GET /ops/promo-codes` only |
+| `/admin/telemetry.html` | `telemetry.html` | App telemetry — people vs uses; **one** `GET /ops/telemetry/by-code` or `by-feature` per Refresh (HHH worker + PB); `sessionStorage` cache `pbj_dash_cache_telemetry` |
 | `/admin/ocr-quota.html` | `ocr-quota.html` | PBJ OCR quota, Teller status, OpenCellID quota |
 | `/admin/josspatech-dashboard.html` | redirect | → `index.html` (backward compat) |
 
@@ -31,7 +32,7 @@ Live: https://josspatech.com/admin/
 
 Worker stats (`wmCache`), PBJ OCR (`ocrQuotaCache`), and HHH referrals (`refLastData`) are written to `sessionStorage` on every manual refresh. Navigating between `workers.html`, `app-pbj.html`, `ocr-quota.html`, etc. **reuses cached data** — no KV re-fetch until you click Refresh. Refresh on any page updates the cache for all pages in the same browser tab.
 
-Keys: `pbj_dash_cache_wm`, `pbj_dash_cache_ocr`, `pbj_dash_cache_ref`, `pbj_dash_cache_fw`
+Keys: `pbj_dash_cache_wm`, `pbj_dash_cache_ocr`, `pbj_dash_cache_ref`, `pbj_dash_cache_fw`, `pbj_dash_cache_telemetry`
 
 ## Stale-data warning
 
@@ -44,6 +45,7 @@ If **any** cached slot (`wm`, `ocr`, `ref`, `fw`) has a `fetchedAt` older than *
 | **Light** | `GET /` health only | 0 per worker |
 | **Medium** | Today's quota counters (`/ops/stats` or `/ocr/quota/stats`) | ~6 per worker (~18 PBJ+HHH+CVC) |
 | **Heavy · KV** | 12-month `cost_history` rollups | ~15–25 per worker (~60 total) |
+| **Telemetry** | `GET /ops/telemetry/by-code` or `by-feature` | 1 worker call + PocketBase page reads server-side (cap 20×500 rows); panel = 0 extra until Refresh |
 
 **Do not** re-enable auto-polling of Worker KV or global `COST_GRAPH_ENABLED` — burned ~113k KV reads/day at 1m intervals.
 

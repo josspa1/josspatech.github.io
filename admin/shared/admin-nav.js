@@ -12,6 +12,7 @@
     { href: "journeys.html", page: "journeys", label: "Journeys" },
     { href: "funnels.html", page: "funnels", label: "Funnels" },
     { href: "screens.html", page: "screens", label: "Features" },
+    { href: "telemetry.html", page: "telemetry", label: "Telemetry" },
     { href: "ocr-quota.html", page: "ocr", label: "OCR" },
     { href: "flywheel.html", page: "flywheel", label: "Flywheel" },
     { href: "/stocks/", page: "stocks", label: "Stocks" },
