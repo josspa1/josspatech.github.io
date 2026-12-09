@@ -321,12 +321,18 @@
       const apps = Array.isArray(data.apps) ? data.apps : [];
       const rows = apps.map((a) => {
         const err = a.error ? ` <span class="gr-pill bad">${grEsc(a.error)}</span>` : "";
+        const pass = a.pass_7_days || {};
+        const passCell = pass.product == null
+          ? "—"
+          : `${rcNum(pass.all_time)} / ${rcNum(pass.last_30d)}`;
+        const passHint = pass.note || pass.error || "";
         return `<tr>
           <td>${grEsc(a.label || a.id)}${err}</td>
           <td class="num">${rcNum(a.active_trials)}</td>
           <td class="num">${rcNum(a.active_subscriptions)}</td>
           <td class="num">${rcMoney(a.mrr)}</td>
           <td class="num">${rcPct(a.trial_conversion_rate)}</td>
+          <td class="num" title="${grEsc(passHint)}">${passCell}</td>
         </tr>`;
       }).join("");
       body.innerHTML = `
@@ -337,10 +343,10 @@
           <div class="gr-rc-kpi"><div class="k">Revenue 28d</div><div class="v">${rcMoney(totals.revenue_28d)}</div><div class="h">Gross</div></div>
         </div>
         <table class="gr-table">
-          <thead><tr><th>App</th><th class="num">Trials</th><th class="num">Paying</th><th class="num">MRR</th><th class="num">Trial→paid</th></tr></thead>
+          <thead><tr><th>App</th><th class="num">Trials</th><th class="num">Paying</th><th class="num">MRR</th><th class="num">Trial→paid</th><th class="num">7d pass all/30d</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="gr-reason" style="margin-top:10px">As of ${grEsc(asOf)}${data.cached ? " · cached (≤10 min)" : ""}.</p>`;
+        <p class="gr-reason" style="margin-top:10px">As of ${grEsc(asOf)}${data.cached ? " · cached (≤10 min)" : ""}. Pass counts = RevenueCat revenue-chart paid transactions filtered by pass product (HHH/CVC); PBJ/Unscribe — (no pass product).</p>`;
     }
     async function rcRefresh() {
       const body = document.getElementById("rcBody");
