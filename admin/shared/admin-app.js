@@ -2397,6 +2397,17 @@ Generated ${new Date().toISOString()}.
       authHeader: "X-PAL-Key",
       statsKind: "usage",
     },
+    {
+      id: "unscribe",
+      short: "Unscribe",
+      name: "Unscribe",
+      defaultUrl: "https://unscribe-promo-worker.morning-star-b5e0.workers.dev",
+      urlKey: "unscribe_worker_url",
+      keyKey: "unscribe_shared_key",
+      secretName: "UNSCRIBE_SHARED_KEY",
+      authHeader: "X-Unscribe-Key",
+      statsKind: "usage",
+    },
   ];
   const HHH_IDENTIFY_CATEGORIES = ["watch", "clock"];
   let wmActiveTab = localStorage.getItem("wm_active_tab") || "pbj";
