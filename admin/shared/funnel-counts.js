@@ -1,0 +1,327 @@
+/**
+ * Shared Control Center funnel counting.
+ * One definition for every shared figure on Funnels + Growth:
+ *   - Collection: PocketBase `_site_visits` rows with page starting `app:`
+ *   - Window: inclusive America/New_York calendar days (created → ET day key)
+ *   - Device key: session_id, else record id
+ *   - Headline / shared figures = unique devices (never raw event rows unlabeled)
+ *   - Raw event totals are available as `.events` and must be labeled "events" if shown
+ *
+ * Do not change what apps emit. Read/count only.
+ */
+(function (global) {
+  "use strict";
+
+  const FC_APPS = [
+    { id: "pbj", label: "PBJ" },
+    { id: "hhh", label: "HHH" },
+    { id: "cvc", label: "CVC" },
+    { id: "unscribe", label: "Unscribe" },
+  ];
+
+  function fcDayKeyEt(iso) {
+    if (!iso) return "";
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date(iso));
+    } catch (e) {
+      return String(iso).slice(0, 10);
+    }
+  }
+
+  function fcDeviceKey(r) {
+    return (r && (r.session_id || r.id)) || "";
+  }
+
+  function fcParseApp(r) {
+    const m = String((r && r.page) || "").match(/^app:([^:]+):(.+)$/);
+    if (!m) return null;
+    return { app: m[1].toLowerCase(), event: m[2] };
+  }
+
+  function fcInWindow(r, win) {
+    if (!win || (!win.from && !win.to)) return true;
+    if (!r || !r.created) return false;
+    const day = fcDayKeyEt(r.created);
+    if (win.from && day < win.from) return false;
+    if (win.to && day > win.to) return false;
+    return true;
+  }
+
+  function fcAppPlatform(r) {
+    const host = String((r && r.referrer_host) || "").toLowerCase();
+    const raw = String((r && r.referrer_raw) || "").toLowerCase();
+    if (host === "android" || raw.includes("android")) return "android";
+    if (host === "ios" || raw.includes("ios")) return "ios";
+    return "unknown";
+  }
+
+  /**
+   * Step / kind matchers used by both admin pages.
+   * stepKey form (Funnels): app_opened, checkout_started, …
+   * kind form (Growth): open, trial, value, paying, checkout_started, …
+   */
+  function fcEventMatch(event, stepOrKind, appId) {
+    const e = String(event || "");
+    const el = e.toLowerCase();
+    const kind = String(stepOrKind || "").toLowerCase();
+
+    function exactOrSuffixed(base) {
+      if (el === base) return true;
+      if (appId && el === base + "_" + String(appId).toLowerCase()) return true;
+      if (new RegExp("^" + base + "(_|$)").test(el)) return true;
+      if (el.indexOf(base + "_") === 0) return true;
+      return false;
+    }
+
+    if (kind === "open" || kind === "app_opened") return exactOrSuffixed("app_opened");
+    if (kind === "trial" || kind === "trial_started") return exactOrSuffixed("trial_started");
+    if (kind === "paying" || kind === "trial_converted") return exactOrSuffixed("trial_converted");
+    if (kind === "terms_accepted") return exactOrSuffixed("terms_accepted");
+    if (kind === "onboarding_completed") return exactOrSuffixed("onboarding_completed");
+    if (kind === "paywall_viewed") return exactOrSuffixed("paywall_viewed");
+    if (kind === "checkout_started") return exactOrSuffixed("checkout_started");
+    if (kind === "purchase_canceled") return exactOrSuffixed("purchase_canceled");
+    if (kind === "purchase_success") return exactOrSuffixed("purchase_success");
+    if (kind === "trial_expired") {
+      if (exactOrSuffixed("trial_expired")) return true;
+      if (appId && (el === "paywall_trial_expire_" + String(appId).toLowerCase() || el === "paywall_trial_expire"))
+        return true;
+      return false;
+    }
+    if (kind === "checkout_error") {
+      if (exactOrSuffixed("checkout_error")) return true;
+      if (appId && el.indexOf("checkout_error_" + String(appId).toLowerCase()) === 0) return true;
+      return el.indexOf("checkout_error") === 0;
+    }
+    if (kind === "value") {
+      return (
+        exactOrSuffixed("identify_finished") ||
+        exactOrSuffixed("import_success")
+      );
+    }
+    if (kind === "identify_finished" || kind === "identify_saved" || kind === "import_success") {
+      return exactOrSuffixed(kind === "identify_saved" ? "identify_saved" : kind);
+    }
+    if (kind === "d1") {
+      return (
+        exactOrSuffixed("return_day_1") ||
+        el.indexOf("session_day_1_return") >= 0
+      );
+    }
+    if (kind === "d7") {
+      return (
+        exactOrSuffixed("return_day_7") ||
+        el.indexOf("session_day_7_return") >= 0
+      );
+    }
+    if (kind === "d30") {
+      return (
+        exactOrSuffixed("return_day_30") ||
+        el.indexOf("session_day_30_return") >= 0
+      );
+    }
+    if (kind === "install_ref") return exactOrSuffixed("install_ref") || el.indexOf("install_ref_") === 0;
+
+    // Fallback: exact step key or step_appId (Funnels product steps).
+    if (el === kind) return true;
+    if (appId && el === kind + "_" + String(appId).toLowerCase()) return true;
+    return false;
+  }
+
+  /**
+   * Count one step over rows already scoped to window (+ optional app/platform).
+   * Returns devices (unique) and events (raw). Shared UI figures must use devices.
+   */
+  function fcCountStep(rows, stepOrKind, opts) {
+    const options = opts || {};
+    const appId = options.appId || null;
+    const hits = [];
+    const devices = new Set();
+    for (const r of rows || []) {
+      const parsed = fcParseApp(r);
+      if (!parsed) continue;
+      if (appId && parsed.app !== appId) continue;
+      if (!fcEventMatch(parsed.event, stepOrKind, appId || parsed.app)) continue;
+      hits.push(r);
+      const k = fcDeviceKey(r);
+      if (k) devices.add(k);
+    }
+    return {
+      events: hits.length,
+      devices: devices.size,
+      deviceSet: devices,
+      hits,
+    };
+  }
+
+  /** Per-app unique-device open counts (same definition as Funnels per-app Opened). */
+  function fcOpensByApp(rows) {
+    const map = new Map();
+    for (const a of FC_APPS) {
+      map.set(a.id, fcCountStep(rows, "app_opened", { appId: a.id }).devices);
+    }
+    return map;
+  }
+
+  /**
+   * Checkout health — unique devices per outcome (matches Funnels Subscribe taps).
+   * Previously Growth incremented raw event rows here; that was the 7 vs 63 bug.
+   */
+  function fcCheckoutHealth(rows) {
+    const byApp = new Map();
+    for (const a of FC_APPS) {
+      byApp.set(a.id, {
+        id: a.id,
+        label: a.label,
+        startedSet: new Set(),
+        cancelSet: new Set(),
+        errorSet: new Set(),
+        subOkSet: new Set(),
+        reasons: new Map(),
+        byPlat: { ios: 0, android: 0, unknown: 0 },
+      });
+    }
+    const startedAll = new Set();
+    const cancelAll = new Set();
+    const errorAll = new Set();
+    const subOkAll = new Set();
+    const reasonTotals = new Map();
+
+    for (const r of rows || []) {
+      const parsed = fcParseApp(r);
+      if (!parsed) continue;
+      const bucket = byApp.get(parsed.app);
+      if (!bucket) continue;
+      const dk = fcDeviceKey(r);
+      if (!dk) continue;
+      const plat = fcAppPlatform(r);
+      const e = parsed.event;
+      if (fcEventMatch(e, "checkout_started", parsed.app)) {
+        startedAll.add(dk);
+        bucket.startedSet.add(dk);
+      } else if (fcEventMatch(e, "purchase_canceled", parsed.app)) {
+        cancelAll.add(dk);
+        bucket.cancelSet.add(dk);
+      } else if (fcEventMatch(e, "checkout_error", parsed.app)) {
+        errorAll.add(dk);
+        bucket.errorSet.add(dk);
+        if (plat === "ios" || plat === "android") bucket.byPlat[plat] += 1;
+        else bucket.byPlat.unknown += 1;
+        const reason = fcCheckoutErrorReason(e);
+        reasonTotals.set(reason, (reasonTotals.get(reason) || 0) + 1);
+        bucket.reasons.set(reason, (bucket.reasons.get(reason) || 0) + 1);
+      } else if (fcEventMatch(e, "purchase_success", parsed.app)) {
+        subOkAll.add(dk);
+        bucket.subOkSet.add(dk);
+      }
+    }
+
+    const apps = [...byApp.values()]
+      .map((a) => ({
+        id: a.id,
+        label: a.label,
+        started: a.startedSet.size,
+        cancel: a.cancelSet.size,
+        error: a.errorSet.size,
+        subOk: a.subOkSet.size,
+        reasons: a.reasons,
+        byPlat: a.byPlat,
+      }))
+      .filter((a) => a.started || a.cancel || a.error || a.subOk);
+
+    const reasonRows = [...reasonTotals.entries()]
+      .map(([reason, n]) => ({ reason, n }))
+      .sort((a, b) => b.n - a.n);
+
+    return {
+      started: startedAll.size,
+      cancel: cancelAll.size,
+      error: errorAll.size,
+      subOk: subOkAll.size,
+      reasonRows,
+      apps,
+      definition: "unique devices (session_id) in window",
+    };
+  }
+
+  function fcCheckoutErrorReason(event) {
+    const e = String(event || "");
+    const m = e.match(/^checkout_error_[a-z0-9]+__(.+)$/i);
+    if (m) return m[1];
+    if (/^checkout_error(_|$)/i.test(e)) return "(no reason)";
+    return "(no reason)";
+  }
+
+  /**
+   * Portfolio (all-apps) unique-device counts for shared funnel steps.
+   * Same numbers Growth headline + Funnels scoreboard totals must use.
+   */
+  function fcPortfolioDevices(rows) {
+    return {
+      open: fcCountStep(rows, "open").devices,
+      trial: fcCountStep(rows, "trial").devices,
+      value: fcCountStep(rows, "value").devices,
+      paying: fcCountStep(rows, "paying").devices,
+      checkout_started: fcCountStep(rows, "checkout_started").devices,
+      paywall_viewed: fcCountStep(rows, "paywall_viewed").devices,
+      opensByApp: fcOpensByApp(rows),
+      checkout: fcCheckoutHealth(rows),
+    };
+  }
+
+  /**
+   * Per-app step counts for Funnels panes — unique devices per step.
+   * people/sessions kept as aliases so existing Funnels UI keeps working.
+   */
+  function fcCountsForApp(appRows, appId, steps) {
+    return (steps || []).map((step) => {
+      const c = fcCountStep(appRows, step.key, { appId });
+      return {
+        key: step.key,
+        label: step.label,
+        mean: step.mean || "",
+        short: step.short || step.label.replace(/^[A-Z0-9b]+\s*·\s*/, ""),
+        sideOf: step.sideOf || null,
+        n: c.events,
+        people: c.devices,
+        sessions: c.deviceSet,
+        events: c.events,
+        devices: c.devices,
+      };
+    });
+  }
+
+  /** Union of unique devices across per-app counts for one step key (portfolio total). */
+  function fcUnionDevices(perAppCounts, stepKey) {
+    const all = new Set();
+    for (const { counts } of perAppCounts || []) {
+      const c = (counts || []).find((x) => x.key === stepKey);
+      if (c && c.sessions) c.sessions.forEach((s) => all.add(s));
+    }
+    return all.size;
+  }
+
+  global.FunnelCounts = {
+    APPS: FC_APPS,
+    dayKeyEt: fcDayKeyEt,
+    deviceKey: fcDeviceKey,
+    parseApp: fcParseApp,
+    inWindow: fcInWindow,
+    appPlatform: fcAppPlatform,
+    eventMatch: fcEventMatch,
+    countStep: fcCountStep,
+    opensByApp: fcOpensByApp,
+    checkoutHealth: fcCheckoutHealth,
+    checkoutErrorReason: fcCheckoutErrorReason,
+    portfolioDevices: fcPortfolioDevices,
+    countsForApp: fcCountsForApp,
+    unionDevices: fcUnionDevices,
+    DEFINITION:
+      "Unique devices (session_id, else id) that fired the step event in the selected inclusive ET calendar window. Raw event rows are .events and must be labeled if shown.",
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -316,9 +316,10 @@
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
-  <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
+  <script src="shared/admin-nav.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/admin-common.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/admin-app.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/funnel-counts.js?v=cc-funnels-reconcile-20261212"></script>
   <script>
     let fnRange = "today";
     let fnPlat = "all";
@@ -631,10 +632,12 @@
       });
     }
     function fnPersonKey(r) {
-      return r.session_id || r.id || "";
+      return (window.FunnelCounts && FunnelCounts.deviceKey(r)) || r.session_id || r.id || "";
     }
+    /** Shared definition: unique devices per step (see shared/funnel-counts.js). */
     function fnCountsForApp(appRows, appId, steps) {
       const stepList = steps || FN_STEPS;
+      if (window.FunnelCounts) return FunnelCounts.countsForApp(appRows, appId, stepList);
       return stepList.map((step) => {
         const hits = appRows.filter((r) => {
           const ev = fnAppEvent(r);
@@ -753,7 +756,7 @@
         funnelParts.push(`<div class="fn-row${c.sideOf ? " fn-side" : ""}">
           <div class="fn-row-head">
             <span class="name">${c.label}</span>
-            <span class="count">${c.people}</span>
+            <span class="count" title="Unique devices">${c.people}</span>
             ${ofOpen}
           </div>
           <div class="mean">${c.mean}</div>
@@ -960,11 +963,13 @@
           <td class="stop${stop.bleed ? " bleed" : ""}">${stop.text}</td>
         </tr>`;
       });
-      const totalOpens = perApp.reduce((s, a) => s + fnStepN(a.counts, "app_opened"), 0);
+      // Portfolio totals = union of devices across apps (same as Growth), not sum of per-app.
+      const totalOpens = window.FunnelCounts
+        ? FunnelCounts.unionDevices(perApp, "app_opened")
+        : perApp.reduce((s, a) => s + fnStepN(a.counts, "app_opened"), 0);
       const outs = perApp.map((a) => ({ app: a.app, ...fnSaleOutcomes(a.counts) }));
       const tot = outs.reduce(
         (acc, x) => {
-          acc.tapped += x.tapped;
           acc.backedOut += x.backedOut;
           acc.startedTrial += x.startedTrial;
           acc.quitTrial += x.quitTrial;
@@ -973,6 +978,9 @@
         },
         { tapped: 0, backedOut: 0, startedTrial: 0, quitTrial: 0, paying: 0 }
       );
+      tot.tapped = window.FunnelCounts
+        ? FunnelCounts.unionDevices(perApp, "checkout_started")
+        : outs.reduce((s, x) => s + x.tapped, 0);
       const payBits = outs.filter((x) => x.paying > 0).map((x) => `${x.app.label} ${x.paying} paying`);
       const trialBits = outs
         .filter((x) => x.startedTrial > 0)
@@ -1006,7 +1014,7 @@
         : "";
       return `<div class="fn-board">
         <p class="fn-board-verdict">${verdict}</p>
-        <p class="fn-board-sub">${winLabel} · ${totalOpens} opens · ${tot.tapped} tapped Subscribe · ${tot.backedOut} backed out · ${tot.startedTrial} started trial · ${tot.quitTrial} quit trial · ${tot.paying} paying${
+        <p class="fn-board-sub">${winLabel} · devices (unique session_id) · ${totalOpens} opens · ${tot.tapped} tapped Subscribe · ${tot.backedOut} backed out · ${tot.startedTrial} started trial · ${tot.quitTrial} quit trial · ${tot.paying} paying${
           stopLine ? ` · ${stopLine}` : ""
         }</p>
         <table>

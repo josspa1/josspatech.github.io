@@ -234,9 +234,10 @@
       </section>
     </main>
   </div>
-  <script src="shared/admin-nav.js?v=cc-stats-20261201-p2"></script>
-  <script src="shared/admin-common.js?v=cc-stats-20261201-p2"></script>
-  <script src="shared/admin-app.js?v=cc-stats-20261201-p2"></script>
+  <script src="shared/admin-nav.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/admin-common.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/admin-app.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/funnel-counts.js?v=cc-funnels-reconcile-20261212"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -642,7 +643,7 @@
       return camp || content;
     }
     function grSessionKey(r) {
-      return r.session_id || r.id || "";
+      return (window.FunnelCounts && FunnelCounts.deviceKey(r)) || r.session_id || r.id || "";
     }
     function grUniqueSessions(rows) {
       const s = new Set();
@@ -653,6 +654,7 @@
       return s.size;
     }
     function grEventMatch(event, kind) {
+      if (window.FunnelCounts) return FunnelCounts.eventMatch(event, kind);
       const e = String(event || "").toLowerCase();
       if (kind === "open") return /^app_opened(_|$)/.test(e) || e === "app_opened";
       if (kind === "trial") return /^trial_started(_|$)/.test(e) || e.indexOf("trial_started_") === 0;
@@ -703,6 +705,7 @@
     }
     /** Suffix after checkout_error_{app}__REASON (or bare checkout_error). */
     function grCheckoutErrorReason(event) {
+      if (window.FunnelCounts) return FunnelCounts.checkoutErrorReason(event);
       const e = String(event || "");
       const m = e.match(/^checkout_error_[a-z0-9]+__(.+)$/i);
       if (m) return m[1];
@@ -728,7 +731,16 @@
       if (/CONFIGURATION/.test(r)) return "RevenueCat / store product misconfigured.";
       return "Store purchase failed (" + reason.replace(/_/g, " ") + ").";
     }
+    /** Unique devices — same definition as Funnels Subscribe taps (shared/funnel-counts.js). */
     function grCheckoutHealth(appRows) {
+      if (window.FunnelCounts) {
+        const ch = FunnelCounts.checkoutHealth(appRows);
+        ch.reasonRows = (ch.reasonRows || []).map((r) => ({
+          ...r,
+          mean: grExplainCheckoutReason(r.reason),
+        }));
+        return ch;
+      }
       const byApp = new Map();
       for (const a of GR_APPS) {
         byApp.set(a.id, {
@@ -816,29 +828,43 @@
       const taps = grUniqueSessions(outbound);
 
       const byKind = { open: [], trial: [], value: [], paying: [], d1: [], d7: [], d30: [], install_ref: [] };
-      const opensByApp = new Map();
       for (const r of appRows) {
         const parsed = grParseApp(r);
         if (!parsed) continue;
         for (const kind of Object.keys(byKind)) {
           if (grEventMatch(parsed.event, kind)) byKind[kind].push(r);
         }
-        if (grEventMatch(parsed.event, "open")) {
-          opensByApp.set(parsed.app, (opensByApp.get(parsed.app) || 0) + 1);
-        }
       }
-      const open = grUniqueSessions(byKind.open);
-      const trial = grUniqueSessions(byKind.trial);
-      const value = grUniqueSessions(byKind.value);
-      const paying = grUniqueSessions(byKind.paying);
+      // Shared definition with Funnels: unique devices, not raw event rows.
+      const portfolio = window.FunnelCounts ? FunnelCounts.portfolioDevices(appRows) : null;
+      const open = portfolio ? portfolio.open : grUniqueSessions(byKind.open);
+      const trial = portfolio ? portfolio.trial : grUniqueSessions(byKind.trial);
+      const value = portfolio ? portfolio.value : grUniqueSessions(byKind.value);
+      const paying = portfolio ? portfolio.paying : grUniqueSessions(byKind.paying);
+      const opensByApp = portfolio
+        ? portfolio.opensByApp
+        : (() => {
+            const map = new Map();
+            for (const r of appRows) {
+              const parsed = grParseApp(r);
+              if (!parsed || !grEventMatch(parsed.event, "open")) continue;
+              const k = grSessionKey(r);
+              if (!k) continue;
+              if (!map.has(parsed.app)) map.set(parsed.app, new Set());
+              map.get(parsed.app).add(k);
+            }
+            const out = new Map();
+            map.forEach((set, app) => out.set(app, set.size));
+            return out;
+          })();
 
       const steps = [
         { key: "land", label: "Site landings", n: land, hint: "Unique sessions with a human pageview" },
         { key: "taps", label: "Store badge taps", n: taps, hint: "Unique sessions with a store badge click" },
-        { key: "open", label: "App opens", n: open, hint: "app_opened_*" },
-        { key: "trial", label: "Trials started", n: trial, hint: "Phone or store trial_started_*" },
-        { key: "value", label: "Core value", n: value, hint: "Identify finished / import success" },
-        { key: "paying", label: "Paying", n: paying, hint: "trial_converted_* — confirm RevenueCat" },
+        { key: "open", label: "App opens", n: open, hint: "devices · app_opened_*" },
+        { key: "trial", label: "Trials started", n: trial, hint: "devices · trial_started_*" },
+        { key: "value", label: "Core value", n: value, hint: "devices · Identify / import success" },
+        { key: "paying", label: "Paying", n: paying, hint: "devices · trial_converted_* — confirm RevenueCat" },
       ];
 
       let worst = null;
@@ -1114,7 +1140,7 @@
         const n = m.opensByApp.get(a.id) || 0;
         return `${a.label} ${n}`;
       }).join(" · ");
-      return `<div>${parts.join("")}<p class="gr-apps">Opens by app (row counts): ${grEsc(appBits)}</p></div>`;
+      return `<div>${parts.join("")}<p class="gr-apps">Opens by app (devices): ${grEsc(appBits)}</p></div>`;
     }
 
     /**
@@ -1380,11 +1406,11 @@
       return `<div class="gr-card ${hot ? "gr-checkout-warn" : ""}">
         <h3>Checkout health</h3>
         <p class="sub">
-          Subscribe taps → cancel (closed the sheet) vs error (store failed) vs store OK.
+          Unique devices (same as Funnels) · Subscribe taps → cancel (closed the sheet) vs error (store failed) vs store OK.
           Errors are the ones to fix. Trial starts are separate (phone free week can succeed while Subscribe fails).
         </p>
         <div style="margin:0 0 10px">
-          <span class="gr-pill">Tapped Subscribe ${ch.started}</span>
+          <span class="gr-pill">Tapped Subscribe ${ch.started} devices</span>
           <span class="gr-pill">Cancelled ${ch.cancel} (${cancelRate})</span>
           <span class="gr-pill ${ch.error ? "bad" : "ok"}">Errors ${ch.error} (${errRate})</span>
           <span class="gr-pill ${ch.subOk ? "ok" : ""}">Store OK ${ch.subOk} (${okRate})</span>
@@ -1486,7 +1512,7 @@
 
       const body = `
         <div class="gr-verdict ${verdictCls}">${grEsc(verdict)}</div>
-        <p class="gr-sub">${grEsc(win.label)} · in-window counts (web sessions ≠ app device ids). Paying ≠ trial.</p>
+        <p class="gr-sub">${grEsc(win.label)} · app figures = unique devices (ET window; same as Funnels). Web sessions ≠ app device ids. Paying ≠ trial.</p>
         <div class="gr-trend">
           ${grTrendChip("Site landings", m.land, prevM ? prevM.land : null)}
           ${grTrendChip("App opens", m.open, prevM ? prevM.open : null)}
