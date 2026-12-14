@@ -39,7 +39,7 @@ EXTRA_KEYS += [
     "See the list — each subscription, what it costs, when it renews, and how steady the charges have been.",
     "Get a reminder — the day before a renewal, a free trial ends, or the last day to cancel.",
     "Cancel — opens that company's current cancel page. Some pages have a button. Some only tell you to call, visit, or cancel with Apple or Google. If Apple or Google bills you, Unscribe opens that store's subscription list.",
-    "The first five subscriptions stay free. Pro is $29.99 once, or $9.99 a year. No monthly plan. No free trial on the paid plan. Pro is the full list, reminders, price-increase and duplicate flags, cancel help for every subscription, and a CSV export.",
+    "The first five subscriptions stay free. Pro is annual or lifetime. No monthly plan. No free trial on the paid plan. Pro is the full list, reminders, price-increase and duplicate flags, cancel help for every subscription, and a CSV export.",
     "Plan and policy below. How-to chapters: watch the real app.",
     "How Identify and the vault work is in the how-to videos above. These are the plan and policy questions.",
     "How Identify and Museum work is in the how-to videos above. These are the plan and policy questions.",

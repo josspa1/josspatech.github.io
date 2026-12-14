@@ -150,23 +150,23 @@ HOWTO_LANGS = mk(
 )
 
 OFFICIAL_STORES_TRIAL = mk(
-    "Tiendas oficiales · EE. UU. · 14 días gratis en tu teléfono, luego $9.99/mes o $74.99/año.",
-    "Offizielle Stores · USA · 14 Tage gratis auf dem Handy, danach $9.99/Mo. oder $74.99/Jahr.",
-    "Boutiques officielles · États-Unis · 14 jours gratuits sur votre téléphone, puis 9,99 $/mois ou 74,99 $/an.",
-    "Lojas oficiais · EUA · 14 dias grátis no telemóvel, depois $9.99/mês ou $74.99/ano.",
-    "官方商店 · 美国 · 手机免费试用 14 天，之后 $9.99/月或 $74.99/年。",
-    "Store ufficiali · USA · 14 giorni gratis sul telefono, poi $9.99/mese o $74.99/anno.",
-    "आधिकारिक स्टोर · US · 14 free days on your phone, फिर $9.99/माह या $74.99/वर्ष।",
+    "Tiendas oficiales · EE. UU. · 14 días gratis en tu teléfono, luego mensual o anual.",
+    "Offizielle Stores · USA · 14 Tage gratis auf dem Handy, danach monatlich oder jährlich.",
+    "Boutiques officielles · États-Unis · 14 jours gratuits sur votre téléphone, puis mensuel ou annuel.",
+    "Lojas oficiais · EUA · 14 dias grátis no telemóvel, depois mensal ou anual.",
+    "官方商店 · 美国 · 手机免费试用 14 天，之后 月付或年付。",
+    "Store ufficiali · USA · 14 giorni gratis sul telefono, poi mensual o anual.",
+    "आधिकारिक स्टोर · US · 14 free days on your phone, फिर मासिक या वार्षिक।",
 )
 
 UNSCRIBE_PRICING_NOTE = mk(
-    "Tiendas oficiales · EE. UU. · Pro $29.99 una vez o $9.99/año.",
-    "Offizielle Stores · USA · Pro einmalig $29.99 oder $9.99/Jahr.",
-    "Boutiques officielles · États-Unis · Pro 29,99 $ une fois ou 9,99 $/an.",
-    "Lojas oficiais · EUA · Pro $29.99 uma vez ou $9.99/ano.",
-    "官方商店 · 美国 · Pro 一次性 $29.99 或 $9.99/年。",
-    "Store ufficiali · USA · Pro $29.99 una tantum o $9.99/anno.",
-    "आधिकारिक स्टोर · US · Pro एक बार $29.99 या $9.99/वर्ष।",
+    "Tiendas oficiales · EE. UU. · Pro anual o de por vida.",
+    "Offizielle Stores · USA · Pro jährlich oder Lifetime.",
+    "Boutiques officielles · États-Unis · Pro annuel ou à vie.",
+    "Lojas oficiais · EUA · Pro anual ou lifetime.",
+    "官方商店 · 美国 · Pro 年付或终身。",
+    "Store ufficiali · USA · Pro annuale o lifetime.",
+    "आधिकारिक स्टोर · US · Pro एक बार वार्षिक या Lifetime।",
 )
 
 CANCEL_IN_STORE = mk(

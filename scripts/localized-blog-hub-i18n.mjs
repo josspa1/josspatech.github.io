@@ -590,14 +590,14 @@ export const STRINGS = {
     "it": "Per chi vuole pianificare senza collegamento bancario e con gli estratti conto che restano sul telefono, sì, è un'alternativa pratica a YNAB. Se ami il metodo di YNAB e le sue abitudini cloud, resta con YNAB. Consulta la nostra pagina dedicata alle alternative a YNAB per un confronto diretto.",
     "hi": "जो लोग बैंक कनेक्शन के बिना योजना बनाना चाहते हैं और जिनके स्टेटमेंट फ़ोन पर ही रहें, उनके लिए हाँ, यह YNAB का एक व्यावहारिक विकल्प है। अगर आपको YNAB की पद्धति और उसकी क्लाउड आदतें पसंद हैं, तो YNAB के साथ ही रहें। सीधी तुलना के लिए हमारा समर्पित YNAB विकल्प पेज देखें।"
   },
-  "The Premium toolkit: receipt scan, debt planner, Coach, reports, and more. 14 free days on your phone — no card required. Reminder on day 13; Premium locks on day 14 until you subscribe at $9.99/mo or $74.99/yr through Apple or Google. No bank login required.": {
-    "es": "El kit Premium: escaneo de recibos, planificador de deudas, Coach, informes y más. 14 días gratis en tu teléfono, sin tarjeta. Recordatorio el día 13; Premium se bloquea el día 14 hasta que te suscribas por $9.99/mo o $74.99/yr a través de Apple o Google. No hace falta iniciar sesión en el banco.",
-    "de": "Das Premium-Toolkit: Belegscan, Schuldenplaner, Coach, Berichte und mehr. 14 Tage kostenlos auf Ihrem Handy – keine Karte erforderlich. Erinnerung an Tag 13; Premium wird an Tag 14 gesperrt, bis Sie für $9.99/mo oder $74.99/yr über Apple oder Google abonnieren. Kein Bank-Login erforderlich.",
-    "fr": "La boîte à outils Premium : scan de reçus, planificateur de dettes, Coach, rapports et plus encore. 14 jours gratuits sur votre téléphone, sans carte bancaire. Rappel au jour 13 ; Premium se verrouille au jour 14 jusqu'à ce que vous vous abonniez à $9.99/mo ou $74.99/yr via Apple ou Google. Aucune connexion bancaire requise.",
-    "pt": "O kit Premium: leitura de recibos, planeador de dívidas, Coach, relatórios e muito mais. 14 dias grátis no seu telemóvel, sem cartão. Lembrete no dia 13; o Premium bloqueia no dia 14 até subscrever por $9.99/mo ou $74.99/yr através da Apple ou da Google. Não é necessário iniciar sessão no banco.",
-    "zh": "Premium 工具包：收据扫描、债务规划器、Coach、报表等。在手机上免费试用 14 天，无需绑定银行卡。第 13 天提醒；第 14 天 Premium 将锁定，直到你通过 Apple 或 Google 以 $9.99/mo 或 $74.99/yr 订阅。无需登录银行。",
-    "it": "Il toolkit Premium: scansione scontrini, pianificatore dei debiti, Coach, report e altro. 14 giorni gratis sul tuo telefono, senza carta. Promemoria al giorno 13; Premium si blocca al giorno 14 finché non ti abboni a $9.99/mo o $74.99/yr tramite Apple o Google. Nessun login bancario richiesto.",
-    "hi": "Premium टूलकिट: रसीद स्कैन, कर्ज़ प्लानर, Coach, रिपोर्ट और बहुत कुछ। आपके फ़ोन पर 14 दिन मुफ़्त — कार्ड की ज़रूरत नहीं। 13वें दिन रिमाइंडर; 14वें दिन Premium लॉक हो जाता है जब तक आप Apple या Google के ज़रिए $9.99/mo या $74.99/yr पर सब्सक्राइब नहीं करते। बैंक लॉगिन की ज़रूरत नहीं।"
+  "The Premium toolkit: receipt scan, debt planner, Coach, reports, and more. 14 free days on your phone — no card required. Reminder on day 13; Premium locks when the 14 free days end, until you subscribe through Apple or Google — see current pricing in the store. No bank login required.": {
+    "es": "El kit Premium: escaneo de recibos, planificador de deudas, Coach, informes y más. 14 días gratis en tu teléfono, sin tarjeta. Recordatorio el día 13; Premium se bloquea el día 14 hasta que te suscribas por monthly or annual a través de Apple o Google. No hace falta iniciar sesión en el banco.",
+    "de": "Das Premium-Toolkit: Belegscan, Schuldenplaner, Coach, Berichte und mehr. 14 Tage kostenlos auf Ihrem Handy – keine Karte erforderlich. Erinnerung an Tag 13; Premium wird an Tag 14 gesperrt, bis Sie für monthly or annual über Apple oder Google abonnieren. Kein Bank-Login erforderlich.",
+    "fr": "La boîte à outils Premium : scan de reçus, planificateur de dettes, Coach, rapports et plus encore. 14 jours gratuits sur votre téléphone, sans carte bancaire. Rappel au jour 13 ; Premium se verrouille au jour 14 jusqu'à ce que vous vous abonniez à monthly or annual via Apple ou Google. Aucune connexion bancaire requise.",
+    "pt": "O kit Premium: leitura de recibos, planeador de dívidas, Coach, relatórios e muito mais. 14 dias grátis no seu telemóvel, sem cartão. Lembrete no dia 13; o Premium bloqueia no dia 14 até subscrever por monthly or annual através da Apple ou da Google. Não é necessário iniciar sessão no banco.",
+    "zh": "Premium 工具包：收据扫描、债务规划器、Coach、报表等。在手机上免费试用 14 天，无需绑定银行卡。第 13 天提醒；第 14 天 Premium 将锁定，直到你通过 Apple 或 Google 以 monthly or annual 订阅。无需登录银行。",
+    "it": "Il toolkit Premium: scansione scontrini, pianificatore dei debiti, Coach, report e altro. 14 giorni gratis sul tuo telefono, senza carta. Promemoria al giorno 13; Premium si blocca al giorno 14 finché non ti abboni a monthly or annual tramite Apple o Google. Nessun login bancario richiesto.",
+    "hi": "Premium टूलकिट: रसीद स्कैन, कर्ज़ प्लानर, Coach, रिपोर्ट और बहुत कुछ। आपके फ़ोन पर 14 दिन मुफ़्त — कार्ड की ज़रूरत नहीं। 13वें दिन रिमाइंडर; 14वें दिन Premium लॉक हो जाता है जब तक आप Apple या Google के ज़रिए monthly or annual पर सब्सक्राइब नहीं करते। बैंक लॉगिन की ज़रूरत नहीं।"
   },
   "Paid tiers earn their price only when valuation automation matters, meaning you want values refreshed without typing them yourself. If you are comfortable checking prices manually and recording them in your sheet, keep the monthly fee in your pocket.": {
     "es": "Los planes de pago solo valen su precio cuando importa la automatización de la valoración, es decir, cuando quieres valores actualizados sin escribirlos tú mismo. Si te resulta cómodo consultar precios a mano y anotarlos en tu hoja, guarda la cuota mensual en el bolsillo.",
@@ -607,15 +607,6 @@ export const STRINGS = {
     "zh": "只有当估值自动化对你很重要时，付费套餐才物有所值，也就是说你希望价值自动更新而不用自己输入。如果你习惯手动查价并记录在表格里，那就把月费省下来。",
     "it": "I piani a pagamento valgono il prezzo solo quando conta l'automazione della valutazione, cioè quando vuoi valori aggiornati senza digitarli tu. Se ti va bene controllare i prezzi a mano e annotarli nel tuo foglio, tieni in tasca il canone mensile.",
     "hi": "सशुल्क प्लान तभी अपनी कीमत वसूल करते हैं जब मूल्यांकन ऑटोमेशन मायने रखता हो, यानी आप चाहते हों कि मान खुद टाइप किए बिना अपडेट हों। अगर आप कीमतें हाथ से देखने और अपनी शीट में दर्ज करने में सहज हैं, तो मासिक शुल्क अपनी जेब में रखें।"
-  },
-  "The trial is the full Premium toolkit for 14 days on your phone — no card required. Then $9.99/mo or $74.99/yr to keep it — debt engine, Coach, reports, receipt scan, and the rest. Subscribe through Apple or Google when you are ready. Cancel anytime.": {
-    "es": "La prueba es el kit Premium completo durante 14 días en tu teléfono, sin tarjeta. Después, $9.99/mo o $74.99/yr para conservarlo: motor de deudas, Coach, informes, escaneo de recibos y todo lo demás. Suscríbete a través de Apple o Google cuando quieras. Cancela cuando quieras.",
-    "de": "Die Testversion ist das komplette Premium-Toolkit für 14 Tage auf Ihrem Handy – keine Karte erforderlich. Danach $9.99/mo oder $74.99/yr, um es zu behalten – Schuldenmotor, Coach, Berichte, Belegscan und alles andere. Abonnieren Sie über Apple oder Google, wenn Sie bereit sind. Jederzeit kündbar.",
-    "fr": "L'essai donne accès à toute la boîte à outils Premium pendant 14 jours sur votre téléphone, sans carte bancaire. Ensuite, $9.99/mo ou $74.99/yr pour la conserver : moteur de dettes, Coach, rapports, scan de reçus et le reste. Abonnez-vous via Apple ou Google quand vous êtes prêt. Résiliez à tout moment.",
-    "pt": "O período experimental é o kit Premium completo durante 14 dias no seu telemóvel, sem cartão. Depois, $9.99/mo ou $74.99/yr para o manter: motor de dívidas, Coach, relatórios, leitura de recibos e tudo o resto. Subscreva através da Apple ou da Google quando estiver pronto. Cancele quando quiser.",
-    "zh": "试用期内可在手机上完整使用 Premium 工具包 14 天，无需绑定银行卡。之后以 $9.99/mo 或 $74.99/yr 继续使用：债务引擎、Coach、报表、收据扫描等一应俱全。准备好后通过 Apple 或 Google 订阅。随时可取消。",
-    "it": "La prova è l'intero toolkit Premium per 14 giorni sul tuo telefono, senza carta. Poi $9.99/mo o $74.99/yr per tenerlo: motore dei debiti, Coach, report, scansione scontrini e tutto il resto. Abbonati tramite Apple o Google quando sei pronto. Annulla quando vuoi.",
-    "hi": "ट्रायल आपके फ़ोन पर 14 दिनों के लिए पूरा Premium टूलकिट है — कार्ड की ज़रूरत नहीं। उसके बाद इसे रखने के लिए $9.99/mo या $74.99/yr — कर्ज़ इंजन, Coach, रिपोर्ट, रसीद स्कैन और बाकी सब कुछ। जब तैयार हों, Apple या Google के ज़रिए सब्सक्राइब करें। कभी भी रद्द करें।"
   },
   "Chrono24 aggregates listings so you can compare dealers and prices. That is valuable when you already know the reference you want. It is the wrong tool when the dial is unfamiliar, the caseback is worn, or you only have a photo from an estate sale.": {
     "es": "Chrono24 agrega anuncios para que puedas comparar vendedores y precios. Eso es valioso cuando ya sabes qué referencia quieres. Es la herramienta equivocada cuando la esfera no te suena, la tapa trasera está desgastada o solo tienes una foto de una venta de herencia.",
@@ -644,14 +635,14 @@ export const STRINGS = {
     "it": "Chi cerca un'app di budget senza login bancario o un'app di budget senza collegamento alla banca di solito vuole privacy, meno feed di terze parti, oppure ha una banca che non si sincronizza. Questa pagina confronta onestamente questo percorso, incluso PocketBudJet, sviluppato da JosspaTech.",
     "hi": "बिना बैंक लॉगिन वाला बजट ऐप या बिना बैंक कनेक्शन वाला बजट ऐप खोजने वाले लोग आमतौर पर गोपनीयता, कम थर्ड-पार्टी फ़ीड, या ऐसा बैंक चाहते हैं जो सिंक नहीं होता। यह पेज इस रास्ते की ईमानदारी से तुलना करता है — इसमें PocketBudJet भी शामिल है, जिसे JosspaTech बनाता है।"
   },
-  "The Premium toolkit: receipt scan, debt planner, Coach, reports, and more. You get 14 free days on your phone — no card required . Reminder on day 13; Premium locks on day 14 until you subscribe at $9.99/mo or $74.99/yr. No bank login required.": {
-    "es": "El kit Premium: escaneo de recibos, planificador de deudas, Coach, informes y más. Tienes 14 días gratis en tu teléfono, sin tarjeta . Recordatorio el día 13; Premium se bloquea el día 14 hasta que te suscribas por $9.99/mo o $74.99/yr. No hace falta iniciar sesión en el banco.",
-    "de": "Das Premium-Toolkit: Belegscan, Schuldenplaner, Coach, Berichte und mehr. Sie erhalten 14 kostenlose Tage auf Ihrem Handy – keine Karte erforderlich . Erinnerung an Tag 13; Premium wird an Tag 14 gesperrt, bis Sie für $9.99/mo oder $74.99/yr abonnieren. Kein Bank-Login erforderlich.",
-    "fr": "La boîte à outils Premium : scan de reçus, planificateur de dettes, Coach, rapports et plus encore. Vous bénéficiez de 14 jours gratuits sur votre téléphone, sans carte bancaire . Rappel au jour 13 ; Premium se verrouille au jour 14 jusqu'à ce que vous vous abonniez à $9.99/mo ou $74.99/yr. Aucune connexion bancaire requise.",
-    "pt": "O kit Premium: leitura de recibos, planeador de dívidas, Coach, relatórios e muito mais. Tem 14 dias grátis no seu telemóvel, sem cartão . Lembrete no dia 13; o Premium bloqueia no dia 14 até subscrever por $9.99/mo ou $74.99/yr. Não é necessário iniciar sessão no banco.",
-    "zh": "Premium 工具包：收据扫描、债务规划器、Coach、报表等。你可在手机上免费试用 14 天，无需绑定银行卡 。第 13 天提醒；第 14 天 Premium 将锁定，直到你以 $9.99/mo 或 $74.99/yr 订阅。无需登录银行。",
-    "it": "Il toolkit Premium: scansione scontrini, pianificatore dei debiti, Coach, report e altro. Hai 14 giorni gratis sul tuo telefono, senza carta . Promemoria al giorno 13; Premium si blocca al giorno 14 finché non ti abboni a $9.99/mo o $74.99/yr. Nessun login bancario richiesto.",
-    "hi": "Premium टूलकिट: रसीद स्कैन, कर्ज़ प्लानर, Coach, रिपोर्ट और बहुत कुछ। आपको अपने फ़ोन पर 14 दिन मुफ़्त मिलते हैं — कार्ड की ज़रूरत नहीं । 13वें दिन रिमाइंडर; 14वें दिन Premium लॉक हो जाता है जब तक आप $9.99/mo या $74.99/yr पर सब्सक्राइब नहीं करते। बैंक लॉगिन की ज़रूरत नहीं।"
+  "The Premium toolkit: receipt scan, debt planner, Coach, reports, and more. You get 14 free days on your phone — no card required . Reminder on day 13; Premium locks when the 14 free days end, until you subscribe — see current pricing in the store. No bank login required.": {
+    "es": "El kit Premium: escaneo de recibos, planificador de deudas, Coach, informes y más. Tienes 14 días gratis en tu teléfono, sin tarjeta . Recordatorio el día 13; Premium se bloquea el día 14 hasta que te suscribas por monthly or annual. No hace falta iniciar sesión en el banco.",
+    "de": "Das Premium-Toolkit: Belegscan, Schuldenplaner, Coach, Berichte und mehr. Sie erhalten 14 kostenlose Tage auf Ihrem Handy – keine Karte erforderlich . Erinnerung an Tag 13; Premium wird an Tag 14 gesperrt, bis Sie für monthly or annual abonnieren. Kein Bank-Login erforderlich.",
+    "fr": "La boîte à outils Premium : scan de reçus, planificateur de dettes, Coach, rapports et plus encore. Vous bénéficiez de 14 jours gratuits sur votre téléphone, sans carte bancaire . Rappel au jour 13 ; Premium se verrouille au jour 14 jusqu'à ce que vous vous abonniez à monthly or annual. Aucune connexion bancaire requise.",
+    "pt": "O kit Premium: leitura de recibos, planeador de dívidas, Coach, relatórios e muito mais. Tem 14 dias grátis no seu telemóvel, sem cartão . Lembrete no dia 13; o Premium bloqueia no dia 14 até subscrever por monthly or annual. Não é necessário iniciar sessão no banco.",
+    "zh": "Premium 工具包：收据扫描、债务规划器、Coach、报表等。你可在手机上免费试用 14 天，无需绑定银行卡 。第 13 天提醒；第 14 天 Premium 将锁定，直到你以 monthly or annual 订阅。无需登录银行。",
+    "it": "Il toolkit Premium: scansione scontrini, pianificatore dei debiti, Coach, report e altro. Hai 14 giorni gratis sul tuo telefono, senza carta . Promemoria al giorno 13; Premium si blocca al giorno 14 finché non ti abboni a monthly or annual. Nessun login bancario richiesto.",
+    "hi": "Premium टूलकिट: रसीद स्कैन, कर्ज़ प्लानर, Coach, रिपोर्ट और बहुत कुछ। आपको अपने फ़ोन पर 14 दिन मुफ़्त मिलते हैं — कार्ड की ज़रूरत नहीं । 13वें दिन रिमाइंडर; 14वें दिन Premium लॉक हो जाता है जब तक आप monthly or annual पर सब्सक्राइब नहीं करते। बैंक लॉगिन की ज़रूरत नहीं।"
   },
   "It depends on method. PocketBudJet fits statement-first import on your phone. YNAB fits envelope planning if you accept its account model. Actual Budget and GnuCash fit local-first or desktop ledgers. Goodbudget fits simple shared envelopes.": {
     "es": "Depende del método. PocketBudJet encaja con la importación de extractos en tu teléfono. YNAB encaja con la planificación por sobres si aceptas su modelo de cuentas. Actual Budget y GnuCash encajan con libros locales o de escritorio. Goodbudget encaja con sobres compartidos sencillos.",
@@ -706,15 +697,6 @@ export const STRINGS = {
     "zh": "预期只能拿到目录价的一小部分，常见主题套票往往只有四分之一甚至更少，具体数字取决于当周的需求。把目录价和你的现实估价并排记录下来，并将记录保存在你自己的手机上。",
     "it": "Aspettati una frazione del catalogo, spesso un quarto o meno per le serie tematiche comuni, con la cifra esatta che dipende dalla domanda di quella settimana. Annota il valore di catalogo e il tuo valore realistico uno accanto all'altro e conserva il registro sul tuo telefono.",
     "hi": "कैटलॉग मूल्य का एक अंश मिलने की उम्मीद रखें, आम थीम वाले सेट के लिए अक्सर एक चौथाई या उससे कम, और सटीक आँकड़ा उस हफ़्ते की माँग पर निर्भर करता है। कैटलॉग मूल्य और अपना यथार्थवादी मूल्य साथ-साथ दर्ज करें, और रिकॉर्ड अपने ही फ़ोन पर रखें।"
-  },
-  "Your data already lives on your phone. Export to CSV anytime. Optional backups live in your own cloud storage — never on a JosspaTech server. If the app store listing ever goes away, you keep what is on the device and in your own backup.": {
-    "es": "Tus datos ya viven en tu teléfono. Exporta a CSV cuando quieras. Las copias de seguridad opcionales son archivos cifrados que te pertenecen, en tu Google Drive o iCloud. Si la ficha de la tienda de apps desaparece, conservas lo que está en el dispositivo y en tu propia copia.",
-    "de": "Ihre Daten liegen bereits auf Ihrem Handy. Exportieren Sie jederzeit als CSV. Optionale Backups sind verschlüsselte Dateien, die Ihnen gehören, in Ihrem Google Drive oder iCloud. Sollte der App-Store-Eintrag je verschwinden, behalten Sie, was auf dem Gerät und in Ihrem eigenen Backup liegt.",
-    "fr": "Vos données vivent déjà sur votre téléphone. Exportez en CSV à tout moment. Les sauvegardes facultatives sont des fichiers chiffrés qui vous appartiennent, dans votre Google Drive ou iCloud. Si la fiche de la boutique d'applications disparaît un jour, vous gardez ce qui est sur l'appareil et dans votre propre sauvegarde.",
-    "pt": "Os seus dados já vivem no seu telemóvel. Exporte para CSV quando quiser. As cópias de segurança opcionais são ficheiros cifrados que lhe pertencem, no seu Google Drive ou iCloud. Se a página da loja de aplicações desaparecer, fica com o que está no dispositivo e na sua própria cópia.",
-    "zh": "你的数据本来就保存在手机上。可随时导出为 CSV。可选备份是你拥有的加密文件，存放在你自己的 Google Drive 或 iCloud 中。即使应用商店的上架页面哪天消失，设备上的内容和你自己的备份依然归你所有。",
-    "it": "I tuoi dati vivono già sul tuo telefono. Esporta in CSV quando vuoi. I backup opzionali sono file cifrati di tua proprietà nel tuo Google Drive o iCloud. Se la scheda sull'app store dovesse sparire, conservi ciò che è sul dispositivo e nel tuo backup.",
-    "hi": "आपका डेटा पहले से आपके फ़ोन पर है। CSV में कभी भी निर्यात करें। वैकल्पिक बैकअप एन्क्रिप्टेड फ़ाइलें हैं जो आपकी अपनी हैं, आपके Google Drive या iCloud में। अगर ऐप स्टोर लिस्टिंग कभी हट जाए, तो डिवाइस पर और आपके अपने बैकअप में जो है, वह आपके पास रहता है।"
   },
   "Standard homeowners or renters policies often cap unscheduled valuables at a low total — commonly about $1,000–$2,500 — so a serious collection usually needs a rider or a collectibles policy. Confirm the number with your own insurer.": {
     "es": "Las pólizas estándar de hogar o de inquilino suelen limitar los objetos de valor no declarados a un total bajo (normalmente entre $1,000 y $2,500), por lo que una colección seria suele necesitar una cláusula adicional o una póliza de coleccionables. Confirma la cifra con tu propia aseguradora.",
@@ -1166,15 +1148,6 @@ export const STRINGS = {
     "it": "Cerchi un'alternativa a YNAB che tenga gli estratti conto sul telefono? PocketBudJet importa estratti CSV/OFX/PDF, pianifica le spese, trova gli abbonamenti e non ha pubblicità — senza accesso alla banca.",
     "hi": "क्या आप ऐसा YNAB विकल्प खोज रहे हैं जो स्टेटमेंट आपके फ़ोन पर ही रखे? PocketBudJet CSV/OFX/PDF स्टेटमेंट आयात करता है, खर्च की योजना बनाता है, सब्सक्रिप्शन ढूँढता है और विज्ञापन-मुक्त रहता है — बैंक लॉगिन के बिना।"
   },
-  "No. PocketBudJet is privacy-first. Import a statement or type transactions. Bank connect is not offered right now. Watch https://josspatech.com/videos/pbj/user-guide/#import-statement": {
-    "es": "No. PocketBudJet prioriza la privacidad. Importa un extracto o escribe las transacciones. La conexión bancaria no se ofrece por ahora. Mira https://josspatech.com/videos/pbj/user-guide/#import-statement",
-    "de": "Nein. PocketBudJet stellt die Privatsphäre an erste Stelle. Importiere einen Kontoauszug oder tippe Transaktionen ein. Eine Bankanbindung wird derzeit nicht angeboten. Sieh dir https://josspatech.com/videos/pbj/user-guide/#import-statement an",
-    "fr": "Non. PocketBudJet privilégie la confidentialité. Importez un relevé ou saisissez les transactions. La connexion bancaire n'est pas proposée pour le moment. Regardez https://josspatech.com/videos/pbj/user-guide/#import-statement",
-    "pt": "Não. O PocketBudJet dá prioridade à privacidade. Importa um extrato ou introduz as transações. A ligação ao banco não é oferecida de momento. Vê https://josspatech.com/videos/pbj/user-guide/#import-statement",
-    "zh": "不需要。PocketBudJet 以隐私为先。导入对账单或手动输入交易即可。目前不提供银行连接。观看 https://josspatech.com/videos/pbj/user-guide/#import-statement",
-    "it": "No. PocketBudJet mette la privacy al primo posto. Importa un estratto conto o digita le transazioni. Al momento non è offerto il collegamento alla banca. Guarda https://josspatech.com/videos/pbj/user-guide/#import-statement",
-    "hi": "नहीं। PocketBudJet गोपनीयता को प्राथमिकता देता है। स्टेटमेंट आयात करें या लेन-देन खुद दर्ज करें। बैंक कनेक्ट अभी उपलब्ध नहीं है। देखें https://josspatech.com/videos/pbj/user-guide/#import-statement"
-  },
   "It is not an open-source desktop ledger like GnuCash. It is a mobile budgeting app built for people who already have statement files and want clarity without another bank connection.": {
     "es": "No es un libro mayor de escritorio de código abierto como GnuCash. Es una app móvil de presupuesto pensada para quienes ya tienen archivos de extractos y quieren claridad sin otra conexión bancaria.",
     "de": "Es ist kein quelloffenes Desktop-Hauptbuch wie GnuCash. Es ist eine mobile Budget-App für Menschen, die bereits Kontoauszugsdateien haben und Klarheit ohne eine weitere Bankverbindung wollen.",
@@ -1624,15 +1597,6 @@ export const STRINGS = {
     "zh": "Curator's Vault: Classics 涵盖硬币、交易卡牌、邮票、纸币和打火机，提供照片识别线索，清单保存在你的手机上。",
     "it": "Curator's Vault: Classics copre monete, carte collezionabili, francobolli, banconote e accendini, con indizi di identificazione da foto e un inventario che resta sul tuo telefono.",
     "hi": "Curator's Vault: Classics में सिक्के, ट्रेडिंग कार्ड, डाक टिकट, कागज़ी मुद्रा और लाइटर शामिल हैं, फ़ोटो से पहचान के संकेतों के साथ और ऐसी सूची जो आपके फ़ोन पर ही रहती है।"
-  },
-  "No. PocketBudJet is 14 free days on your phone — no card required — then $9.99/mo or $74.99/yr when you subscribe. Cancel anytime. No ads, no data sales.": {
-    "es": "No. PocketBudJet son 14 días gratis en tu teléfono, sin tarjeta, y luego $9.99/mo o $74.99/yr al suscribirte. Cancela cuando quieras. Sin anuncios ni venta de datos.",
-    "de": "Nein. PocketBudJet bietet 14 Tage kostenlos auf deinem Handy – ohne Karte –, danach $9.99/mo oder $74.99/yr, wenn du abonnierst. Jederzeit kündbar. Keine Werbung, kein Datenverkauf.",
-    "fr": "Non. PocketBudJet, c'est 14 jours gratuits sur votre téléphone — sans carte bancaire — puis $9.99/mo ou $74.99/yr si vous vous abonnez. Résiliable à tout moment. Sans publicité, sans vente de données.",
-    "pt": "Não. O PocketBudJet são 14 dias grátis no teu telemóvel — sem cartão — e depois $9.99/mo ou $74.99/yr quando subscreves. Cancela quando quiseres. Sem anúncios, sem venda de dados.",
-    "zh": "不是。PocketBudJet 可在手机上免费使用 14 天——无需银行卡——订阅后为 $9.99/mo 或 $74.99/yr。随时可取消。无广告，不出售数据。",
-    "it": "No. PocketBudJet offre 14 giorni gratuiti sul telefono — senza carta — poi $9.99/mo o $74.99/yr quando ti abboni. Disdici quando vuoi. Nessuna pubblicità, nessuna vendita di dati.",
-    "hi": "नहीं। PocketBudJet आपके फ़ोन पर 14 दिन मुफ़्त है — कार्ड की ज़रूरत नहीं — फिर सब्सक्राइब करने पर $9.99/mo या $74.99/yr। कभी भी रद्द करें। कोई विज्ञापन नहीं, डेटा की बिक्री नहीं।"
   },
   "Switching is about your workflow: if you love YNAB's method and cloud sync, stay; if you want local-first import and lower yearly cost, try PocketBudJet.": {
     "es": "Cambiar depende de tu forma de trabajar: si te encanta el método de YNAB y su sincronización en la nube, quédate; si quieres importación local primero y un coste anual menor, prueba PocketBudJet.",
@@ -3407,15 +3371,6 @@ export const STRINGS = {
     "it": "Documentare una collezione rara per l'assicurazione della casa — JosspaTech",
     "hi": "गृहस्वामी बीमा के लिए दुर्लभ संग्रह का दस्तावेज़ीकरण — JosspaTech"
   },
-  "Encrypted at rest on the device, encrypted in transit when shared": {
-    "es": "Cifrado en reposo en el dispositivo y cifrado en tránsito al compartir",
-    "de": "Auf dem Gerät im Ruhezustand verschlüsselt, bei der Weitergabe während der Übertragung verschlüsselt",
-    "fr": "Chiffré au repos sur l'appareil, chiffré en transit lors du partage",
-    "pt": "Cifrado em repouso no dispositivo, cifrado em trânsito quando partilhado",
-    "zh": "设备上静态加密，共享时传输加密",
-    "it": "Cifrato a riposo sul dispositivo, cifrato in transito quando condiviso",
-    "hi": "डिवाइस पर संग्रहण के समय एन्क्रिप्टेड, साझा करते समय ट्रांज़िट में एन्क्रिप्टेड"
-  },
   "The four condition factors: centering, gum, perforations, cancels": {
     "es": "Los cuatro factores de estado: centrado, goma, dentado y matasellos",
     "de": "Die vier Zustandsfaktoren: Zentrierung, Gummierung, Zähnung, Stempel",
@@ -3443,14 +3398,14 @@ export const STRINGS = {
     "it": " Deutsch 111 slide interattive con narrazione sincronizzata.",
     "hi": " Deutsch 111 सिंक्रनाइज़ वर्णन के साथ इंटरैक्टिव स्लाइड।"
   },
-  "14 free days on your phone (no card), then $9.99/mo or $74.99/yr": {
-    "es": "14 días gratis en tu móvil (sin tarjeta), luego $9.99/mes o $74.99/año",
-    "de": "14 kostenlose Tage auf Ihrem Smartphone (ohne Karte), danach $9.99/Monat oder $74.99/Jahr",
-    "fr": "14 jours gratuits sur votre téléphone (sans carte), puis $9.99/mois ou $74.99/an",
-    "pt": "14 dias grátis no seu telemóvel (sem cartão), depois $9.99/mês ou $74.99/ano",
-    "zh": "手机上免费试用 14 天（无需绑卡），之后 $9.99/月 或 $74.99/年",
-    "it": "14 giorni gratuiti sul tuo telefono (senza carta), poi $9.99/mese o $74.99/anno",
-    "hi": "आपके फ़ोन पर 14 दिन मुफ़्त (कार्ड की ज़रूरत नहीं), फिर $9.99/माह या $74.99/वर्ष"
+  "14 free days on your phone (no card), then monthly or annual": {
+    "es": "14 días gratis en tu móvil (sin tarjeta), luego mensual o anual",
+    "de": "14 kostenlose Tage auf Ihrem Smartphone (ohne Karte), danach monatlich oder jährlich",
+    "fr": "14 jours gratuits sur votre téléphone (sans carte), puis mensuel ou annuel",
+    "pt": "14 dias grátis no seu telemóvel (sem cartão), depois mensal ou anual",
+    "zh": "手机上免费试用 14 天（无需绑卡），之后 月付或年付",
+    "it": "14 giorni gratuiti sul tuo telefono (senza carta), poi mensual o anual",
+    "hi": "आपके फ़ोन पर 14 दिन मुफ़्त (कार्ड की ज़रूरत नहीं), फिर मासिक या वार्षिक"
   },
   "Do cancelled (used) stamps have any value compared to mint ones?": {
     "es": "¿Tienen algún valor los sellos matasellados (usados) frente a los nuevos?",
@@ -5054,15 +5009,6 @@ export const STRINGS = {
     "it": "Cosa le banche fanno inviare a te dal tuo cliente",
     "hi": "बैंक आपके क्लाइंट से आपको क्या भिजवाते हैं"
   },
-  "What is the 14-day trial vs Premium?": {
-    "es": "¿Qué es la prueba de 14 días frente a Premium?",
-    "de": "Was ist die 14-Tage-Testversion im Vergleich zu Premium?",
-    "fr": "Qu'est-ce que l'essai de 14 jours par rapport à Premium ?",
-    "pt": "O que é a avaliação de 14 dias em comparação com o Premium?",
-    "zh": "14 天试用与 Premium 有什么区别？",
-    "it": "Cos'è la prova di 14 giorni rispetto a Premium?",
-    "hi": "14-दिन का ट्रायल और Premium में क्या अंतर है?"
-  },
   "What you would defend to an adjuster": {
     "es": "Lo que defenderías ante un perito",
     "de": "Was du gegenüber einem Gutachter vertreten würdest",
@@ -5495,15 +5441,6 @@ export const STRINGS = {
     "it": "Importa → pianifica → Coach sul dispositivo",
     "hi": "आयात → योजना → डिवाइस पर Coach"
   },
-  "Is there a permanent free tier?": {
-    "es": "¿Hay un plan gratuito permanente?",
-    "de": "Gibt es einen dauerhaft kostenlosen Tarif?",
-    "fr": "Existe-t-il une offre gratuite permanente ?",
-    "pt": "Existe um plano gratuito permanente?",
-    "zh": "是否有永久免费版？",
-    "it": "Esiste un piano gratuito permanente?",
-    "hi": "क्या कोई स्थायी मुफ़्त स्तर है?"
-  },
   "Provenance is part of the value": {
     "es": "La procedencia forma parte del valor",
     "de": "Die Provenienz ist Teil des Werts",
@@ -5666,15 +5603,6 @@ export const STRINGS = {
     "it": "Per cosa è ottimizzato Card Ladder",
     "hi": "Card Ladder किस चीज़ के लिए अनुकूलित है"
   },
-  "What if JosspaTech disappears?": {
-    "es": "¿Y si JosspaTech desaparece?",
-    "de": "Was, wenn JosspaTech verschwindet?",
-    "fr": "Et si JosspaTech disparaissait ?",
-    "pt": "E se a JosspaTech desaparecer?",
-    "zh": "如果 JosspaTech 消失了怎么办？",
-    "it": "Cosa succede se JosspaTech scompare?",
-    "hi": "अगर JosspaTech बंद हो जाए तो?"
-  },
   "What manual tracking cannot do": {
     "es": "Lo que el seguimiento manual no puede hacer",
     "de": "Was manuelles Tracking nicht leisten kann",
@@ -5719,15 +5647,6 @@ export const STRINGS = {
     "zh": "钱币上的年份，四位数字",
     "it": "La data sulla moneta, a quattro cifre",
     "hi": "सिक्के पर अंकित तारीख, चार अंकों में"
-  },
-  "Do I need to connect my bank?": {
-    "es": "¿Necesito conectar mi banco?",
-    "de": "Muss ich meine Bank verbinden?",
-    "fr": "Dois-je connecter ma banque ?",
-    "pt": "Preciso de ligar o meu banco?",
-    "zh": "我需要连接银行吗？",
-    "it": "Devo collegare la mia banca?",
-    "hi": "क्या मुझे अपना बैंक कनेक्ट करना ज़रूरी है?"
   },
   "EveryWatch / similar ID tools": {
     "es": "EveryWatch / herramientas de identificación similares",

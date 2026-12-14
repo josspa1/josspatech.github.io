@@ -6,23 +6,23 @@ from localized_product_i18n_strings_ext import PBJ_FOOTER_PRIVACY, PBJ_PRIVACY_B
 
 # Shared FAQ answer blocks
 _COST_PBJ = mk(
-    "14 free days on your phone, luego $9.99/mes o $74.99/año (mismas funciones; anual ahorra unos dos meses). Cobro por Apple o Google al suscribirte — no es una cuenta JosspaTech.",
-    "14 free days on your phone, dann $9.99/Mo. oder $74.99/Jahr (gleiche Funktionen; jährlich spart etwa zwei Monate). Abrechnung über Apple oder Google — kein JosspaTech-Konto.",
-    "14 free days on your phone, puis 9,99 $/mois ou 74,99 $/an (mêmes fonctions ; l’annuel économise environ deux mois). Facturé par Apple ou Google — pas de compte JosspaTech.",
-    "14 free days on your phone, depois $9.99/mês ou $74.99/ano (mesmas funções; anual poupa cerca de dois meses). Cobrança via Apple ou Google — não é conta JosspaTech.",
-    "手机 14 free days on your phone，之后 $9.99/月或 $74.99/年（功能相同；年付约省两个月）。通过 Apple 或 Google 订阅计费 — 无需 JosspaTech 账户。",
-    "14 free days on your phone, poi $9.99/mese o $74.99/anno (stesse funzioni; l’annuale risparmia circa due mesi). Fatturato da Apple o Google — nessun account JosspaTech.",
-    "14 free days on your phone, फिर $9.99/माह या $74.99/वर्ष (वही सुविधाएँ; सालाना में लगभग दो महीने की बचत)। Apple या Google से बिल — JosspaTech खाता नहीं।",
+    "14 free days on your phone, luego mensual o anual (mismas funciones; anual ahorra unos dos meses). Cobro por Apple o Google al suscribirte — no es una cuenta JosspaTech.",
+    "14 free days on your phone, dann monatlich oder jährlich (gleiche Funktionen; jährlich spart etwa zwei Monate). Abrechnung über Apple oder Google — kein JosspaTech-Konto.",
+    "14 free days on your phone, puis mensuel ou annuel (mêmes fonctions ; l’annuel économise environ deux mois). Facturé par Apple ou Google — pas de compte JosspaTech.",
+    "14 free days on your phone, depois mensal ou anual (mesmas funções; anual poupa cerca de dois meses). Cobrança via Apple ou Google — não é conta JosspaTech.",
+    "手机 14 free days on your phone，之后 月付或年付（功能相同；年付约省两个月）。通过 Apple 或 Google 订阅计费 — 无需 JosspaTech 账户。",
+    "14 free days on your phone, poi mensual o anual (stesse funzioni; l’annuale risparmia circa due mesi). Fatturato da Apple o Google — nessun account JosspaTech.",
+    "14 free days on your phone, फिर मासिक या वार्षिक (वही सुविधाएँ; सालाना में लगभग दो महीने की बचत)। Apple या Google से बिल — JosspaTech खाता नहीं।",
 )
 
 _COST_STD = mk(
-    "14 free days on your phone, luego $9.99/mes o $74.99/año. Mismas funciones en ambos planes. Cobro por Apple o Google al suscribirte.",
-    "14 free days on your phone, dann $9.99/Mo. oder $74.99/Jahr. Gleiche Funktionen in beiden Plänen. Abrechnung über Apple oder Google.",
-    "14 free days on your phone, puis 9,99 $/mois ou 74,99 $/an. Mêmes fonctions. Facturé par Apple ou Google.",
-    "14 free days on your phone, depois $9.99/mês ou $74.99/ano. Mesmas funções. Cobrança via Apple ou Google.",
-    "手机 14 free days on your phone，之后 $9.99/月或 $74.99/年。功能相同。通过 Apple 或 Google 订阅计费。",
-    "14 free days on your phone, poi $9.99/mese o $74.99/anno. Stesse funzioni. Fatturato da Apple o Google.",
-    "14 free days on your phone, फिर $9.99/माह या $74.99/वर्ष। एक जैसी सुविधाएँ। Apple या Google से बिल।",
+    "14 free days on your phone, luego mensual o anual. Mismas funciones en ambos planes. Cobro por Apple o Google al suscribirte.",
+    "14 free days on your phone, dann monatlich oder jährlich. Gleiche Funktionen in beiden Plänen. Abrechnung über Apple oder Google.",
+    "14 free days on your phone, puis mensuel ou annuel. Mêmes fonctions. Facturé par Apple ou Google.",
+    "14 free days on your phone, depois mensal ou anual. Mesmas funções. Cobrança via Apple ou Google.",
+    "手机 14 free days on your phone，之后 月付或年付。功能相同。通过 Apple 或 Google 订阅计费。",
+    "14 free days on your phone, poi mensual o anual. Stesse funzioni. Fatturato da Apple o Google.",
+    "14 free days on your phone, फिर मासिक या वार्षिक। एक जैसी सुविधाएँ। Apple या Google से बिल।",
 )
 
 _CANCEL_STD = mk(
@@ -76,33 +76,33 @@ _TRIAL_PRO_COLLECTION = mk(
 )
 
 _MONTH_ANNUAL_PREMIUM = mk(
-    "Mismo Premium en ambos. Mensual $9.99/mes. Anual $74.99/año. Elige uno en la tienda al suscribirte.",
-    "Gleiches Premium. Monatlich $9.99/Mo. Jährlich $74.99/Jahr. Wählen Sie im Store beim Abo.",
-    "Même Premium. Mensuel 9,99 $/mois. Annuel 74,99 $/an. Choisissez dans la boutique à l’abonnement.",
-    "Mesmo Premium. Mensal $9.99/mês. Anual $74.99/ano. Escolha na loja ao subscrever.",
-    "Premium 相同。月付 $9.99/月。年付 $74.99/年。订阅时在商店选择。",
-    "Stesso Premium. Mensile $9.99/mese. Annuale $74.99/anno. Scegli nello store all’abbonamento.",
-    "दोनों में एक जैसा Premium। $9.99/माह। $74.99/वर्ष। सब्सक्राइब करते समय स्टोर में चुनें।",
+    "Mismo Premium en ambos. Mensual o anual — precios actuales en la tienda. Elige uno en la tienda al suscribirte.",
+    "Gleiches Premium. Monatlich oder jährlich — aktuelle Preise im Store. Wählen Sie im Store beim Abo.",
+    "Même Premium. Mensuel ou annuel — prix actuels dans la boutique. Choisissez dans la boutique à l’abonnement.",
+    "Mesmo Premium. Mensal ou anual — preços atuais na loja. Escolha na loja ao subscrever.",
+    "Premium 相同。月付或年付 — 当前价格见应用商店.订阅时在商店选择。",
+    "Stesso Premium. Mensual o anual — precios actuales en la tienda. Scegli nello store all’abbonamento.",
+    "दोनों में एक जैसा Premium।मासिक या वार्षिक — मौजूदा कीमतें स्टोर में देखें. सब्सक्राइब करते समय स्टोर में चुनें।",
 )
 
 _MONTH_ANNUAL_PRO = mk(
-    "Mismo Pro en ambos. Mensual $9.99/mes. Anual $74.99/año. Elige en la tienda al suscribirte.",
-    "Gleiches Pro. Monatlich $9.99/Mo. Jährlich $74.99/Jahr. Im Store wählen.",
-    "Même Pro. Mensuel 9,99 $/mois. Annuel 74,99 $/an. Choisissez dans la boutique.",
-    "Mesmo Pro. Mensal $9.99/mês. Anual $74.99/ano. Escolha na loja.",
-    "Pro 相同。月付 $9.99/月。年付 $74.99/年。在商店选择。",
-    "Stesso Pro. Mensile $9.99/mese. Annuale $74.99/anno. Scegli nello store.",
-    "दोनों में एक जैसा Pro। $9.99/माह। $74.99/वर्ष। स्टोर में चुनें।",
+    "Mismo Pro en ambos. Mensual o anual — precios actuales en la tienda. Elige en la tienda al suscribirte.",
+    "Gleiches Pro. Monatlich oder jährlich — aktuelle Preise im Store. Im Store wählen.",
+    "Même Pro. Mensuel ou annuel — prix actuels dans la boutique. Choisissez dans la boutique.",
+    "Mesmo Pro. Mensal ou anual — preços atuais na loja. Escolha na loja.",
+    "Pro 相同。月付或年付 — 当前价格见应用商店.在商店选择。",
+    "Stesso Pro. Mensual o anual — precios actuales en la tienda. Scegli nello store.",
+    "दोनों में एक जैसा Pro।मासिक या वार्षिक — मौजूदा कीमतें स्टोर में देखें. स्टोर में चुनें।",
 )
 
 _MONTH_ANNUAL_ACCESS = mk(
-    "Mismo acceso en ambos. Mensual $9.99/mes. Anual $74.99/año. Elige en la tienda al suscribirte.",
-    "Gleicher Zugang. Monatlich $9.99/Mo. Jährlich $74.99/Jahr. Im Store wählen.",
-    "Même accès. Mensuel 9,99 $/mois. Annuel 74,99 $/an. Choisissez dans la boutique.",
-    "Mesmo acesso. Mensal $9.99/mês. Anual $74.99/ano. Escolha na loja.",
-    "访问相同。月付 $9.99/月。年付 $74.99/年。在商店选择。",
-    "Stesso accesso. Mensile $9.99/mese. Annuale $74.99/anno. Scegli nello store.",
-    "एक जैसा एक्सेस। $9.99/माह। $74.99/वर्ष। स्टोर में चुनें।",
+    "Mismo acceso en ambos. Mensual o anual — precios actuales en la tienda. Elige en la tienda al suscribirte.",
+    "Gleicher Zugang. Monatlich oder jährlich — aktuelle Preise im Store. Im Store wählen.",
+    "Même accès. Mensuel ou annuel — prix actuels dans la boutique. Choisissez dans la boutique.",
+    "Mesmo acesso. Mensal ou anual — preços atuais na loja. Escolha na loja.",
+    "访问相同。月付或年付 — 当前价格见应用商店.在商店选择。",
+    "Stesso accesso. Mensual o anual — precios actuales en la tienda. Scegli nello store.",
+    "एक जैसा एक्सेस।मासिक या वार्षिक — मौजूदा कीमतें स्टोर में देखें. स्टोर में चुनें।",
 )
 
 # Continue in part 2 — see localized_product_i18n_strings_ext_rest_b.py merge
@@ -118,8 +118,8 @@ STRINGS_EXT_REST = {
         "Quanto costa?",
         "कीमत क्या है?",
     ),
-    "14 free days on your phone, then $9.99/mo or $74.99/yr (same features; annual saves about two months). Billed through Apple or Google when you subscribe — not a JosspaTech account.": _COST_PBJ,
-    "14 free days on your phone, then $9.99/mo or $74.99/yr. Same features either plan. Billed through Apple or Google when you subscribe.": _COST_STD,
+    "14 free days on your phone, then monthly or annual (same features either plan). Billed through Apple or Google when you subscribe — not a JosspaTech account.": _COST_PBJ,
+    "14 free days on your phone, then monthly or annual. Same features either plan. Billed through Apple or Google when you subscribe.": _COST_STD,
     "What’s the difference between monthly and annual?": mk(
         "¿Qué diferencia hay entre mensual y anual?",
         "Unterschied zwischen monatlich und jährlich?",
@@ -129,9 +129,9 @@ STRINGS_EXT_REST = {
         "Differenza tra mensile e annuale?",
         "मासिक और वार्षिक में क्या अंतर?",
     ),
-    "Same Premium either way. Monthly is $9.99/mo. Annual is $74.99/yr. Pick one in the store when you subscribe.": _MONTH_ANNUAL_PREMIUM,
-    "Same Pro either way. Monthly is $9.99/mo. Annual is $74.99/yr. Choose in the store when you subscribe.": _MONTH_ANNUAL_PRO,
-    "Same access either way. Monthly is $9.99/mo. Annual is $74.99/yr. Choose in the store when you subscribe.": _MONTH_ANNUAL_ACCESS,
+    "Same Premium either way. Monthly or annual — see current pricing in the store. Pick one in the store when you subscribe.": _MONTH_ANNUAL_PREMIUM,
+    "Same Pro either way. Monthly or annual — see current pricing in the store. Choose in the store when you subscribe.": _MONTH_ANNUAL_PRO,
+    "Same access either way. Monthly or annual — see current pricing in the store. Choose in the store when you subscribe.": _MONTH_ANNUAL_ACCESS,
     "How does the free trial work?": mk(
         "¿Cómo funciona la prueba gratis?",
         "Wie funktioniert die Testphase?",

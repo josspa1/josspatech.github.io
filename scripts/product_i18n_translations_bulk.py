@@ -39,14 +39,14 @@ BULK =
     "it": "$175,720 museum",
     "hi": "$175,720 museum"
   },
-  "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.": {
-    "es": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "de": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "fr": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "pt": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "zh": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "it": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store.",
-    "hi": "14 free days on your phone, then $9.99/mo or $74.99/yr on Google Play or the App Store."
+  "14 free days on your phone, then monthly or annual on Google Play or the App Store.": {
+    "es": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "de": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "fr": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "pt": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "zh": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "it": "14 free days on your phone, then monthly or annual on Google Play or the App Store.",
+    "hi": "14 free days on your phone, then monthly or annual on Google Play or the App Store."
   },
   "A piece in hand? Start in your vault — not someone else's cloud.": {
     "es": "A piece in hand? Start in your vault — not someone else's cloud.",
@@ -291,14 +291,14 @@ BULK =
     "it": "First five free",
     "hi": "First five free"
   },
-  "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.": {
-    "es": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "de": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "fr": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "pt": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "zh": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "it": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google.",
-    "hi": "First five subscriptions free. Pro is $29.99 once or $9.99/yr — no monthly plan. Billed through Apple or Google."
+  "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.": {
+    "es": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "de": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "fr": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "pt": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "zh": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "it": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google.",
+    "hi": "First five subscriptions free. Pro is annual or lifetime — no monthly plan. Billed through Apple or Google."
   },
   "For professionals": {
     "es": "For professionals",
@@ -768,14 +768,14 @@ BULK =
     "it": "Nobody but you sees the vault. Records stay on your device. No ads. We don’t sell your collection data.",
     "hi": "Nobody but you sees the vault. Records stay on your device. No ads. We don’t sell your collection data."
   },
-  "Official stores · US · Pro $29.99 once or $9.99/yr.": {
-    "es": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "de": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "fr": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "pt": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "zh": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "it": "Official stores · US · Pro $29.99 once or $9.99/yr.",
-    "hi": "Official stores · US · Pro $29.99 once or $9.99/yr."
+  "Official stores · US · Pro annual or lifetime.": {
+    "es": "Official stores · US · Pro annual or lifetime.",
+    "de": "Official stores · US · Pro annual or lifetime.",
+    "fr": "Official stores · US · Pro annual or lifetime.",
+    "pt": "Official stores · US · Pro annual or lifetime.",
+    "zh": "Official stores · US · Pro annual or lifetime.",
+    "it": "Official stores · US · Pro annual or lifetime.",
+    "hi": "Official stores · US · Pro annual or lifetime."
   },
   "On your phone. No ads. We don’t sell your subscription list.": {
     "es": "On your phone. No ads. We don’t sell your subscription list.",
@@ -1101,14 +1101,14 @@ BULK =
     "it": "See what you pay for every month.",
     "hi": "See what you pay for every month."
   },
-  "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.": {
-    "es": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "de": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "fr": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "pt": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "zh": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "it": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login.",
-    "hi": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime $29.99 or $9.99 a year. No bank login."
+  "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.": {
+    "es": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "de": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "fr": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "pt": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "zh": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "it": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login.",
+    "hi": "See what you pay for every month. Unscribe finds subscriptions from a statement on your phone. Lifetime annual or lifetime. No bank login."
   },
   "Share a statement. Keep what you use. Cancel the rest.": {
     "es": "Share a statement. Keep what you use. Cancel the rest.",
