@@ -102,6 +102,16 @@
       padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); font-weight: 600;
     }
     .gr-empty { font-size: 13px; color: var(--text-dim); padding: 4px 0; }
+    .gr-data-label {
+      font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 8px;
+      margin: 0 0 12px; background: #F8EFEA; border: 1px solid #E0C4B4; color: var(--text);
+      font-weight: 600;
+    }
+    .gr-burst-note {
+      font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 8px;
+      margin: 0 0 12px; background: #FFF8E8; border: 1px solid #E8D4A8; color: var(--text);
+      font-weight: 600;
+    }
     .gr-apps { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 8px; }
     .gr-checkout-warn {
       border-color: #F5C6C0; background: #FFF8F7;
@@ -230,6 +240,8 @@
         </p>
         <p class="gr-window" id="grAsOf" style="margin-top:0">As-of: —</p>
         <div class="ref-status" id="grStatus">Sign in · camping on open (0 requests) · Refresh when the DB is quiet (apps share it).</div>
+        <p class="gr-data-label" id="grDataLabel" hidden></p>
+        <p class="gr-burst-note" id="grBurstNote" hidden></p>
         <div id="grBody"></div>
       </section>
     </main>
@@ -657,16 +669,38 @@
       if (window.FunnelCounts) return FunnelCounts.eventMatch(event, kind);
       const e = String(event || "").toLowerCase();
       if (kind === "open") return /^app_opened(_|$)/.test(e) || e === "app_opened";
-      if (kind === "trial") return /^trial_started(_|$)/.test(e) || e.indexOf("trial_started_") === 0;
+      if (kind === "trial") {
+        return (
+          /^trial_started(_|$)/.test(e) ||
+          e.indexOf("trial_started_") === 0 ||
+          e === "trial_start" ||
+          /^trial_start(_|$)/.test(e)
+        );
+      }
       if (kind === "value") {
         return (
           /^identify_finished(_|$)/.test(e) ||
           e.indexOf("identify_finished_") === 0 ||
+          /^identify_ok(_|$)/.test(e) ||
+          e.indexOf("identify_ok_") === 0 ||
           /^import_success(_|$)/.test(e) ||
           e.indexOf("import_success_") === 0
         );
       }
-      if (kind === "paying") return /^trial_converted(_|$)/.test(e) || e.indexOf("trial_converted_") === 0;
+      // Paying = real purchases; trial conversions are a separate sub-count.
+      if (kind === "paying") {
+        if (/^purchase_success(_|$)/.test(e) || e.indexOf("purchase_success_") === 0) return true;
+        if (e === "purchase") return true;
+        return false;
+      }
+      if (kind === "trial_converted") {
+        return (
+          /^trial_converted(_|$)/.test(e) ||
+          e.indexOf("trial_converted_") === 0 ||
+          e === "trial_convert" ||
+          /^trial_convert(_|$)/.test(e)
+        );
+      }
       if (kind === "d1") {
         return (
           /^return_day_1(_|$)/.test(e) ||
@@ -827,7 +861,17 @@
       const land = grUniqueSessions(pageviews);
       const taps = grUniqueSessions(outbound);
 
-      const byKind = { open: [], trial: [], value: [], paying: [], d1: [], d7: [], d30: [], install_ref: [] };
+      const byKind = {
+        open: [],
+        trial: [],
+        value: [],
+        paying: [],
+        trial_converted: [],
+        d1: [],
+        d7: [],
+        d30: [],
+        install_ref: [],
+      };
       for (const r of appRows) {
         const parsed = grParseApp(r);
         if (!parsed) continue;
@@ -841,6 +885,9 @@
       const trial = portfolio ? portfolio.trial : grUniqueSessions(byKind.trial);
       const value = portfolio ? portfolio.value : grUniqueSessions(byKind.value);
       const paying = portfolio ? portfolio.paying : grUniqueSessions(byKind.paying);
+      const trialConverted = portfolio
+        ? portfolio.trial_converted
+        : grUniqueSessions(byKind.trial_converted);
       const opensByApp = portfolio
         ? portfolio.opensByApp
         : (() => {
@@ -862,10 +909,17 @@
         { key: "land", label: "Site landings", n: land, hint: "Unique sessions with a human pageview" },
         { key: "taps", label: "Store badge taps", n: taps, hint: "Unique sessions with a store badge click" },
         { key: "open", label: "App opens", n: open, hint: "devices · app_opened_*" },
-        { key: "trial", label: "Trials started", n: trial, hint: "devices · trial_started_*" },
+        { key: "trial", label: "Trials started", n: trial, hint: "devices · trial_started_* / trial_start" },
         { key: "value", label: "Core value", n: value, hint: "devices · Identify / import success" },
-        { key: "paying", label: "Paying", n: paying, hint: "devices · trial_converted_* — confirm RevenueCat" },
+        { key: "paying", label: "Paying", n: paying, hint: "devices · purchase_success / purchase" },
       ];
+      // Labeled sub-count — never blended into Paying, never part of the leak chain.
+      const trialConvertedStep = {
+        key: "trial_converted",
+        label: "Trial conversions",
+        n: trialConverted,
+        hint: "devices · trial_converted_* (separate from Paying)",
+      };
 
       let worst = null;
       for (let i = 0; i < steps.length - 1; i++) {
@@ -1022,6 +1076,7 @@
 
       return {
         steps,
+        trialConvertedStep,
         worst,
         channels,
         campaigns,
@@ -1429,7 +1484,14 @@
       }</span>`;
 
       const siteCur = (cache.site || []).filter((r) => grInWindow(r, win));
-      const appCur = (cache.app || []).filter((r) => grInWindow(r, win));
+      const appCurRaw = (cache.app || []).filter((r) => grInWindow(r, win));
+      let burstExcluded = 0;
+      let appCur = appCurRaw;
+      if (window.FunnelCounts && FunnelCounts.detectBursts) {
+        const burst = FunnelCounts.detectBursts(appCurRaw);
+        burstExcluded = burst.count;
+        appCur = FunnelCounts.withoutBursts(appCurRaw, burst.devices).rows;
+      }
       // Lookback opens (up to 31d before window) stay in cache.app for eligibility.
       const lookbackFrom = grAddDays(win.from, -31);
       const appLookback = (cache.app || []).filter((r) => {
@@ -1477,7 +1539,11 @@
       let prevM = null;
       if (prevWin) {
         const sitePrev = (cache.site || []).filter((r) => grInWindow(r, prevWin));
-        const appPrev = (cache.app || []).filter((r) => grInWindow(r, prevWin));
+        let appPrev = (cache.app || []).filter((r) => grInWindow(r, prevWin));
+        if (window.FunnelCounts && FunnelCounts.detectBursts) {
+          const prevBurst = FunnelCounts.detectBursts(appPrev);
+          appPrev = FunnelCounts.withoutBursts(appPrev, prevBurst.devices).rows;
+        }
         const prevLookFrom = grAddDays(prevWin.from, -31);
         const appPrevLook = (cache.app || []).filter((r) => {
           const day = grDayKeyEt(r.created);
@@ -1517,6 +1583,11 @@
           ${grTrendChip("Site landings", m.land, prevM ? prevM.land : null)}
           ${grTrendChip("App opens", m.open, prevM ? prevM.open : null)}
           ${grTrendChip("Paying", m.steps.find((s) => s.key === "paying").n, prevM ? prevM.steps.find((s) => s.key === "paying").n : null)}
+          ${grTrendChip(
+            "Trial conversions",
+            (m.trialConvertedStep && m.trialConvertedStep.n) || 0,
+            prevM && prevM.trialConvertedStep ? prevM.trialConvertedStep.n : null
+          )}
         </div>
         ${grCheckoutHtml(checkout)}
         <div class="gr-card">
@@ -1606,9 +1677,42 @@
       document.getElementById("grBody").innerHTML = body;
       const cwBody = document.getElementById("cwBody");
       if (cwBody) cwBody.innerHTML = grClockworksHtml(site);
+
+      // ADD 2 — empty app-data pull must say so on its face (with as-of), never look like zeros-as-data.
+      const dataLabel = document.getElementById("grDataLabel");
+      const appRowCount = (cache.app || []).length;
+      const asOfText = grMeta.asOf
+        ? new Date(grMeta.asOf).toLocaleString()
+        : "not yet pulled";
+      if (dataLabel) {
+        if (appRowCount === 0) {
+          dataLabel.hidden = false;
+          dataLabel.textContent =
+            `App activity for this view is empty (as of ${asOfText}). Figures below are not live app counts.`;
+          document.getElementById("pulse").classList.add("stale");
+        } else {
+          dataLabel.hidden = true;
+          dataLabel.textContent = "";
+          document.getElementById("pulse").classList.remove("stale");
+        }
+      } else {
+        document.getElementById("pulse").classList.remove("stale");
+      }
+
+      const burstNote = document.getElementById("grBurstNote");
+      if (burstNote) {
+        if (burstExcluded > 0) {
+          burstNote.hidden = false;
+          burstNote.textContent =
+            `Excluded ${burstExcluded} impossible-burst device${burstExcluded === 1 ? "" : "s"} from app funnel counts (contradictory terminal money events in the same second with no app open).`;
+        } else {
+          burstNote.hidden = true;
+          burstNote.textContent = "";
+        }
+      }
+
       document.getElementById("grStatus").textContent =
-        `${win.label}: ${(cache.site || []).length} site rows · ${(cache.app || []).length} app rows · ${new Date().toLocaleTimeString()}`;
-      document.getElementById("pulse").classList.remove("stale");
+        `${win.label}: ${(cache.site || []).length} site rows · ${appRowCount} app rows · ${new Date().toLocaleTimeString()}`;
       document.getElementById("lastRefresh").textContent = `updated ${new Date().toLocaleTimeString()}`;
     }
 
@@ -1835,22 +1939,37 @@
       grFetchInFlight = true;
       grMeasureReqs = 0;
       let rowCount = 0;
+      let siteSnap = null;
+      let appSnap = null;
       try {
         status.textContent = "Health check…";
         const t0 = performance.now();
         const health = await timedFetch(PB_URL + "/api/health", { cache: "no-store" });
         grMeasureReqs += 1;
         const ms = Math.round(performance.now() - t0);
-        if (!health || !health.ok || ms > 2500) {
+        // FIX 1 — do not refuse the pull the way Funnels never does. A slow/cold
+        // PocketHost health ping was leaving Growth on empty cached app rows while
+        // Funnels still read live. Warn and continue; only hard-stop when health
+        // is completely unreachable.
+        if (!health) {
           status.textContent =
-            `Refused — health ${ms}ms / not ok. Leave capacity for app users; retry when snappy.`;
+            `Health unreachable after ${ms}ms. Wake the database, then retry.`;
           document.getElementById("pulse").classList.add("stale");
           return;
         }
+        const healthWarn =
+          !health.ok || ms > 2500
+            ? `Health slow (${ms}ms${health.ok ? "" : ", not ok"}) — pulling anyway…`
+            : null;
+        if (healthWarn) status.textContent = healthWarn;
 
         const todayKey = grTodayKey();
         const need = grNeededSpan();
         const ret = grRetentionSpan(need.win);
+
+        // Snapshot buckets before delete so a failed pull can restore (empty-zeros bug).
+        siteSnap = new Map(grSiteDayBuckets);
+        appSnap = new Map(grAppDayBuckets);
 
         // Manual Refresh always re-pulls the full selected window (force drop those days).
         for (const d of grEachDay(need.from, need.to)) {
@@ -1925,6 +2044,17 @@
           /failed to fetch|networkerror|abort|timeout|404|503/i.test(msg) ||
           e.name === "AbortError" ||
           e.name === "TimeoutError";
+        // Restore pre-refresh buckets so a failed pull does not leave empty maps
+        // that render as zeros-as-data on the next local rerender.
+        if (siteSnap) {
+          grSiteDayBuckets.clear();
+          siteSnap.forEach((v, k) => grSiteDayBuckets.set(k, v));
+        }
+        if (appSnap) {
+          grAppDayBuckets.clear();
+          appSnap.forEach((v, k) => grAppDayBuckets.set(k, v));
+        }
+        if (siteSnap || appSnap) grRebuildCacheFromBuckets();
         status.textContent = dead
           ? "PocketBase timed out or 404'd. Stop — apps may be hurting. Wake only if needed, retry Today later."
           : "Error: " + msg;

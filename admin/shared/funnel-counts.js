@@ -43,6 +43,114 @@
     return { app: m[1].toLowerCase(), event: m[2] };
   }
 
+  /** Floor created timestamp to the UTC second (burst window key). */
+  function fcSecondKey(iso) {
+    if (!iso) return "";
+    try {
+      return new Date(iso).toISOString().slice(0, 19);
+    } catch (e) {
+      return String(iso).slice(0, 19);
+    }
+  }
+
+  /**
+   * Terminal money-event class for burst detection.
+   * HHH emits bare `purchase` / `trial_start`; others use purchase_success / trial_started.
+   */
+  function fcTerminalClass(event) {
+    const el = String(event || "").toLowerCase();
+    const stem = el.split("__")[0];
+    if (stem === "purchase_success") return "success";
+    if (stem === "purchase") return "success";
+    if (stem === "purchase_canceled") return "canceled";
+    if (stem === "checkout_error" || stem.indexOf("checkout_error") === 0) return "error";
+    if (stem === "trial_started" || stem === "trial_start") return "trial";
+    return null;
+  }
+
+  /** Pairs that cannot honestly co-occur in the same second. */
+  const FC_TERMINAL_CONFLICTS = [
+    ["success", "canceled"],
+    ["success", "error"],
+    ["trial", "canceled"],
+    ["trial", "error"],
+  ];
+
+  function fcClassesConflict(classes) {
+    const set = classes instanceof Set ? classes : new Set(classes || []);
+    for (let i = 0; i < FC_TERMINAL_CONFLICTS.length; i++) {
+      const a = FC_TERMINAL_CONFLICTS[i][0];
+      const b = FC_TERMINAL_CONFLICTS[i][1];
+      if (set.has(a) && set.has(b)) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Impossible-burst devices: contradictory terminal money events in the same
+   * second AND no app_open on that device in the given rows.
+   * Returns { devices: Set, reasons: Map<deviceKey, string>, count }.
+   */
+  function fcDetectBursts(rows) {
+    const byDevice = new Map();
+    for (const r of rows || []) {
+      const parsed = fcParseApp(r);
+      if (!parsed) continue;
+      const dk = fcDeviceKey(r);
+      if (!dk) continue;
+      let bucket = byDevice.get(dk);
+      if (!bucket) {
+        bucket = { hasOpen: false, bySecond: new Map() };
+        byDevice.set(dk, bucket);
+      }
+      if (fcEventMatch(parsed.event, "app_opened", parsed.app)) {
+        bucket.hasOpen = true;
+      }
+      const cls = fcTerminalClass(parsed.event);
+      if (!cls) continue;
+      const sec = fcSecondKey(r.created);
+      if (!sec) continue;
+      let classes = bucket.bySecond.get(sec);
+      if (!classes) {
+        classes = new Set();
+        bucket.bySecond.set(sec, classes);
+      }
+      classes.add(cls);
+    }
+
+    const devices = new Set();
+    const reasons = new Map();
+    byDevice.forEach((bucket, dk) => {
+      if (bucket.hasOpen) return;
+      bucket.bySecond.forEach((classes, sec) => {
+        if (!fcClassesConflict(classes)) return;
+        devices.add(dk);
+        if (!reasons.has(dk)) {
+          reasons.set(
+            dk,
+            "contradictory terminal money events in " + sec + " with no app_open"
+          );
+        }
+      });
+    });
+    return { devices, reasons, count: devices.size };
+  }
+
+  /** Drop every row belonging to a burst-flagged device. */
+  function fcWithoutBursts(rows, burstDevices) {
+    const flagged = burstDevices || fcDetectBursts(rows).devices;
+    if (!flagged || !flagged.size) {
+      return { rows: rows || [], excluded: flagged || new Set(), excludedCount: 0 };
+    }
+    const kept = [];
+    for (const r of rows || []) {
+      const dk = fcDeviceKey(r);
+      if (dk && flagged.has(dk)) continue;
+      kept.push(r);
+    }
+    return { rows: kept, excluded: flagged, excludedCount: flagged.size };
+  }
+
   function fcInWindow(r, win) {
     if (!win || (!win.from && !win.to)) return true;
     if (!r || !r.created) return false;
@@ -79,14 +187,34 @@
     }
 
     if (kind === "open" || kind === "app_opened") return exactOrSuffixed("app_opened");
-    if (kind === "trial" || kind === "trial_started") return exactOrSuffixed("trial_started");
-    if (kind === "paying" || kind === "trial_converted") return exactOrSuffixed("trial_converted");
+    if (kind === "trial" || kind === "trial_started") {
+      return exactOrSuffixed("trial_started") || exactOrSuffixed("trial_start");
+    }
+    // Paying = real purchase events. trial_converted is its own labeled sub-count (M-3).
+    if (kind === "paying") {
+      if (exactOrSuffixed("purchase_success")) return true;
+      // HHH emits bare `purchase` (must not match purchase_canceled / purchase_success).
+      if (el === "purchase") return true;
+      if (appId && el === "purchase_" + String(appId).toLowerCase()) return true;
+      return false;
+    }
+    if (kind === "trial_converted") {
+      return exactOrSuffixed("trial_converted") || exactOrSuffixed("trial_convert");
+    }
     if (kind === "terms_accepted") return exactOrSuffixed("terms_accepted");
     if (kind === "onboarding_completed") return exactOrSuffixed("onboarding_completed");
     if (kind === "paywall_viewed") return exactOrSuffixed("paywall_viewed");
     if (kind === "checkout_started") return exactOrSuffixed("checkout_started");
     if (kind === "purchase_canceled") return exactOrSuffixed("purchase_canceled");
-    if (kind === "purchase_success") return exactOrSuffixed("purchase_success");
+    if (kind === "purchase_success") {
+      if (exactOrSuffixed("purchase_success")) return true;
+      if (el === "purchase") return true;
+      if (appId && el === "purchase_" + String(appId).toLowerCase()) return true;
+      return false;
+    }
+    if (kind === "hunt_create") {
+      return exactOrSuffixed("hunt_create") || exactOrSuffixed("hunt");
+    }
     if (kind === "trial_expired") {
       if (exactOrSuffixed("trial_expired")) return true;
       if (appId && (el === "paywall_trial_expire_" + String(appId).toLowerCase() || el === "paywall_trial_expire"))
@@ -101,11 +229,16 @@
     if (kind === "value") {
       return (
         exactOrSuffixed("identify_finished") ||
+        exactOrSuffixed("identify_ok") ||
         exactOrSuffixed("import_success")
       );
     }
-    if (kind === "identify_finished" || kind === "identify_saved" || kind === "import_success") {
-      return exactOrSuffixed(kind === "identify_saved" ? "identify_saved" : kind);
+    if (kind === "identify_finished") {
+      // Apps emit identify_ok; identify_finished is the dashboard step key.
+      return exactOrSuffixed("identify_finished") || exactOrSuffixed("identify_ok");
+    }
+    if (kind === "identify_saved" || kind === "import_success") {
+      return exactOrSuffixed(kind);
     }
     if (kind === "d1") {
       return (
@@ -267,6 +400,7 @@
       trial: fcCountStep(rows, "trial").devices,
       value: fcCountStep(rows, "value").devices,
       paying: fcCountStep(rows, "paying").devices,
+      trial_converted: fcCountStep(rows, "trial_converted").devices,
       checkout_started: fcCountStep(rows, "checkout_started").devices,
       paywall_viewed: fcCountStep(rows, "paywall_viewed").devices,
       opensByApp: fcOpensByApp(rows),
@@ -314,6 +448,10 @@
     inWindow: fcInWindow,
     appPlatform: fcAppPlatform,
     eventMatch: fcEventMatch,
+    secondKey: fcSecondKey,
+    terminalClass: fcTerminalClass,
+    detectBursts: fcDetectBursts,
+    withoutBursts: fcWithoutBursts,
     countStep: fcCountStep,
     opensByApp: fcOpensByApp,
     checkoutHealth: fcCheckoutHealth,

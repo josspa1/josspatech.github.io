@@ -1,0 +1,10 @@
+# rc-webhook — RevenueCat webhooks → PocketBase money_events
+# Secrets (Joe pastes in Cloudflare): RC_WEBHOOK_AUTH, PB_ADMIN_EMAIL, PB_ADMIN_PASSWORD
+# (or PB_TOKEN). Never commit secret values.
+
+name = "rc-webhook"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+[observability]
+enabled = true

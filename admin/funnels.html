@@ -61,6 +61,11 @@
     .fn-changes.muted {
       background: var(--surface-alt, #f7f7f8); border-color: var(--border); color: var(--text-dim);
     }
+    .fn-burst-note {
+      font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 8px;
+      margin: 0 0 12px; background: #F8EFEA; border: 1px solid #E0C4B4; color: var(--text);
+      font-weight: 600;
+    }
     .fn-app {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 18px 20px; margin: 0 0 1rem; width: 100%; box-sizing: border-box;
@@ -311,6 +316,7 @@
         </div>
         <p class="fn-wake-hint">If Refresh fails or hangs, hit <strong>Wake database</strong> first (PocketHost sleep — can take up to a minute). Still dead → power josspatech On at pockethost.io/dashboard.</p>
         <div class="ref-status" id="fnStatus">Sign in, then Wake / Refresh.</div>
+        <p class="fn-burst-note" id="fnBurstNote" hidden></p>
         <div id="fnGlance" hidden></div>
         <div id="fnApps"></div>
       </section>
@@ -390,9 +396,9 @@
       },
       {
         key: "trial_converted",
-        label: "7 · Paying",
-        mean: "Paying customer — left free trial and is paying, or bought with no trial.",
-        short: "Paying",
+        label: "7 · Trial converted",
+        mean: "Left free trial and became a paying customer (labeled separately from direct purchases).",
+        short: "Trial converted",
       },
     ];
     /** Product win + leak steps — HHH/CVC Identify; PBJ import. */
@@ -400,27 +406,35 @@
       hhh: [
         { key: "identify_open", label: "A · Identify opened", mean: "Landed on Identify." },
         { key: "identify_start", label: "B · Identify started", mean: "Tapped Go / started a job." },
-        { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (not necessarily saved)." },
+        { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (apps emit identify_ok; matched here)." },
         { key: "identify_fail", label: "C2 · Identify failed", mean: "Job failed (quality/network/quota/etc).", sideOf: "identify_start" },
-        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job.", sideOf: "identify_start" },
+        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job (aliased to identify_abandon in admin rows).", sideOf: "identify_start" },
         { key: "identify_abandon", label: "C4 · Identify abandoned", mean: "Left without finishing.", sideOf: "identify_start" },
         { key: "identify_saved", label: "D · Saved to Museum", mean: "Product win — saved the result." },
+        { key: "hunt_create", label: "D2 · Hunt created", mean: "Wishlist / hunt alert created (observed in live traffic)." },
         { key: "promo_redeemed", label: "E · Promo redeemed", mean: "Creator/gift code redeemed; person props + promo_code_* / promo_creator_* on tagged builds.", sideOf: "identify_saved" },
       ],
       cvc: [
         { key: "identify_open", label: "A · Identify opened", mean: "Landed on Identify." },
         { key: "identify_start", label: "B · Identify started", mean: "Tapped Go / started a job." },
-        { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (not necessarily saved)." },
+        { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (apps emit identify_ok; matched here)." },
         { key: "identify_fail", label: "C2 · Identify failed", mean: "Job failed (quality/network/quota/etc).", sideOf: "identify_start" },
-        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job.", sideOf: "identify_start" },
+        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job (aliased to identify_abandon in admin rows).", sideOf: "identify_start" },
         { key: "identify_abandon", label: "C4 · Identify abandoned", mean: "Left without finishing.", sideOf: "identify_start" },
         { key: "identify_saved", label: "D · Saved to Vault", mean: "Product win — saved the result." },
+        { key: "hunt_create", label: "D2 · Hunt created", mean: "Wishlist / hunt alert created (observed in live traffic)." },
         { key: "promo_redeemed", label: "E · Promo redeemed", mean: "Creator/gift code redeemed; person props + promo_code_* / promo_creator_* on tagged builds.", sideOf: "identify_saved" },
       ],
       pbj: [
         { key: "import_start", label: "A · Import started", mean: "Began a statement import." },
         { key: "import_abandon", label: "A2 · Import abandoned", mean: "Left import without finishing.", sideOf: "import_start" },
-        { key: "import_abort", label: "A3 · Import aborted", mean: "Hard stop (password cancel / all stages failed).", sideOf: "import_start" },
+        {
+          key: "import_abort",
+          label: "A3 · Import aborted (dead name)",
+          mean: "DEAD STEP — apps remap import_abort to import_abandon / import_fail before the admin mirror; this name never lands in _site_visits.",
+          sideOf: "import_start",
+          dead: true,
+        },
         { key: "import_stage_fail", label: "A4 · Stage failed", mean: "A parse/OCR stage failed (may retry).", sideOf: "import_start" },
         { key: "import_success", label: "B · Import succeeded", mean: "Product win — transactions landed." },
         { key: "promo_redeemed", label: "C · Promo redeemed", mean: "Creator/gift code redeemed; person props + promo_code_* / promo_creator_* on tagged builds.", sideOf: "import_success" },
@@ -536,9 +550,15 @@
       return { app: m[1].toLowerCase(), event: m[2] };
     }
     function fnEventMatches(event, stepKey, appId) {
+      if (window.FunnelCounts) return FunnelCounts.eventMatch(event, stepKey, appId);
       const e = String(event || "");
       if (e === stepKey) return true;
       if (e === stepKey + "_" + appId) return true;
+      // HHH/CVC emit trial_start / purchase; PBJ emits trial_started / purchase_success.
+      if (stepKey === "trial_started" && (e === "trial_start" || e === "trial_start_" + appId)) return true;
+      if (stepKey === "purchase_success" && (e === "purchase" || e === "purchase_" + appId)) return true;
+      if (stepKey === "identify_finished" && (e === "identify_ok" || e === "identify_ok_" + appId)) return true;
+      if (stepKey === "hunt_create" && (e === "hunt" || e === "hunt_" + appId || e === "hunt_create")) return true;
       // PBJ older alias before trial_expire was mapped.
       if (stepKey === "trial_expired" && (e === "paywall_trial_expire_" + appId || e === "paywall_trial_expire")) {
         return true;
@@ -630,6 +650,19 @@
         if (fnPlat !== "all" && fnPlatformOf(r) !== fnPlat) return false;
         return true;
       });
+    }
+    /** Exclude impossible-burst devices; returns { rows, excludedCount }. */
+    function fnExcludeBursts(rows) {
+      if (!window.FunnelCounts || !FunnelCounts.withoutBursts) {
+        return { rows: rows || [], excludedCount: 0 };
+      }
+      const burst = FunnelCounts.detectBursts(rows);
+      const cleaned = FunnelCounts.withoutBursts(rows, burst.devices);
+      return {
+        rows: cleaned.rows,
+        excludedCount: burst.count,
+        reasons: burst.reasons,
+      };
     }
     function fnPersonKey(r) {
       return (window.FunnelCounts && FunnelCounts.deviceKey(r)) || r.session_id || r.id || "";
@@ -1063,8 +1096,23 @@
         : `Window: <strong>${win.label}</strong> <span>(America/New_York days)</span>`;
       document.getElementById("fnChanges").outerHTML = fnChangesHtml(win);
 
-      const scoped = fnFilterRows(rows, win);
-      const scopedPrev = prevWin ? fnFilterRows(rows, prevWin) : [];
+      const scopedRaw = fnFilterRows(rows, win);
+      const burstCur = fnExcludeBursts(scopedRaw);
+      const scoped = burstCur.rows;
+      const scopedPrevRaw = prevWin ? fnFilterRows(rows, prevWin) : [];
+      const scopedPrev = prevWin ? fnExcludeBursts(scopedPrevRaw).rows : [];
+
+      const burstNote = document.getElementById("fnBurstNote");
+      if (burstNote) {
+        if (burstCur.excludedCount > 0) {
+          burstNote.hidden = false;
+          burstNote.textContent =
+            `Excluded ${burstCur.excludedCount} impossible-burst device${burstCur.excludedCount === 1 ? "" : "s"} from funnel counts (contradictory terminal money events in the same second with no app open).`;
+        } else {
+          burstNote.hidden = true;
+          burstNote.textContent = "";
+        }
+      }
 
       const perApp = FN_APPS.map((app) => {
         const counts = fnCountsForApp(scoped, app.id, FN_STEPS);
