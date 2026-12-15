@@ -1,0 +1,31 @@
+﻿Job 16 report — website language screenshots + store capture deposit
+
+Part A (website) — DONE / live on josspatech.com (?v=job16)
+- HHH: https://josspatech.com/hhh/es/ (sample) — commit 75abd36
+- CVC: https://josspatech.com/cvc/es/ — commit 42305fb
+- PBJ: https://josspatech.com/pbj/es/ — commit 3c49a79
+- Unscribe: https://josspatech.com/unscribe/es/ — commit 7d3db50
+  Live asset sample: https://josspatech.com/assets/screenshots/unscribe/intro/es/01-home-monthly.png?v=job16
+
+Part B (store deposit) — committed f1af360
+- Path: store-captures/2026-12-15/<app>/<storefront>/<frame>_<locale>.png
+- MANIFEST.md: 194 captured / 220 gap / 414 expected
+- Unscribe main: 48/48 captured (C16,C16b,C17,C4,C14,C11 × 8 locales) from 0a346ba seed build 1.0.14 (22)
+- HHH watches/clocks: navigable frames + C4 paywalls captured; C2 identify-result gap (no camera result on AVD)
+- CVC: C3 collection mapped across storefronts; camera compositions C1/C2/C5/C6/C7/C8 and C4/C9 mostly gap (emulator has no physical-item photography)
+- PBJ: C11/C12/C13/C13b mapped from website captures; C4/C14/C15* mostly gap this pass
+
+Notable diffs vs shot plan
+- Unscribe C4: real paywall; Play Billing unavailable on emulator ("store isn't available")
+- HHH C4: real localized paywall; often shows Processing… while offers load on emulator
+- Unscribe C11: statement-in (Add/import) surface; results-out needs a real statement file (not fabricated)
+- Unscribe Apple frames: out of scope (no iOS build) — not fabricated
+
+Builds used (capture scaffolding only; deleted after)
+- HHH 5b91738 film-debug; CVC c31890d film-debug; PBJ f13dae6 debug; Unscribe 0a346ba seed release-debugsigned
+
+Repo report files to remove after grading
+- store-captures/2026-12-15/MANIFEST.md
+- store-captures/2026-12-15/_tools/*.ps1 (capture helpers)
+
+C: free space after hygiene: ~9.3 GB
