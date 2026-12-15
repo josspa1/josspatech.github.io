@@ -1,0 +1,13 @@
+# pb-keepawake — ping PocketBase /api/health every 5 minutes so the
+# PocketHost instance does not hibernate between real traffic.
+# No secrets. Free-tier cron only. Does not write to PocketBase.
+
+name = "pb-keepawake"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+[observability]
+enabled = true
+
+[triggers]
+crons = ["*/5 * * * *"]
