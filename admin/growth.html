@@ -242,6 +242,7 @@
         <div class="ref-status" id="grStatus">Sign in · camping on open (0 requests) · Refresh when the DB is quiet (apps share it).</div>
         <p class="gr-data-label" id="grDataLabel" hidden></p>
         <p class="gr-burst-note" id="grBurstNote" hidden></p>
+        <p class="gr-burst-note" id="grSplitNote" hidden></p>
         <div id="grBody"></div>
       </section>
     </main>
@@ -249,7 +250,7 @@
   <script src="shared/admin-nav.js?v=cc-funnels-reconcile-20261212"></script>
   <script src="shared/admin-common.js?v=cc-funnels-reconcile-20261212"></script>
   <script src="shared/admin-app.js?v=cc-funnels-reconcile-20261212"></script>
-  <script src="shared/funnel-counts.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/funnel-counts.js?v=cc-stats-split-20261216"></script>
   <script>
     let grRange = "today";
     let grPlat = "all";
@@ -1711,6 +1712,16 @@
         }
       }
 
+      const splitNote = document.getElementById("grSplitNote");
+      if (splitNote && window.FunnelCounts && FunnelCounts.splitDevices) {
+        const splitHistory = grFilterPlat([], cache.app || []).apps;
+        const split = FunnelCounts.splitDevices(apps, splitHistory, win.from);
+        splitNote.hidden = false;
+        splitNote.textContent =
+          FunnelCounts.splitLabel(split) +
+          ". Returning uses the 90-day app lookback this page pulls.";
+      }
+
       document.getElementById("grStatus").textContent =
         `${win.label}: ${(cache.site || []).length} site rows · ${appRowCount} app rows · ${new Date().toLocaleTimeString()}`;
       document.getElementById("lastRefresh").textContent = `updated ${new Date().toLocaleTimeString()}`;
@@ -1998,7 +2009,9 @@
 
         const siteMissing = [...new Set([...grDaysMissing(grSiteDayBuckets, need.from, need.to), ...tailDays, ...(doWeekly ? grEachDay(prevWeekStart, prevWeekEnd) : [])])];
         const appWindowMissing = [...new Set([...grDaysMissing(grAppDayBuckets, need.from, need.to), ...tailDays])];
-        const appLookMissing = grDaysMissing(grAppDayBuckets, ret.from, grAddDays(need.win.from, -1));
+        const splitLookFrom = grAddDays(todayKey, -89);
+        const lookFrom = splitLookFrom < ret.from ? splitLookFrom : ret.from;
+        const appLookMissing = grDaysMissing(grAppDayBuckets, lookFrom, grAddDays(need.win.from, -1));
 
         async function pullDays(kind, days, label) {
           const uniq = [...new Set(days)].filter(Boolean).sort();

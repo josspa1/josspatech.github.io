@@ -317,6 +317,7 @@
         <p class="fn-wake-hint">If Refresh fails or hangs, hit <strong>Wake database</strong> first (PocketHost sleep — can take up to a minute). Still dead → power josspatech On at pockethost.io/dashboard.</p>
         <div class="ref-status" id="fnStatus">Sign in, then Wake / Refresh.</div>
         <p class="fn-burst-note" id="fnBurstNote" hidden></p>
+        <p class="fn-burst-note" id="fnSplitNote" hidden></p>
         <div id="fnGlance" hidden></div>
         <div id="fnApps"></div>
       </section>
@@ -325,7 +326,7 @@
   <script src="shared/admin-nav.js?v=cc-funnels-reconcile-20261212"></script>
   <script src="shared/admin-common.js?v=cc-funnels-reconcile-20261212"></script>
   <script src="shared/admin-app.js?v=cc-funnels-reconcile-20261212"></script>
-  <script src="shared/funnel-counts.js?v=cc-funnels-reconcile-20261212"></script>
+  <script src="shared/funnel-counts.js?v=cc-stats-split-20261216"></script>
   <script>
     let fnRange = "today";
     let fnPlat = "all";
@@ -377,7 +378,7 @@
       {
         key: "trial_started",
         label: "6 · Started free trial",
-        mean: "Phone minted the free no-card trial (or a store intro trial). Independent of checkout_error — someone can start a trial and later fail when tapping paid Subscribe.",
+        mean: "Phone minted the free no-card trial (or a store intro trial). Independent of checkout_error — someone can start a trial and later fail when tapping paid Subscribe. Unscribe does not mint a new phone trial and does not post this event.",
         short: "Started free trial",
       },
       {
@@ -408,7 +409,7 @@
         { key: "identify_start", label: "B · Identify started", mean: "Tapped Go / started a job." },
         { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (apps emit identify_ok; matched here)." },
         { key: "identify_fail", label: "C2 · Identify failed", mean: "Job failed (quality/network/quota/etc).", sideOf: "identify_start" },
-        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job (aliased to identify_abandon in admin rows).", sideOf: "identify_start" },
+        { key: "identify_cancel", label: "C3 · Identify cancelled (dead name)", mean: "DEAD STEP — HHH and CVC remap identify_cancel to identify_abandon before the admin row; this name never lands in _site_visits. Cancels are counted on identify_abandon.", sideOf: "identify_start", dead: true },
         { key: "identify_abandon", label: "C4 · Identify abandoned", mean: "Left without finishing.", sideOf: "identify_start" },
         { key: "identify_saved", label: "D · Saved to Museum", mean: "Product win — saved the result." },
         { key: "hunt_create", label: "D2 · Hunt created", mean: "Wishlist / hunt alert created (observed in live traffic)." },
@@ -419,7 +420,7 @@
         { key: "identify_start", label: "B · Identify started", mean: "Tapped Go / started a job." },
         { key: "identify_finished", label: "C · Identify finished", mean: "Got a result (apps emit identify_ok; matched here)." },
         { key: "identify_fail", label: "C2 · Identify failed", mean: "Job failed (quality/network/quota/etc).", sideOf: "identify_start" },
-        { key: "identify_cancel", label: "C3 · Identify cancelled", mean: "User cancelled mid-job (aliased to identify_abandon in admin rows).", sideOf: "identify_start" },
+        { key: "identify_cancel", label: "C3 · Identify cancelled (dead name)", mean: "DEAD STEP — HHH and CVC remap identify_cancel to identify_abandon before the admin row; this name never lands in _site_visits. Cancels are counted on identify_abandon.", sideOf: "identify_start", dead: true },
         { key: "identify_abandon", label: "C4 · Identify abandoned", mean: "Left without finishing.", sideOf: "identify_start" },
         { key: "identify_saved", label: "D · Saved to Vault", mean: "Product win — saved the result." },
         { key: "hunt_create", label: "D2 · Hunt created", mean: "Wishlist / hunt alert created (observed in live traffic)." },
@@ -559,6 +560,7 @@
       if (stepKey === "purchase_success" && (e === "purchase" || e === "purchase_" + appId)) return true;
       if (stepKey === "identify_finished" && (e === "identify_ok" || e === "identify_ok_" + appId)) return true;
       if (stepKey === "hunt_create" && (e === "hunt" || e === "hunt_" + appId || e === "hunt_create")) return true;
+      if (stepKey === "promo_redeemed" && (e === "promo_redeem" || e === "promo_redeem_" + appId)) return true;
       // PBJ older alias before trial_expire was mapped.
       if (stepKey === "trial_expired" && (e === "paywall_trial_expire_" + appId || e === "paywall_trial_expire")) {
         return true;
@@ -1114,6 +1116,17 @@
         }
       }
 
+      const splitNote = document.getElementById("fnSplitNote");
+      if (splitNote && window.FunnelCounts && FunnelCounts.splitDevices) {
+        const history = (rows || []).filter((r) => String(r.page || "").startsWith("app:"));
+        const from = win.from || fnAddDays(todayKey, -89);
+        const split = FunnelCounts.splitDevices(scoped, history, from);
+        splitNote.hidden = false;
+        splitNote.textContent =
+          FunnelCounts.splitLabel(split) +
+          ". Returning uses the 90-day lookback this page pulls.";
+      }
+
       const perApp = FN_APPS.map((app) => {
         const counts = fnCountsForApp(scoped, app.id, FN_STEPS);
         const productSteps = FN_PRODUCT_BY_APP[app.id] || [];
@@ -1242,7 +1255,9 @@
         from = fnAddDays(todayKey, -89);
         to = todayKey;
       }
-      const start = fnAddDays(from, -1);
+      // Look back 90 days so the device split can see a returner whose first row predates the window.
+      const lookback = fnAddDays(todayKey, -89);
+      const start = lookback < fnAddDays(from, -1) ? lookback : fnAddDays(from, -1);
       const end = fnAddDays(to, 2);
       return (
         'page ~ "app:" && created >= "' +

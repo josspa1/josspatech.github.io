@@ -86,6 +86,27 @@ check(FunnelCounts.eventMatch('identify_ok', 'identify_finished'), 'identify_ok 
 check(FunnelCounts.eventMatch('trial_start', 'trial_started'), 'trial_start matches trial_started');
 check(FunnelCounts.eventMatch('purchase', 'paying'), 'HHH purchase matches paying');
 check(!FunnelCounts.eventMatch('purchase_canceled', 'paying'), 'purchase_canceled is not paying');
+check(FunnelCounts.eventMatch('promo_redeem', 'promo_redeemed', 'hhh'), 'HHH promo_redeem matches promo_redeemed');
+check(FunnelCounts.eventMatch('promo_redeemed', 'promo_redeemed', 'pbj'), 'PBJ promo_redeemed still matches');
+check(FunnelCounts.eventMatch('paywall_shown', 'paywall_viewed'), 'paywall_shown matches paywall_viewed');
+
+const splitHistory = [
+  row('app:pbj:app_opened', 'old_quiet', '2026-12-01T12:00:00.000Z', 's0'),
+  row('app:pbj:app_opened', 'old_quiet', '2026-12-12T12:00:00.000Z', 's1'),
+  row('app:pbj:app_opened', 'old_wall', '2026-12-01T12:00:00.000Z', 's2'),
+  row('app:pbj:paywall_viewed', 'old_wall', '2026-12-12T12:05:00.000Z', 's3'),
+  row('app:pbj:app_opened', 'old_paid', '2026-12-01T12:00:00.000Z', 's4'),
+  row('app:pbj:paywall_viewed', 'old_paid', '2026-12-12T12:05:00.000Z', 's5'),
+  row('app:pbj:purchase_success', 'old_paid', '2026-12-12T12:06:00.000Z', 's6'),
+  row('app:pbj:app_opened', 'fresh_1', '2026-12-12T13:00:00.000Z', 's7'),
+];
+const splitWindow = splitHistory.filter((r) => String(r.created).startsWith('2026-12-12'));
+const split = FunnelCounts.splitDevices(splitWindow, splitHistory, '2026-12-12');
+check(split.brandNew === 1, `brand-new is 1 (got ${split.brandNew})`);
+check(split.returningNoPaywall === 1, `returning no paywall is 1 (got ${split.returningNoPaywall})`);
+check(split.returningPaywallNoBuy === 1, `returning paywall no buy is 1 (got ${split.returningPaywallNoBuy})`);
+check(split.returningBought === 1, `returning bought is 1 (got ${split.returningBought})`);
+check(split.devices === 4, `split devices add to 4 (got ${split.devices})`);
 
 console.log('\nBurst reasons:');
 detected.reasons.forEach((v, k) => console.log(`  ${k}: ${v}`));

@@ -119,6 +119,7 @@
           <button type="button" class="m-btn accent" onclick="scRefresh()">Refresh <span class="ref-cost-badge ref-cost-medium">Medium · PB</span></button>
         </div>
         <div class="ref-status" id="scStatus">Sign in, then Refresh.</div>
+        <p class="sc-note" id="scSplitNote" hidden></p>
         <div id="scTop"></div>
         <div id="scApps"></div>
       </section>
@@ -127,6 +128,7 @@
   <script src="shared/admin-nav.js?v=cc-fix-20261130"></script>
   <script src="shared/admin-common.js?v=cc-fix-20261130"></script>
   <script src="shared/admin-app.js?v=cc-fix-20261130"></script>
+  <script src="shared/funnel-counts.js?v=cc-stats-split-20261216"></script>
   <script>
     let scRange = "today";
     let scPlat = "all";
@@ -271,7 +273,8 @@
         from = scAddDays(todayKey, -89);
         to = todayKey;
       }
-      const start = scAddDays(from, -1);
+      const lookback = scAddDays(todayKey, -89);
+      const start = lookback < scAddDays(from, -1) ? lookback : scAddDays(from, -1);
       const end = scAddDays(to, 2);
       return (
         'page ~ "app:" && created >= "' +
@@ -370,6 +373,16 @@
         : `<div class="sc-top">No feature opens in this window yet.</div>`;
 
       document.getElementById("scApps").innerHTML = html;
+      const splitNote = document.getElementById("scSplitNote");
+      if (splitNote && window.FunnelCounts && FunnelCounts.splitDevices) {
+        const history = (rows || []).filter((r) => String(r.page || "").startsWith("app:"));
+        const from = win.from || scAddDays(todayKey, -89);
+        const split = FunnelCounts.splitDevices(scoped, history, from);
+        splitNote.hidden = false;
+        splitNote.textContent =
+          FunnelCounts.splitLabel(split) +
+          ". Returning uses the 90-day lookback this page pulls.";
+      }
       document.getElementById("scStatus").textContent =
         `${win.label}${scPlat !== "all" ? " · " + scPlat : ""}: ${scoped.length} opens · ${new Date().toLocaleTimeString()}`;
       document.getElementById("pulse").classList.remove("stale");

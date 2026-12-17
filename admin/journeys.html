@@ -62,6 +62,7 @@
         </div>
         <p class="gr-window" id="jyAsOf">As-of: —</p>
         <div class="ref-status" id="jyStatus">Camping on open · Refresh when quiet.</div>
+        <p class="jy-meta" id="jySplitNote" hidden></p>
         <div id="jyBody"></div>
       </section>
     </main>
@@ -69,6 +70,7 @@
   <script src="shared/admin-nav.js?v=cc-stats-20261201-p4"></script>
   <script src="shared/admin-common.js?v=cc-stats-20261201-p4"></script>
   <script src="shared/admin-app.js?v=cc-stats-20261201-p4"></script>
+  <script src="shared/funnel-counts.js?v=cc-stats-split-20261216"></script>
   <script>
     const JY_EPOCH = "2026-11-06";
     const JY_PAGE = 500;
@@ -176,6 +178,21 @@
       const list = [...groups.values()]
         .sort((a, b) => String(b.last.created).localeCompare(String(a.last.created)))
         .slice(0, 40);
+      const splitNote = document.getElementById("jySplitNote");
+      if (splitNote && window.FunnelCounts && FunnelCounts.splitDevices) {
+        const appRows = rows.filter((r) => String(r.page || "").startsWith("app:"));
+        const history = [];
+        jyDayBuckets.forEach((bucket) => {
+          bucket.forEach((r) => {
+            if (String(r.page || "").startsWith("app:")) history.push(r);
+          });
+        });
+        const split = FunnelCounts.splitDevices(appRows, history, win.from);
+        splitNote.hidden = false;
+        splitNote.textContent =
+          FunnelCounts.splitLabel(split) +
+          ". Returning uses the days already in this page's cache.";
+      }
       const body = document.getElementById("jyBody");
       if (!list.length) {
         body.innerHTML = `<p class="gr-empty">No rows in cache for ${win.label}. Click Refresh.</p>`;

@@ -203,7 +203,13 @@
     }
     if (kind === "terms_accepted") return exactOrSuffixed("terms_accepted");
     if (kind === "onboarding_completed") return exactOrSuffixed("onboarding_completed");
-    if (kind === "paywall_viewed") return exactOrSuffixed("paywall_viewed");
+    if (kind === "paywall_viewed") {
+      return exactOrSuffixed("paywall_viewed") || exactOrSuffixed("paywall_shown");
+    }
+    if (kind === "promo_redeemed") {
+      // HHH/CVC admin rows land as promo_redeem; PBJ/Unscribe land as promo_redeemed.
+      return exactOrSuffixed("promo_redeemed") || exactOrSuffixed("promo_redeem");
+    }
     if (kind === "checkout_started") return exactOrSuffixed("checkout_started");
     if (kind === "purchase_canceled") return exactOrSuffixed("purchase_canceled");
     if (kind === "purchase_success") {
@@ -430,6 +436,74 @@
     });
   }
 
+  /**
+   * Split devices seen in windowRows.
+   * brand-new: first pulled row is inside the window.
+   * returning-no-paywall: first pulled row predates the window, and no paywall row.
+   * returning-got-paywall-didn't-buy: returning, saw paywall, no purchase / trial_converted.
+   * returningBought is the remainder so the four counts add to the window device total.
+   * historyRows should cover the lookback the page pulled; a short pull under-counts returning.
+   */
+  function fcSplitDevices(windowRows, historyRows, windowFrom) {
+    const history = historyRows && historyRows.length ? historyRows : windowRows || [];
+    const firstDay = new Map();
+    const sawPaywall = new Set();
+    const bought = new Set();
+    for (const r of history) {
+      const key = fcDeviceKey(r);
+      if (!key) continue;
+      const day = fcDayKeyEt(r.created);
+      if (day && (!firstDay.has(key) || day < firstDay.get(key))) firstDay.set(key, day);
+      const parsed = fcParseApp(r);
+      if (!parsed) continue;
+      if (fcEventMatch(parsed.event, "paywall_viewed", parsed.app)) sawPaywall.add(key);
+      if (
+        fcEventMatch(parsed.event, "paying", parsed.app) ||
+        fcEventMatch(parsed.event, "trial_converted", parsed.app)
+      ) {
+        bought.add(key);
+      }
+    }
+    const inWindow = new Set();
+    for (const r of windowRows || []) {
+      const key = fcDeviceKey(r);
+      if (key) inWindow.add(key);
+    }
+    let brandNew = 0;
+    let returningNoPaywall = 0;
+    let returningPaywallNoBuy = 0;
+    let returningBought = 0;
+    for (const key of inWindow) {
+      const first = firstDay.get(key) || "";
+      const returning = !!(first && windowFrom && first < windowFrom);
+      if (!returning) brandNew += 1;
+      else if (!sawPaywall.has(key)) returningNoPaywall += 1;
+      else if (!bought.has(key)) returningPaywallNoBuy += 1;
+      else returningBought += 1;
+    }
+    return {
+      brandNew,
+      returningNoPaywall,
+      returningPaywallNoBuy,
+      returningBought,
+      devices: inWindow.size,
+    };
+  }
+
+  function fcSplitLabel(split) {
+    const s = split || {};
+    return (
+      "Devices: brand-new " +
+      (s.brandNew || 0) +
+      " · returning, no paywall " +
+      (s.returningNoPaywall || 0) +
+      " · returning, saw paywall, didn't buy " +
+      (s.returningPaywallNoBuy || 0) +
+      " · returning, bought " +
+      (s.returningBought || 0)
+    );
+  }
+
   /** Union of unique devices across per-app counts for one step key (portfolio total). */
   function fcUnionDevices(perAppCounts, stepKey) {
     const all = new Set();
@@ -458,6 +532,8 @@
     checkoutErrorReason: fcCheckoutErrorReason,
     portfolioDevices: fcPortfolioDevices,
     countsForApp: fcCountsForApp,
+    splitDevices: fcSplitDevices,
+    splitLabel: fcSplitLabel,
     unionDevices: fcUnionDevices,
     DEFINITION:
       "Unique devices (session_id, else id) that fired the step event in the selected inclusive ET calendar window. Raw event rows are .events and must be labeled if shown.",
