@@ -16,6 +16,7 @@
   --line:#d7dfe7; --navy:#12283c; --navy2:#0c1c2c; --brass:#b07d2b; --brass-ink:#7c5514;
   --teal:#0f6b5c; --teal-bg:#e2f2ee; --amber:#9a6206; --amber-bg:#fdf0d5;
   --red:#a4261f; --red-bg:#fbe7e4; --blue:#1d5fa8; --blue-bg:#e3eefb;
+  --star:#c07f13; --star-empty:#c3ced8;
   --shadow:0 10px 30px rgba(18,40,60,.10); --radius:18px;
 }
 @media (prefers-color-scheme:dark){
@@ -24,6 +25,7 @@
     --line:#2b3c4c; --navy:#0a1a29; --navy2:#07131f; --brass:#d29a3f; --brass-ink:#e3b15e;
     --teal:#4cc2ab; --teal-bg:#12332d; --amber:#e8b34b; --amber-bg:#3a2c10;
     --red:#ff9a8f; --red-bg:#3d1a16; --blue:#7db4ea; --blue-bg:#17304d;
+    --star:#e8b34b; --star-empty:#3d5064;
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
 }
@@ -121,6 +123,12 @@ footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
   padding:13px 2px 2px;min-height:44px;display:grid;gap:2px;width:100%}
 .seller-btn:hover .seller-line{text-decoration:underline}
 .seller-name{font-weight:800}
+.seller-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px}
+.stars{position:relative;display:inline-block;font-size:1.12rem;line-height:1.15;letter-spacing:2px;
+  color:var(--star-empty);white-space:nowrap;flex:none}
+.stars-fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--star)}
+.stars-num{font-weight:800;font-size:.95rem;color:var(--ink)}
+.dialog-head .stars{font-size:1.3rem}
 .seller-line{font-size:.95rem}
 .seller-line .pct{font-weight:800;color:var(--teal)}
 .seller-line .pct.warn{color:var(--amber)}
@@ -419,13 +427,29 @@ function pctOf(s){ var d=s.pos+s.neg; if(s.pos+s.neu+s.neg<5||d===0) return null
 function money(n){ return "$"+n.toLocaleString("en-US"); }
 function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
 
+/* At-a-glance stars: 5 stars filled in proportion to % positive
+   (100% = 5 full, 98% = 4.9, 92% = 4.6, 85% = 4.25). New members
+   below the rating threshold get empty stars. */
+function starsHTML(s){
+  var p=pctOf(s);
+  var glyphs="★★★★★";
+  if(p===null){
+    return '<span class="stars" role="img" aria-label="No star rating yet — new member">'+glyphs+
+      '<span class="stars-fill" style="width:0%">'+glyphs+'</span></span>';
+  }
+  var score=(p/20).toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+  return '<span class="stars" role="img" aria-label="Rated '+score+' out of 5 stars">'+glyphs+
+    '<span class="stars-fill" style="width:'+p+'%">'+glyphs+'</span></span>'+
+    '<span class="stars-num" aria-hidden="true">'+score+'</span>';
+}
+
 function sellerLineHTML(s){
   var p=pctOf(s);
   var pctPart = p===null
     ? '<span class="pct warn">New member</span>'
     : '<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+p+'% positive</span>';
   var oftenCls = s.oftenKind==="flag" ? "often flag" : s.oftenKind==="care" ? "often care" : "often";
-  return '<span class="seller-name">'+esc(s.name)+'</span>'+
+  return '<span class="seller-name-row"><span class="seller-name">'+esc(s.name)+'</span>'+starsHTML(s)+'</span>'+
     '<span class="seller-line">'+pctPart+' · '+s.exchanges+' exchanges · member since '+s.since+'</span>'+
     '<span class="'+oftenCls+'">Often mentioned: '+esc(s.often)+'</span>'+
     '<span class="tap-hint">Tap for reputation breakdown ›</span>';
@@ -635,7 +659,7 @@ function openSeller(key){
   }).join("");
   $("#sellerDialogIn").innerHTML=
     '<div class="dialog-head"><div><p class="cat-line">Seller reputation · SAMPLE</p>'+
-    '<h2 id="sellerDialogTitle">'+esc(s.name)+'</h2>'+
+    '<h2 id="sellerDialogTitle"><span class="seller-name-row">'+esc(s.name)+starsHTML(s)+'</span></h2>'+
     '<p class="seller-line" style="margin:6px 0 0">'+(p===null?'<span class="pct warn">New member</span>':'<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+p+'% positive</span>')+
     ' · '+s.exchanges+' exchanges · member since '+s.since+'</p>'+
     '<p class="often" style="margin:2px 0 0">Often mentioned: '+esc(s.often)+'</p></div>'+
