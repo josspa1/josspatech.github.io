@@ -596,6 +596,7 @@ function renderGrid(){
 function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x});
   var s=SELLERS[it.seller];
+  var appName=it.cat==="Watches"?"Handy Horology Helper":"Curator’s Vault";
   var facts=Object.keys(it.catalog).map(function(k){
     return "<dt>"+esc(k)+"</dt><dd>"+esc(it.catalog[k])+"</dd>"}).join("");
   $("#itemDialogIn").innerHTML=
@@ -619,7 +620,7 @@ function openItem(id){
       (it.disagree?'<div class="flag-box t2"><h3>Mint mark not confirmed</h3><p>The mint mark isn’t readable in the photo. Ask the owner for a close-up before agreeing to a deal.</p></div>':"")+
       '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="Reputation breakdown for '+esc(s.name)+'">'+sellerLineHTML(s)+'</button>'+
       '<div style="display:grid;gap:10px;margin-top:14px">'+
-        '<button type="button" class="btn" id="contactBtn">Contact in the app</button>'+
+        '<button type="button" class="btn" id="contactBtn">Get '+appName+' to interact</button>'+
         '<div class="notice" id="contactNotice" hidden><p><strong>Sample only.</strong> Contact isn’t available in this preview — members contact each other in the JosspaTech app.</p></div>'+
       '</div>'+
     '</div>'+
