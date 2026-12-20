@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Collector Gallery by JosspaTech — coins, watches, stamps, paper money, and trading cards for sale and trade between collectors, coming soon. Browse sample listings and list your items using Curator's Vault or Handy Horology Helper.">
+<meta property="og:title" content="Collector Gallery — Coins, Watches, Stamps & Cards for Sale and Trade, Coming Soon | JosspaTech">
+<meta property="og:description" content="Sample listings of collectible coins, watches, stamps, paper money, and cards. The Collector Gallery feature is coming soon to Curator's Vault and Handy Horology Helper.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:,">
-<title>Collector Gallery — List Your Items Here | JosspaTech</title>
+<title>Collector Gallery — Coins, Watches, Stamps &amp; Cards for Sale and Trade, Coming Soon | JosspaTech</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -38,56 +42,62 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.small{font-size:.85rem;color:var(--muted)}
 
-/* Sample banner */
+/* Test-site banner across the top */
 .sample-bar{background:repeating-linear-gradient(-45deg,#8a1f1f 0 18px,#7a1a1a 18px 36px);color:#fff;
-  text-align:center;padding:10px 16px;font-weight:800;letter-spacing:.06em;font-size:.92rem}
-.sample-bar span{font-weight:500;letter-spacing:0;opacity:.92}
+  text-align:center;padding:14px 16px}
+.sample-bar .big{display:block;font-weight:800;letter-spacing:.05em;font-size:clamp(1.05rem,3.4vw,1.45rem);line-height:1.25}
+.sample-bar .sub{display:block;font-weight:500;opacity:.94;font-size:.95rem;margin-top:3px}
 
 /* Header */
 header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#eef3f7;
   border-bottom:4px solid var(--brass)}
-.header-in{padding-top:34px;padding-bottom:28px;display:grid;gap:14px}
+.header-in{padding-top:26px;padding-bottom:28px;display:grid;gap:14px}
+.lang-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lang-bar .lang-label{font-weight:700;color:#d8b26a;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
+.lang-btn{min-height:42px;padding:8px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);
+  background:transparent;color:#fff;font-weight:600;font-size:.95rem}
+.lang-btn:hover{background:rgba(255,255,255,.14)}
+.lang-btn[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#171106}
 .eyebrow{margin:0;color:#d8b26a;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.eyebrow a{color:inherit;text-decoration:none}
+.eyebrow a:hover{text-decoration:underline;text-underline-offset:3px}
 h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0;font-weight:700}
-.lede{margin:0;max-width:760px;color:#c9d6e1;font-size:1.05rem}
+.lede{margin:0;max-width:780px;color:#c9d6e1;font-size:1.05rem}
 .lede strong{color:#fff}
-nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 nav.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;
   padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;font-weight:600;font-size:.92rem}
 nav.jump a:hover{background:rgba(255,255,255,.12)}
 nav.jump a.home{background:var(--brass);border-color:var(--brass);color:#171106}
 nav.jump a.home:hover{filter:brightness(1.1)}
-.eyebrow a{color:inherit;text-decoration:none}
-.eyebrow a:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* App link strip */
-.home-strip{margin:26px 0 4px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
-  color:#eef3f7;border-radius:var(--radius);border-bottom:4px solid var(--brass);
-  padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.home-strip h2{font-family:"Source Serif 4",Georgia,serif;margin:0 0 4px;font-size:1.35rem;line-height:1.2}
-.home-strip p{margin:0;color:#c9d6e1;max-width:640px}
-.home-strip p strong{color:#fff}
-.home-strip a.cta{flex:none;background:var(--brass);color:#171106;font-weight:800;text-decoration:none;
-  border-radius:11px;padding:13px 20px;min-height:48px;display:inline-flex;align-items:center}
-.home-strip a.cta:hover{filter:brightness(1.1)}
-.attribution{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:.92rem}
-.attribution a{color:var(--blue);font-weight:700}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:12px}
-footer nav a{color:var(--blue);font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
-.apps-note{margin:0 0 12px}
-.apps-note a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.apps-note a:hover{filter:brightness(1.15)}
+/* App advertisement at the top */
+.app-ad{margin-top:8px;background:rgba(255,255,255,.06);border:1.5px solid rgba(216,178,106,.55);
+  border-radius:var(--radius);padding:20px}
+.app-ad .ad-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.app-ad .ad-label{margin:0;color:#d8b26a;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}
+.coming-soon{display:inline-flex;align-items:center;background:var(--brass);color:#171106;font-weight:800;
+  border-radius:999px;padding:7px 15px;font-size:.9rem}
+.app-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.app-cards{grid-template-columns:1fr}}
+.app-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:16px 18px}
+.app-card h2{font-family:"Source Serif 4",Georgia,serif;margin:0 0 5px;font-size:1.3rem;line-height:1.2}
+.app-card p{margin:0;color:#c9d6e1;font-size:.96rem}
+.app-ad .ad-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.app-ad a.cta{background:var(--brass);color:#171106;font-weight:800;text-decoration:none;border-radius:11px;
+  padding:13px 22px;min-height:48px;display:inline-flex;align-items:center}
+.app-ad a.cta:hover{filter:brightness(1.1)}
+.app-ad .ad-note{margin:0;color:#d8b26a;font-weight:700;font-size:.94rem}
 
-/* List-your-items advertising banner */
+/* List-your-items banner */
 .list-cta{margin:24px 0 4px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 72%);
   color:#eef3f7;border-radius:var(--radius);border:2px solid var(--brass);box-shadow:var(--shadow);
   padding:26px 26px 24px}
 .list-cta .kicker{margin:0 0 6px;color:#d8b26a;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}
 .list-cta h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.08;margin:0 0 10px}
-.list-cta .sub{margin:0;max-width:820px;color:#c9d6e1;font-size:1.04rem}
+.list-cta .sub{margin:0;max-width:840px;color:#c9d6e1;font-size:1.04rem}
 .list-cta .sub strong{color:#fff}
 .list-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
 @media (max-width:720px){.list-steps{grid-template-columns:1fr}}
@@ -124,8 +134,10 @@ footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .visual{position:relative;aspect-ratio:4/3;background:#22303d}
 .visual svg{width:100%;height:100%;display:block}
 .sample-tag{position:absolute;top:10px;left:10px;background:#8a1f1f;color:#fff;font-weight:800;
-  font-size:.7rem;letter-spacing:.1em;padding:5px 9px;border-radius:6px}
+  font-size:.72rem;letter-spacing:.1em;padding:5px 9px;border-radius:6px}
 .intent-tag{position:absolute;top:10px;right:10px;background:rgba(10,22,34,.82);color:#fff;font-weight:700;
+  font-size:.78rem;padding:6px 10px;border-radius:999px}
+.origin-tag{position:absolute;bottom:10px;left:10px;background:rgba(10,22,34,.82);color:#fff;font-weight:700;
   font-size:.78rem;padding:6px 10px;border-radius:999px}
 .card-body{padding:16px 18px 18px;display:grid;gap:10px;flex:1}
 .cat-line{margin:0;color:var(--brass-ink);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
@@ -137,9 +149,6 @@ footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .asking small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .estimate{color:var(--muted);font-size:.92rem}
 .estimate strong{color:var(--ink)}
-.owner-layer{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:grid;gap:5px}
-.owner-layer p{margin:0;font-size:.92rem}
-.owner-layer .who{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .disagree{color:var(--amber);font-weight:700}
 .meta-line{margin:0;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 14px}
 .seller-btn{margin-top:auto;text-align:left;background:none;border:none;border-top:1px solid var(--line);
@@ -170,7 +179,25 @@ footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--surface);
   border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
 
+/* App link strip + footer */
+.home-strip{margin:26px 0 4px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#eef3f7;border-radius:var(--radius);border-bottom:4px solid var(--brass);
+  padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.home-strip h2{font-family:"Source Serif 4",Georgia,serif;margin:0 0 4px;font-size:1.35rem;line-height:1.2}
+.home-strip p{margin:0;color:#c9d6e1;max-width:640px}
+.home-strip p strong{color:#fff}
+.home-strip a.cta{flex:none;background:var(--brass);color:#171106;font-weight:800;text-decoration:none;
+  border-radius:11px;padding:13px 20px;min-height:48px;display:inline-flex;align-items:center}
+.home-strip a.cta:hover{filter:brightness(1.1)}
 footer{margin:44px 0 30px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:12px}
+footer nav a{color:var(--blue);font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+footer nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.apps-note{margin:0 0 12px}
+.apps-note a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.attribution{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.92rem}
+.attribution a{color:var(--blue);font-weight:700}
 
 /* Dialogs */
 dialog{border:none;border-radius:20px;padding:0;width:min(920px,94vw);max-height:92dvh;
@@ -218,21 +245,46 @@ dl.fact-table dd{margin:0;font-weight:600}
 .trend .tu{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
 .trend .tn{background:var(--red-bg);color:var(--red);border-color:var(--red)}
 h3.subhead{margin:24px 0 6px;font-size:1.08rem}
-
 </style>
 </head>
 <body>
 
-<div class="sample-bar">SAMPLE ITEMS <span>· Shown while the gallery gets rolling — nothing below is for sale yet.</span></div>
+<div class="sample-bar">
+  <span class="big" data-i18n="banner">TEST SITE — Not for sale — sample items only</span>
+  <span class="sub" data-i18n="bannerSub">Work in progress — take a look at what’s coming. Sample items only, not for sale.</span>
+</div>
 
 <header>
   <div class="wrap header-in">
-    <p class="eyebrow"><a href="https://josspatech.com/">JosspaTech</a> · Collector Gallery</p>
-    <h1>Collector Gallery</h1>
-    <p class="lede">Coins, watches, stamps, paper money, and cards displayed for sale and trade by Curator's Vault and Handy Horology Helper members. The items below are samples showing how the gallery will look.</p>
+    <div class="lang-bar" id="langBar" role="group" aria-label="Language / Idioma / भाषा / 语言 / Langue / Lingua / Idioma / Sprache"></div>
+    <p class="eyebrow"><a href="https://josspatech.com/">JosspaTech</a> · <span data-i18n="eyebrow">Collector Gallery</span></p>
+    <h1 data-i18n="h1">Collector Gallery</h1>
+    <p class="lede" data-i18n="lede">Coins, watches, stamps, paper money, and cards that Curator&rsquo;s Vault and Handy Horology Helper members will display for sale and trade. Every item below is a sample showing how the gallery will look.</p>
+
+    <section class="app-ad" aria-label="JosspaTech apps">
+      <div class="ad-head">
+        <p class="ad-label" data-i18n="adLabel">Our apps</p>
+        <span class="coming-soon" data-i18n="comingSoon">Gallery feature coming soon</span>
+      </div>
+      <div class="app-cards">
+        <div class="app-card">
+          <h2>Curator&rsquo;s Vault</h2>
+          <p data-i18n="adCV">Coins, stamps, paper money &amp; cards — identify, catalog, and keep your collection.</p>
+        </div>
+        <div class="app-card">
+          <h2>Handy Horology Helper</h2>
+          <p data-i18n="adHHH">Watches &amp; clocks — identify, catalog, and keep your collection.</p>
+        </div>
+      </div>
+      <div class="ad-row">
+        <a class="cta" href="https://josspatech.com/" data-i18n="adCta">Get the apps at JosspaTech.com&nbsp;↗</a>
+        <p class="ad-note" data-i18n="adNote">List your items here using our apps.</p>
+      </div>
+    </section>
+
     <nav class="jump" aria-label="Page sections">
-      <a href="#list">List your items</a>
-      <a href="#gallery">Sample gallery</a>
+      <a href="#list" data-i18n="navList">List your items</a>
+      <a href="#gallery" data-i18n="navGallery">Sample gallery</a>
       <a class="home" href="https://josspatech.com/">JosspaTech.com&nbsp;↗</a>
     </nav>
   </div>
@@ -241,17 +293,17 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
 <main class="wrap">
 
   <section class="list-cta" id="list" aria-labelledby="listTitle">
-    <p class="kicker">For collectors</p>
-    <h2 id="listTitle">List your items here using our apps</h2>
-    <p class="sub">Members of <strong>Curator&rsquo;s Vault</strong> and <strong>Handy Horology Helper</strong> display their items here for sale and trade &mdash; coins, watches, stamps, paper money, and cards, each with the seller&rsquo;s rating record for everyone to see. These are <strong>sample items</strong> while the gallery gets rolling.</p>
+    <p class="kicker" data-i18n="kicker">Coming soon for collectors</p>
+    <h2 id="listTitle" data-i18n="listTitle">List your items here using our apps</h2>
+    <p class="sub" data-i18n-html="listSub">Members of <strong>Curator&rsquo;s Vault</strong> and <strong>Handy Horology Helper</strong> will display their items here for sale and trade &mdash; coins, watches, stamps, paper money, and cards, each with the seller&rsquo;s rating record for everyone to see. These are <strong>sample items only — not for sale</strong> — while the gallery gets rolling.</p>
     <div class="list-steps">
-      <div class="list-step"><span class="n">1</span><h3>Catalog it in the app</h3><p>Identify your item and keep it in your own collection museum.</p></div>
-      <div class="list-step"><span class="n">2</span><h3>Display it here</h3><p>Put the pieces you want to sell or trade in front of collectors everywhere.</p></div>
-      <div class="list-step"><span class="n">3</span><h3>Deal member to member</h3><p>Interested members reach you through the app, ratings attached.</p></div>
+      <div class="list-step"><span class="n">1</span><h3 data-i18n="step1t">Catalog it in the app</h3><p data-i18n="step1">Identify your item and keep it in your own collection museum.</p></div>
+      <div class="list-step"><span class="n">2</span><h3 data-i18n="step2t">Display it here</h3><p data-i18n="step2">Put the pieces you want to sell or trade in front of collectors everywhere.</p></div>
+      <div class="list-step"><span class="n">3</span><h3 data-i18n="step3t">Deal member to member</h3><p data-i18n="step3">Interested members reach you through the app, ratings attached, in your own language.</p></div>
     </div>
     <div class="list-cta-row">
-      <a class="cta" href="https://josspatech.com/">Get Curator&rsquo;s Vault or Handy Horology Helper&nbsp;&#8599;</a>
-      <p class="sample-note">Sample items below &mdash; your collection could be listed here.</p>
+      <a class="cta" href="https://josspatech.com/" data-i18n="ctaApps">Get Curator&rsquo;s Vault or Handy Horology Helper&nbsp;↗</a>
+      <p class="sample-note" data-i18n="sampleNote">Sample items below — your collection could be listed here.</p>
     </div>
   </section>
 
@@ -260,25 +312,25 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
       <div class="pills" id="catPills" role="group" aria-label="Filter by category"></div>
       <div class="controls-row">
         <div class="field">
-          <label for="search">Search sample postings</label>
-          <input id="search" type="search" placeholder="Try “Morgan”, “Seiko”, “packed”, “New England”…" autocomplete="off">
+          <label for="search" data-i18n="searchLabel">Search sample postings</label>
+          <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Try “Morgan”, “Rolex”, “India”, “packed”…" autocomplete="off">
         </div>
         <div class="field" style="flex:0 1 230px">
-          <label for="intent">Sale / trade</label>
+          <label for="intent" data-i18n="intentLabel">Sale / trade</label>
           <select id="intent">
-            <option value="all">Sale and trade</option>
-            <option value="Sale">For sale</option>
-            <option value="Trade">Trade</option>
-            <option value="Sale or trade">Sale or trade</option>
+            <option value="all" data-i18n="intentAll">Sale and trade</option>
+            <option value="Sale" data-i18n="intentSale">For sale</option>
+            <option value="Trade" data-i18n="intentTrade">Trade</option>
+            <option value="Sale or trade" data-i18n="intentBoth">Sale or trade</option>
           </select>
         </div>
         <div class="field" style="flex:0 1 250px">
-          <label for="sort">Sort by</label>
+          <label for="sort" data-i18n="sortLabel">Sort by</label>
           <select id="sort">
-            <option value="standing">Seller standing</option>
-            <option value="recent">Recently posted</option>
-            <option value="price-asc">Asking price, low to high</option>
-            <option value="price-desc">Asking price, high to low</option>
+            <option value="standing" data-i18n="sortStanding">Seller standing</option>
+            <option value="recent" data-i18n="sortRecent">Recently posted</option>
+            <option value="price-asc" data-i18n="sortAsc">Asking price, low to high</option>
+            <option value="price-desc" data-i18n="sortDesc">Asking price, high to low</option>
           </select>
         </div>
       </div>
@@ -287,21 +339,20 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
     <div class="grid" id="grid"></div>
     <div class="home-strip">
       <div>
-        <h2>Your items could be listed here</h2>
-        <p>Identify and catalog coins, watches, stamps, paper money, and cards in <strong>Curator&rsquo;s Vault</strong> or <strong>Handy Horology Helper</strong>, then display them here for sale and trade.</p>
+        <h2 data-i18n="homeH">Your items could be listed here</h2>
+        <p data-i18n-html="homeP">Identify and catalog coins, watches, stamps, paper money, and cards in <strong>Curator&rsquo;s Vault</strong> or <strong>Handy Horology Helper</strong>, then display them here for sale and trade.</p>
       </div>
-      <a class="cta" href="https://josspatech.com/">Visit JosspaTech.com&nbsp;↗</a>
+      <a class="cta" href="https://josspatech.com/" data-i18n="homeCta">Visit JosspaTech.com&nbsp;↗</a>
     </div>
   </section>
 
-
   <footer>
     <nav aria-label="JosspaTech">
-      <a href="https://josspatech.com/">JosspaTech.com — collector apps&nbsp;↗</a>
-      <a href="#gallery">Collector Gallery</a>
+      <a href="https://josspatech.com/" data-i18n="footHome">JosspaTech.com — collector apps&nbsp;↗</a>
+      <a href="#gallery" data-i18n="navGallery">Sample gallery</a>
     </nav>
-    <p class="apps-note"><a href="https://josspatech.com/">To learn about our apps, click here</a></p>
-    <p><strong>Sample listings.</strong> All sellers, listings, prices, estimates, and feedback are sample data, and item images are drawn placeholders, not photographs.</p>
+    <p class="apps-note"><a href="https://josspatech.com/" data-i18n="footApps">To learn about our apps, click here</a></p>
+    <p data-i18n-html="footSample"><strong>Test site — sample listings.</strong> All sellers, listings, prices, estimates, and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.</p>
   </footer>
 </main>
 
@@ -317,168 +368,768 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
 
 /* ---------- Sample data (all invented) ---------- */
 var SELLERS = {
-  elena: { name:"Elena R.", since:2024, exchanges:112, pos:78, neu:2, neg:1,
+  elena: { name:"Elena R.", country:"United States", lang:"English", since:2024, exchanges:112, pos:78, neu:2, neg:1,
     often:"exactly as described, packed well", oftenKind:"good",
     cats:{described:[61,0],packaging:[48,1],shipping:[39,1],communication:[33,0],completed:[70,0]},
     trend:["p","p","p","p","u","p","p","p","p","p"],
     flags:[{kind:"good",title:"No problems mentioned",text:"No recurring problem mentioned in the last 12 months. The single negative was a shipping delay the seller flagged to the buyer in advance."}] },
-  walter: { name:"Walter B.", since:2025, exchanges:57, pos:44, neu:3, neg:1,
+  walter: { name:"Walter B.", country:"United States", lang:"English", since:2025, exchanges:57, pos:44, neu:3, neg:1,
     often:"slow shipping", oftenKind:"care",
     cats:{described:[38,0],packaging:[29,0],shipping:[18,7],communication:[24,3],completed:[41,0]},
     trend:["p","p","u","p","p","p","u","p","p","p"],
     flags:[{kind:"t2",title:"Slow shipping mentioned often",text:"7 buyers mentioned shipping slower than agreed. Items arrive as described and well packed; they just take a while. Order ahead, not the week before a show."}] },
-  dana: { name:"Dana P.", since:2024, exchanges:71, pos:48, neu:2, neg:2,
+  dana: { name:"Dana P.", country:"United States", lang:"English", since:2024, exchanges:71, pos:48, neu:2, neg:2,
     often:"item not as described", oftenKind:"flag",
     cats:{described:[31,4],packaging:[22,1],shipping:[26,1],communication:[20,2],completed:[40,2]},
     trend:["p","p","p","n","p","u","p","n","u","p"],
     flags:[{kind:"t1",title:"Item not as described mentioned often",text:"4 buyers in 12 months said the item differed from its listing description, from 4 different people. Ask for close-up photos of the details that carry the value before agreeing to a deal."},
            {kind:"t1",title:"Deal not completed as agreed",text:"2 buyers reported an agreed deal that was not completed."}] },
-  sam: { name:"Sam T.", since:2026, exchanges:3, pos:3, neu:0, neg:0,
+  sam: { name:"Sam T.", country:"Canada", lang:"English", since:2026, exchanges:3, pos:3, neu:0, neg:0,
     often:"new member — building a record", oftenKind:"new",
     cats:{described:[3,0],packaging:[2,0],shipping:[2,0],communication:[2,0],completed:[3,0]},
     trend:["p","p","p"],
     flags:[{kind:"t3",title:"New member",text:"3 exchanges so far, all rated positive. A small first deal is the usual way in with a new member."}] },
-  ruth: { name:"Ruth M.", since:2025, exchanges:44, pos:36, neu:2, neg:1,
+  ruth: { name:"Ruth M.", country:"United States", lang:"English", since:2025, exchanges:44, pos:36, neu:2, neg:1,
     often:"poor packing — arrived damaged", oftenKind:"care",
     cats:{described:[30,0],packaging:[14,5],shipping:[24,1],communication:[21,0],completed:[34,0]},
     trend:["p","p","u","p","p","n","p","p","u","p"],
     flags:[{kind:"t2",title:"Poor packing mentioned often",text:"5 buyers mentioned packing that let the item arrive damaged or at risk. Descriptions are accurate; the box is the problem. Worth asking for rigid, padded packing before paying — damage to a collectible is permanent."}] },
-  henry: { name:"Henry L.", since:2025, exchanges:34, pos:29, neu:0, neg:0,
+  henry: { name:"Henry L.", country:"United States", lang:"English", since:2025, exchanges:34, pos:29, neu:0, neg:0,
     often:"fast shipping, easy to deal with", oftenKind:"good",
     cats:{described:[25,0],packaging:[20,0],shipping:[21,0],communication:[18,0],completed:[28,0]},
     trend:["p","p","p","p","p","p","p","p","p","p"],
     flags:[{kind:"good",title:"No problems mentioned",text:"Every rated exchange in the last 12 months was positive."}] },
-  joan: { name:"Joan P.", since:2024, exchanges:52, pos:38, neu:3, neg:2,
+  joan: { name:"Joan P.", country:"United States", lang:"English", since:2024, exchanges:52, pos:38, neu:3, neg:2,
     often:"hard to reach during deal", oftenKind:"friction",
     cats:{described:[32,1],packaging:[25,0],shipping:[22,2],communication:[15,6],completed:[35,1]},
     catNotes:{communication:"Hard to reach during deal ×5 · no response to initial contact ×1."},
     trend:["p","u","p","p","n","p","u","p","p","p"],
-    flags:[{kind:"t3",title:"Hard to reach during deal, mentioned often",text:"5 buyers said Joan was hard to reach once a deal was underway — slow updates after agreement, questions answered days later. Deals that complete are described accurately; staying in touch during the deal is the slow part."}] }
+    flags:[{kind:"t3",title:"Hard to reach during deal, mentioned often",text:"5 buyers said Joan was hard to reach once a deal was underway — slow updates after agreement, questions answered days later. Deals that complete are described accurately; staying in touch during the deal is the slow part."}] },
+  priya: { name:"Priya S.", country:"India", lang:"हिन्दी", since:2025, exchanges:63, pos:52, neu:1, neg:0,
+    often:"exactly as described, quick replies", oftenKind:"good",
+    cats:{described:[44,0],packaging:[36,0],shipping:[30,2],communication:[40,0],completed:[48,0]},
+    trend:["p","p","p","p","p","u","p","p","p","p"],
+    flags:[{kind:"good",title:"No problems mentioned",text:"Every rated exchange in the last 12 months was positive or neutral. Priya communicates in Hindi; contact messages are shown to each member in their own language."}] },
+  carlos: { name:"Carlos M.", country:"Mexico", lang:"Español", since:2024, exchanges:89, pos:66, neu:3, neg:2,
+    often:"well packed, fair prices", oftenKind:"good",
+    cats:{described:[55,1],packaging:[50,0],shipping:[41,3],communication:[47,1],completed:[60,1]},
+    trend:["p","p","u","p","p","n","p","p","p","p"],
+    flags:[{kind:"good",title:"No recurring problems",text:"Two negatives in 12 months, both about international shipping time. Carlos communicates in Spanish; contact messages are shown to each member in their own language."}] },
+  hans: { name:"Hans W.", country:"Germany", lang:"Deutsch", since:2024, exchanges:97, pos:74, neu:2, neg:1,
+    often:"precise descriptions, fast shipping", oftenKind:"good",
+    cats:{described:[66,0],packaging:[58,0],shipping:[55,1],communication:[49,0],completed:[68,0]},
+    trend:["p","p","p","p","p","p","u","p","p","p"],
+    flags:[{kind:"good",title:"No problems mentioned",text:"Descriptions are noted for precision. Hans communicates in German; contact messages are shown to each member in their own language."}] },
+  marie: { name:"Marie D.", country:"France", lang:"Français", since:2025, exchanges:41, pos:33, neu:2, neg:1,
+    often:"beautifully packed", oftenKind:"good",
+    cats:{described:[28,1],packaging:[30,0],shipping:[22,2],communication:[25,1],completed:[30,0]},
+    trend:["p","u","p","p","p","p","n","p","p","p"],
+    flags:[{kind:"good",title:"No recurring problems",text:"Packing is mentioned again and again. Marie communicates in French; contact messages are shown to each member in their own language."}] },
+  lucia: { name:"Lucia F.", country:"Italy", lang:"Italiano", since:2025, exchanges:38, pos:30, neu:1, neg:1,
+    often:"honest grading", oftenKind:"good",
+    cats:{described:[26,0],packaging:[21,1],shipping:[19,2],communication:[22,0],completed:[27,0]},
+    trend:["p","p","p","u","p","p","p","n","p","p"],
+    flags:[{kind:"good",title:"No recurring problems",text:"Grading is described as conservative and honest. Lucia communicates in Italian; contact messages are shown to each member in their own language."}] },
+  rafael: { name:"Rafael C.", country:"Brazil", lang:"Português", since:2026, exchanges:12, pos:10, neu:1, neg:0,
+    often:"friendly, ships quickly", oftenKind:"good",
+    cats:{described:[9,0],packaging:[8,0],shipping:[9,0],communication:[10,0],completed:[10,0]},
+    trend:["p","p","u","p","p","p","p","p","p","p"],
+    flags:[{kind:"t3",title:"Building a record",text:"12 exchanges so far, none negative. Rafael communicates in Portuguese; contact messages are shown to each member in their own language."}] },
+  wei: { name:"Wei L.", country:"China", lang:"中文", since:2024, exchanges:104, pos:81, neu:2, neg:2,
+    often:"exactly as described", oftenKind:"good",
+    cats:{described:[70,1],packaging:[62,0],shipping:[50,4],communication:[58,1],completed:[74,1]},
+    trend:["p","p","p","n","p","p","p","u","p","p"],
+    flags:[{kind:"good",title:"No recurring problems",text:"A long record with descriptions buyers trust. Wei communicates in Chinese; contact messages are shown to each member in their own language."}] },
+  sofia: { name:"Sofia G.", country:"Spain", lang:"Español", since:2025, exchanges:47, pos:37, neu:2, neg:1,
+    often:"careful packing, clear photos", oftenKind:"good",
+    cats:{described:[31,0],packaging:[29,0],shipping:[24,2],communication:[27,1],completed:[33,0]},
+    trend:["p","p","u","p","p","p","p","p","n","p"],
+    flags:[{kind:"good",title:"No recurring problems",text:"Clear photos and careful packing come up often. Sofia communicates in Spanish; contact messages are shown to each member in their own language."}] }
 };
 
 var ITEMS = [
+  { id:"morgan93", cat:"Coins", seller:"elena", intent:"Sale", asking:14500, est:[11000,16000], posted:1,
+    title:"1893-S Morgan Dollar — key date",
+    facts:["90% silver","Key date","San Francisco mint","Sample listing"],
+    catalog:{Denomination:"One dollar",Composition:"90% silver, 10% copper",Weight:"26.73 g",Diameter:"38.1 mm",Mint:"San Francisco (S)"},
+    ownerAs:"Owner's listing.", condition:"About uncirculated (sample)",
+    location:"New England", visual:"coin", glyph:"$1", year:"1893", sub:"MORGAN · S", tone:["#d6dae0","#848d99","#2c343c"] },
+  { id:"rolex", cat:"Watches", seller:"henry", intent:"Sale", asking:12800, est:[10500,14000], posted:1,
+    title:"Rolex Submariner Date, 41 mm",
+    facts:["Automatic","41 mm","Box and papers","Sample listing"],
+    catalog:{Brand:"Rolex",Type:"Dive watch, automatic",Case:"41 mm stainless",Included:"Box and papers (sample)"},
+    ownerAs:"Owner's listing.", condition:"Excellent (sample)",
+    location:"Southeast", visual:"watch", glyph:"R", year:"ROLEX", sub:"SUBMARINER DATE", tone:["#2c4a3e","#12241c","#e9f2ec"] },
+  { id:"t206", cat:"Cards", seller:"elena", intent:"Sale or trade", asking:25000, est:[18000,32000], posted:2,
+    title:"T206-style tobacco card, Honus Wagner pose",
+    facts:["Tobacco card era","Sample listing","Ungraded"],
+    catalog:{Set:"T206-style tobacco card",Player:"Honus Wagner pose",Grading:"Ungraded — sample"},
+    ownerAs:"Sample listing in the style of the famous T206 card.", condition:"Good for the era (sample)",
+    location:"New England", visual:"card", glyph:"HW", year:"T206", sub:"TOBACCO CARD · SAMPLE", tone:["#8a5a33","#402a14","#f7ecd8"] },
+  { id:"jenny", cat:"Stamps", seller:"joan", intent:"Sale", asking:795000, est:[600000,1000000], posted:3,
+    title:"1918 Inverted Jenny 24¢ airmail stamp — sample",
+    facts:["24¢ airmail","Inverted center","Sample listing"],
+    catalog:{Country:"United States",Issue:"1918 24¢ airmail, inverted center",Format:"Single, sample listing"},
+    ownerAs:"Sample listing of the famous inverted-center airmail stamp.", condition:"Mint, hinged (sample)",
+    location:"Great Lakes", visual:"stamp", glyph:"24¢", year:"1918", sub:"U.S. AIR MAIL", tone:["#a33b3b","#4d1717","#f6e8e2"] },
   { id:"morgan", cat:"Coins", seller:"elena", intent:"Sale", asking:82, est:[60,90], posted:2,
     title:"1881-S Morgan Dollar",
     facts:["90% silver","26.73 g","38.1 mm","San Francisco mint"],
     catalog:{Denomination:"One dollar",Composition:"90% silver, 10% copper",Weight:"26.73 g",Diameter:"38.1 mm",Mint:"San Francisco (S)"},
-    ownerAs:"Owner's listing.",
-    condition:"Extremely fine", flags:["Original surfaces","Light bag marks","Not cleaned"],
+    ownerAs:"Owner's listing.", condition:"Extremely fine",
     location:"New England", visual:"coin", glyph:"$1", year:"1881", sub:"MORGAN · S", tone:["#c8ccd2","#7d8590","#2c343c"] },
   { id:"lincoln", cat:"Coins", seller:"dana", intent:"Sale or trade", asking:640, est:[18,30], posted:5,
     title:"1909 V.D.B. Lincoln Cent — mint mark unclear",
     facts:["Bronze","3.11 g","19 mm","V.D.B. reverse"],
     catalog:{Denomination:"One cent",Composition:"Bronze",Weight:"3.11 g",Diameter:"19 mm",Mint:"Unclear from photo"},
     ownerAs:"Owner identifies this as 1909-S V.D.B. (San Francisco); the mint mark is not readable in the photo.",
-    disagree:true,
-    condition:"Very fine", flags:["Mint mark unclear in photo","Light cleaning suspected"],
+    disagree:true, condition:"Very fine",
     location:"Mid-Atlantic", visual:"coin", glyph:"1¢", year:"1909", sub:"V · D · B", tone:["#d29a6b","#9c5a2e","#3a2413"] },
+  { id:"rupee", cat:"Coins", seller:"priya", intent:"Sale", asking:24, est:[15,30], posted:2,
+    title:"1947 India One Rupee",
+    facts:["Nickel","1947 issue","Listed in India"],
+    catalog:{Denomination:"One rupee",Country:"India",Year:"1947",Composition:"Nickel"},
+    ownerAs:"Owner's listing.", condition:"Very fine",
+    location:"Delhi region", visual:"coin", glyph:"₹1", year:"1947", sub:"INDIA · ONE RUPEE", tone:["#c9c2b4","#857c68","#33302a"] },
+  { id:"peso", cat:"Coins", seller:"carlos", intent:"Sale or trade", asking:210, est:[160,240], posted:4,
+    title:"1910 Mexico Peso “Caballito”",
+    facts:["Silver","1910 issue","Listed in Mexico"],
+    catalog:{Denomination:"One peso",Country:"Mexico",Year:"1910",Composition:"Silver"},
+    ownerAs:"Owner's listing.", condition:"Extremely fine",
+    location:"Mexico City", visual:"coin", glyph:"$1", year:"1910", sub:"MÉXICO · UN PESO", tone:["#cfd4d8","#7e8891","#2b333a"] },
+  { id:"mercury", cat:"Coins", seller:"sofia", intent:"Sale", asking:950, est:[750,1100], posted:6,
+    title:"1916-D Mercury Dime — key date",
+    facts:["90% silver","Key date","Denver mint"],
+    catalog:{Denomination:"Ten cents",Composition:"90% silver",Year:"1916",Mint:"Denver (D)"},
+    ownerAs:"Owner's listing.", condition:"Very good",
+    location:"Madrid", visual:"coin", glyph:"10¢", year:"1916", sub:"MERCURY · D", tone:["#c2c9cf","#767f88","#2a3138"] },
+  { id:"fatman", cat:"Coins", seller:"wei", intent:"Sale", asking:180, est:[140,220], posted:3,
+    title:"1914 China Yuan Shih-kai Dollar",
+    facts:["Silver dollar","1914 issue","Listed in China"],
+    catalog:{Denomination:"One yuan / dollar",Country:"China",Year:"1914",Composition:"Silver"},
+    ownerAs:"Owner's listing.", condition:"Extremely fine",
+    location:"Shanghai", visual:"coin", glyph:"壹圓", year:"1914", sub:"CHINA · ONE DOLLAR", tone:["#ccd0d4","#7d848c","#2c3136"] },
   { id:"seiko", cat:"Watches", seller:"walter", intent:"Sale or trade", asking:240, est:[180,260], posted:3,
     title:"Seiko 5 Automatic, 21-jewel",
     facts:["Automatic","21 jewels","Stainless case","Day-date"],
     catalog:{Brand:"Seiko",Type:"Automatic wristwatch",Movement:"21-jewel automatic",Case:"Stainless steel",Dial:"Day-date"},
-    ownerAs:"Serviced and running well.",
-    condition:"Good, running", flags:["Recently serviced","Crystal light scratches","Aftermarket strap"],
+    ownerAs:"Serviced and running well.", condition:"Good, running",
     location:"Midwest", visual:"watch", glyph:"5", year:"SEIKO", sub:"AUTOMATIC · 21 JEWELS", tone:["#3d5a73","#16283a","#dfe9f2"] },
   { id:"hamilton", cat:"Watches", seller:"henry", intent:"Sale", asking:410, est:[360,450], posted:1,
     title:"Hamilton Khaki Field Mechanical 38 mm",
     facts:["Manual wind","38 mm","Sapphire crystal","Box and papers"],
     catalog:{Brand:"Hamilton",Type:"Field watch, manual wind",Case:"38 mm stainless",Crystal:"Sapphire",Included:"Box and papers"},
-    ownerAs:"Owner's listing.",
-    condition:"Like new", flags:["Box and papers","Original strap","No visible wear"],
+    ownerAs:"Owner's listing.", condition:"Like new",
     location:"Southeast", visual:"watch", glyph:"H", year:"HAMILTON", sub:"KHAKI FIELD · 38 MM", tone:["#4a5548","#1e2a20","#eef2e6"] },
+  { id:"speedmaster", cat:"Watches", seller:"hans", intent:"Sale", asking:5200, est:[4500,5800], posted:2,
+    title:"Omega Speedmaster Professional Moonwatch",
+    facts:["Manual wind chronograph","42 mm","Listed in Germany"],
+    catalog:{Brand:"Omega",Type:"Chronograph, manual wind",Case:"42 mm stainless"},
+    ownerAs:"Owner's listing.", condition:"Excellent",
+    location:"Munich", visual:"watch", glyph:"Ω", year:"OMEGA", sub:"SPEEDMASTER", tone:["#3a3f45","#15181c","#eceff2"] },
+  { id:"cartier", cat:"Watches", seller:"marie", intent:"Sale or trade", asking:3400, est:[2900,3800], posted:5,
+    title:"Cartier Tank, quartz",
+    facts:["Quartz","Tank case","Listed in France"],
+    catalog:{Brand:"Cartier",Type:"Tank, quartz",Case:"Stainless steel"},
+    ownerAs:"Owner's listing.", condition:"Very good",
+    location:"Lyon", visual:"watch", glyph:"C", year:"CARTIER", sub:"TANK", tone:["#e4ddcf","#8a7f68","#3a342a"] },
+  { id:"elgin", cat:"Watches", seller:"joan", intent:"Trade", asking:null, est:[150,230], posted:11,
+    title:"Elgin pocket watch, circa 1912",
+    facts:["Pocket watch","Open face","Gold-filled case"],
+    catalog:{Brand:"Elgin",Type:"Pocket watch, open face",Era:"Circa 1912",Case:"Gold-filled",Movement:"Serial not photographed"},
+    ownerAs:"A family piece, running but not serviced.", condition:"Running, unserviced",
+    location:"Great Lakes", visual:"watch", glyph:"E", year:"ELGIN", sub:"POCKET WATCH · c.1912", tone:["#8a6d3b","#3d2f16","#faf3df"] },
   { id:"pennyblack", cat:"Stamps", seller:"ruth", intent:"Sale", asking:175, est:[120,200], posted:6,
     title:"Great Britain 1840 Penny Black",
     facts:["Imperforate","Used","Red Maltese cross cancel"],
     catalog:{Country:"Great Britain",Issue:"1840 Penny Black",Format:"Imperforate, used",Cancel:"Red Maltese cross",Plate:"Not determined"},
-    ownerAs:"Owner identifies this as plate 6.",
-    condition:"Used, three margins", flags:["Three margins","No thins found","Cancel clear of portrait"],
+    ownerAs:"Owner identifies this as plate 6.", condition:"Used, three margins",
     location:"Pacific Northwest", visual:"stamp", glyph:"1d", year:"1840", sub:"POSTAGE · ONE PENNY", tone:["#3a3f45","#14171b","#e8e4da"] },
   { id:"presidential", cat:"Stamps", seller:"sam", intent:"Sale", asking:38, est:[25,40], posted:4,
     title:"U.S. 1938 Presidential Series, partial set",
     facts:["Mint","Never hinged","1938 issue"],
     catalog:{Country:"United States",Issue:"1938 Presidential series",Format:"Partial set, mint",Gum:"Never hinged"},
-    ownerAs:"18 of 32 values present.",
-    condition:"Mint never hinged", flags:["18 of 32 values","Album page included"],
+    ownerAs:"18 of 32 values present.", condition:"Mint never hinged",
     location:"Mountain West", visual:"stamp", glyph:"US", year:"1938", sub:"PRESIDENTIAL SERIES", tone:["#5b4a7a","#2a2140","#efeafd"] },
+  { id:"gandhi", cat:"Stamps", seller:"priya", intent:"Sale", asking:320, est:[250,380], posted:7,
+    title:"1948 India Gandhi 10-Rupee Stamp",
+    facts:["1948 issue","High value","Listed in India"],
+    catalog:{Country:"India",Issue:"1948 Gandhi memorial",Denomination:"10 rupees"},
+    ownerAs:"Owner's listing.", condition:"Mint, lightly hinged",
+    location:"Mumbai", visual:"stamp", glyph:"₹10", year:"1948", sub:"INDIA · GANDHI", tone:["#7a5a3b","#38260f","#f5ead6"] },
   { id:"twodollar", cat:"Paper Money", seller:"elena", intent:"Sale", asking:48, est:[35,55], posted:7,
     title:"1928 $2 United States Note, red seal",
     facts:["Red seal","United States Note","Small size"],
     catalog:{Denomination:"Two dollars",Type:"United States Note",Series:"1928",Seal:"Red",Size:"Small size"},
-    ownerAs:"Owner's listing.",
-    condition:"Very fine", flags:["No pinholes","No writing","Corners square"],
+    ownerAs:"Owner's listing.", condition:"Very fine",
     location:"New England", visual:"note", glyph:"2", year:"1928", sub:"UNITED STATES NOTE", tone:["#7a8b6f","#33402c","#f2f0e2"] },
   { id:"silvercert", cat:"Paper Money", seller:"joan", intent:"Sale or trade", asking:65, est:[45,70], posted:9,
     title:"1934 $10 Silver Certificate, blue seal",
     facts:["Blue seal","Silver Certificate","1934 series"],
     catalog:{Denomination:"Ten dollars",Type:"Silver Certificate",Series:"1934",Seal:"Blue",Size:"Small size"},
-    ownerAs:"Owner records this as a star-note replacement.",
-    condition:"Fine", flags:["Center fold","No tears","Bright paper"],
+    ownerAs:"Owner records this as a star-note replacement.", condition:"Fine",
     location:"Great Lakes", visual:"note", glyph:"10", year:"1934", sub:"SILVER CERTIFICATE", tone:["#6f8296","#2c3e50","#eef3f8"] },
+  { id:"fivehundred", cat:"Paper Money", seller:"walter", intent:"Sale", asking:1400, est:[1100,1600], posted:8,
+    title:"1934 $500 Federal Reserve Note",
+    facts:["High denomination","1934 series","Sample listing"],
+    catalog:{Denomination:"Five hundred dollars",Type:"Federal Reserve Note",Series:"1934",Size:"Small size"},
+    ownerAs:"Owner's listing.", condition:"Very fine",
+    location:"Midwest", visual:"note", glyph:"500", year:"1934", sub:"FEDERAL RESERVE NOTE", tone:["#6f7d6a","#2e382c","#f0f2e6"] },
+  { id:"cruzeiros", cat:"Paper Money", seller:"rafael", intent:"Sale or trade", asking:45, est:[30,55], posted:4,
+    title:"1943 Brazil 100 Cruzeiros Note",
+    facts:["1943 issue","Listed in Brazil"],
+    catalog:{Denomination:"100 cruzeiros",Country:"Brazil",Year:"1943"},
+    ownerAs:"Owner's listing.", condition:"Fine",
+    location:"São Paulo", visual:"note", glyph:"100", year:"1943", sub:"BRASIL · CEM CRUZEIROS", tone:["#5f7d8a","#26383f","#eaf2f4"] },
   { id:"henderson", cat:"Cards", seller:"ruth", intent:"Sale", asking:120, est:[85,140], posted:2,
     title:"1980 Topps Rickey Henderson rookie card",
     facts:["1980 Topps","Rookie card","Ungraded"],
     catalog:{Set:"1980 Topps baseball",Player:"Rickey Henderson",Card:"Rookie card",Grading:"Ungraded — raw"},
-    ownerAs:"Condition is the owner's estimate.",
-    condition:"Near mint (owner estimate)", flags:["Corners sharp","Centering off left-right","Ungraded"],
+    ownerAs:"Condition is the owner's estimate.", condition:"Near mint (owner estimate)",
     location:"Pacific Northwest", visual:"card", glyph:"RH", year:"1980", sub:"TOPPS · ROOKIE", tone:["#2e6b4f","#123527","#f5eeda"] },
-  { id:"elgin", cat:"Watches", seller:"joan", intent:"Trade", asking:null, est:[150,230], posted:11,
-    title:"Elgin pocket watch, circa 1912",
-    facts:["Pocket watch","Open face","Gold-filled case"],
-    catalog:{Brand:"Elgin",Type:"Pocket watch, open face",Era:"Circa 1912",Case:"Gold-filled",Movement:"Serial not photographed"},
-    ownerAs:"A family piece, running but not serviced.",
-    condition:"Running, unserviced", flags:["Runs","Not serviced","Hairline on dial edge"],
-    location:"Great Lakes", visual:"watch", glyph:"E", year:"ELGIN", sub:"POCKET WATCH · c.1912", tone:["#8a6d3b","#3d2f16","#faf3df"] }
+  { id:"mantle", cat:"Cards", seller:"sam", intent:"Sale", asking:18000, est:[13000,22000], posted:9,
+    title:"1952 Topps-style Mickey Mantle card",
+    facts:["1952 Topps style","Sample listing","Ungraded"],
+    catalog:{Set:"1952 Topps-style baseball",Player:"Mickey Mantle pose",Grading:"Ungraded — sample"},
+    ownerAs:"Sample listing in the style of the famous 1952 Topps card.", condition:"Very good (sample)",
+    location:"Toronto", visual:"card", glyph:"MM", year:"1952", sub:"TOPPS STYLE · SAMPLE", tone:["#33506e","#14263a","#eef3f8"] }
 ];
-
-var CAT_LABELS = {described:"Item as described",packaging:"Packaging",shipping:"Shipping speed",
-  communication:"Communication",completed:"Completed as agreed"};
 
 /* Sample details shown with each listing. */
 var EXTRAS = {
-  morgan:      [["Condition notes",1,"Extremely fine. Original surfaces, light bag marks, not cleaned."],
-                ["Provenance",0,""],["Purchase receipt",0,""]],
-  lincoln:     [["Condition notes",1,"Very fine. Mint mark unclear in photo; light cleaning suspected."],
-                ["Provenance",0,""],["Purchase receipt",0,""]],
-  seiko:       [["Service record",1,"Serviced 2025, running well; movement cleaned and regulated."],
-                ["Condition notes",1,"Good, running. Light scratches on the crystal."],
-                ["Accessories",0,""],["Receipts",0,""],["Provenance",0,""],["Owner notes",0,""]],
-  hamilton:    [["Condition notes",1,"Like new, no visible wear."],
-                ["Accessories",1,"Box and papers included; original strap fitted."],
-                ["Service history",0,""],["Purchase receipt",0,""]],
-  pennyblack:  [["Condition notes",1,"Used, three margins. No thins found; cancel clear of the portrait."],
-                ["Owner correction",0,""],["Provenance",0,""],["Certificate",0,""]],
+  morgan93:[["Condition notes",1,"About uncirculated by the owner's estimate. Not for sale — sample item only."],["Provenance",0,""]],
+  rolex:[["Condition notes",1,"Excellent, light wear only. Not for sale — sample item only."],["Accessories",1,"Box and papers included (sample)."],["Service history",0,""]],
+  t206:[["Condition notes",1,"Good for the tobacco-card era. Not for sale — sample item only."],["Provenance",0,""]],
+  jenny:[["Condition notes",1,"Mint, hinged. Not for sale — sample item only."],["Certificate",0,""]],
+  morgan:[["Condition notes",1,"Extremely fine. Original surfaces, light bag marks, not cleaned."],["Provenance",0,""],["Purchase receipt",0,""]],
+  lincoln:[["Condition notes",1,"Very fine. Mint mark unclear in photo; light cleaning suspected."],["Provenance",0,""],["Purchase receipt",0,""]],
+  rupee:[["Condition notes",1,"Very fine, even toning."],["Owner notes",0,""]],
+  peso:[["Condition notes",1,"Extremely fine, strong strike on the horse."],["Provenance",0,""]],
+  mercury:[["Condition notes",1,"Very good; mint mark clear under magnification."],["Certificate",0,""]],
+  fatman:[["Condition notes",1,"Extremely fine, original luster in the fields."],["Provenance",0,""]],
+  seiko:[["Service record",1,"Serviced 2025, running well; movement cleaned and regulated."],
+         ["Condition notes",1,"Good, running. Light scratches on the crystal."],
+         ["Accessories",0,""],["Receipts",0,""],["Provenance",0,""],["Owner notes",0,""]],
+  hamilton:[["Condition notes",1,"Like new, no visible wear."],
+            ["Accessories",1,"Box and papers included; original strap fitted."],
+            ["Service history",0,""],["Purchase receipt",0,""]],
+  speedmaster:[["Condition notes",1,"Excellent; chronograph resets cleanly."],
+               ["Service history",1,"Serviced 2024 with receipt (sample)."]],
+  cartier:[["Condition notes",1,"Very good; new battery fitted."],
+           ["Accessories",1,"Pouch included; no box."]],
+  elgin:[["Service history",0,""],["Condition notes",0,""],["Provenance",0,""]],
+  pennyblack:[["Condition notes",1,"Used, three margins. No thins found; cancel clear of the portrait."],
+              ["Owner correction",0,""],["Provenance",0,""],["Certificate",0,""]],
   presidential:[["Condition notes",1,"Mint, never hinged. 18 of 32 values present."],
-                ["Accessories",1,"Album page included."],
-                ["Owner notes",0,""]],
-  twodollar:   [["Condition notes",1,"Very fine. No pinholes, no writing, corners square."],
-                ["Provenance",0,""]],
-  silvercert:  [["Condition notes",1,"Fine. Center fold, no tears, bright paper."],
-                ["Owner correction",0,""],["Provenance",0,""]],
-  henderson:   [["Condition notes",1,"Near mint by the owner's estimate. Corners sharp; centering off left-right. Ungraded."],
-                ["Provenance",0,""],["Purchase receipt",0,""]],
-  elgin:       [["Service history",0,""],["Condition notes",0,""],["Provenance",0,""]]
+                ["Accessories",1,"Album page included."],["Owner notes",0,""]],
+  gandhi:[["Condition notes",1,"Mint, lightly hinged, fresh color."],["Certificate",0,""]],
+  twodollar:[["Condition notes",1,"Very fine. No pinholes, no writing, corners square."],["Provenance",0,""]],
+  silvercert:[["Condition notes",1,"Fine. Center fold, no tears, bright paper."],
+              ["Owner correction",0,""],["Provenance",0,""]],
+  fivehundred:[["Condition notes",1,"Very fine, one light center fold. Not for sale — sample item only."],["Provenance",0,""]],
+  cruzeiros:[["Condition notes",1,"Fine, bright colors, no tears."],["Owner notes",0,""]],
+  henderson:[["Condition notes",1,"Near mint by the owner's estimate. Corners sharp; centering off left-right. Ungraded."],
+             ["Provenance",0,""],["Purchase receipt",0,""]],
+  mantle:[["Condition notes",1,"Very good by the owner's estimate. Not for sale — sample item only."],["Provenance",0,""]]
 };
 function extrasOf(it){ return EXTRAS[it.id]||[]; }
 function includedExtras(it){ return extrasOf(it).filter(function(x){return x[1]}); }
+
+/* ---------- Languages ---------- */
+var LANGS = [
+  {code:"en", label:"English"}, {code:"es", label:"Español"}, {code:"hi", label:"हिन्दी"},
+  {code:"zh", label:"中文"}, {code:"fr", label:"Français"}, {code:"it", label:"Italiano"},
+  {code:"pt", label:"Português"}, {code:"de", label:"Deutsch"}
+];
+
+var T = {
+en:{banner:"TEST SITE — Not for sale — sample items only",
+ bannerSub:"Work in progress — take a look at what’s coming. Sample items only, not for sale.",
+ eyebrow:"Collector Gallery", h1:"Collector Gallery",
+ lede:"Coins, watches, stamps, paper money, and cards that Curator’s Vault and Handy Horology Helper members will display for sale and trade. Every item below is a sample showing how the gallery will look.",
+ adLabel:"Our apps", comingSoon:"Gallery feature coming soon",
+ adCV:"Coins, stamps, paper money & cards — identify, catalog, and keep your collection.",
+ adHHH:"Watches & clocks — identify, catalog, and keep your collection.",
+ adCta:"Get the apps at JosspaTech.com ↗", adNote:"List your items here using our apps.",
+ navList:"List your items", navGallery:"Sample gallery",
+ kicker:"Coming soon for collectors", listTitle:"List your items here using our apps",
+ listSub:"Members of <strong>Curator’s Vault</strong> and <strong>Handy Horology Helper</strong> will display their items here for sale and trade — coins, watches, stamps, paper money, and cards, each with the seller’s rating record for everyone to see. These are <strong>sample items only — not for sale</strong> — while the gallery gets rolling.",
+ step1t:"Catalog it in the app", step1:"Identify your item and keep it in your own collection museum.",
+ step2t:"Display it here", step2:"Put the pieces you want to sell or trade in front of collectors everywhere.",
+ step3t:"Deal member to member", step3:"Interested members reach you through the app, ratings attached, in your own language.",
+ ctaApps:"Get Curator’s Vault or Handy Horology Helper ↗",
+ sampleNote:"Sample items below — your collection could be listed here.",
+ searchLabel:"Search sample postings", searchPh:"Try “Morgan”, “Rolex”, “India”, “packed”…",
+ intentLabel:"Sale / trade", intentAll:"Sale and trade", intentSale:"For sale", intentTrade:"Trade", intentBoth:"Sale or trade",
+ sortLabel:"Sort by", sortStanding:"Seller standing", sortRecent:"Recently posted",
+ sortAsc:"Asking price, low to high", sortDesc:"Asking price, high to low",
+ cat_All:"All", cat_Coins:"Coins", cat_Watches:"Watches", cat_Stamps:"Stamps", cat_PaperMoney:"Paper Money", cat_Cards:"Cards",
+ ownerAsks:"Sample asking price", tradeOnly:"Trade only", estimated:"Estimated", estRange:"estimated range",
+ sampleOnly:"Not for sale — sample item only",
+ posted:"Posted {n} {unit} ago", day:"day", days:"days",
+ listedIn:"Listed in", speaks:"communicates in",
+ often:"Often mentioned", tap:"Tap for reputation breakdown ›", view:"View item",
+ newMember:"New member", exchanges:"exchanges", memberSince:"member since", positive:"{p}% positive",
+ rated:"Rated {s} out of 5 stars", noStars:"No star rating yet — new member",
+ results:"{n} sample postings", resultsOne:"1 sample posting", resultsIn:" in {cat}",
+ sortedBy:" · sorted by seller standing", allSample:" · all sample data",
+ noMatch:"No sample postings match.", noMatchSub:"Try a different search or category.",
+ homeH:"Your items could be listed here",
+ homeP:"Identify and catalog coins, watches, stamps, paper money, and cards in <strong>Curator’s Vault</strong> or <strong>Handy Horology Helper</strong>, then display them here for sale and trade.",
+ homeCta:"Visit JosspaTech.com ↗",
+ footHome:"JosspaTech.com — collector apps ↗", footApps:"To learn about our apps, click here",
+ footSample:"<strong>Test site — sample listings.</strong> All sellers, listings, prices, estimates, and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.",
+ about:"About this item", ownerDetails:"Details from the owner", sampleImg:"Sample placeholder image.",
+ estDisclaimer:"Estimated range only — not a guarantee of value.",
+ getApp:"Get {app} to interact",
+ contactSample:"<strong>Sample only.</strong> Contact isn’t available in this preview — members contact each other in the JosspaTech app.",
+ listedBy:"Listed by a Curator’s Vault or Handy Horology Helper member. Identify and catalog your own collection at ",
+ reputation:"Seller reputation", last12:"Last 12 months", byCat:"By category", history:"History",
+ trend:"Recent trend — last {n} ratings, oldest to newest",
+ statPos:"Positive", statNeu:"Neutral", statNeg:"Negative", statPct:"% positive",
+ posMentions:"positive mentions", negWord:"negative",
+ histMember:"Member since", histExchanges:"Exchanges, all time",
+ histRated:"Rated exchanges, last 12 months", histPostings:"Sample postings on this board",
+ startMuseum:"Start your own collection museum at ",
+ closeItem:"Close item details", closeSeller:"Close reputation breakdown",
+ breakdownFor:"Reputation breakdown for {name}",
+ cat_described:"Item as described", cat_packaging:"Packaging", cat_shipping:"Shipping speed",
+ cat_communication:"Communication", cat_completed:"Completed as agreed",
+ countries:{"United States":"United States","Canada":"Canada","India":"India","Mexico":"Mexico","Germany":"Germany","France":"France","Italy":"Italy","Brazil":"Brazil","China":"China","Spain":"Spain"}},
+es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra",
+ bannerSub:"Trabajo en curso: eche un vistazo a lo que viene. Solo artículos de muestra, no están en venta.",
+ eyebrow:"Galería del Coleccionista", h1:"Galería del Coleccionista",
+ lede:"Monedas, relojes, sellos, billetes y tarjetas que los miembros de Curator’s Vault y Handy Horology Helper mostrarán para venta e intercambio. Cada artículo de abajo es una muestra de cómo se verá la galería.",
+ adLabel:"Nuestras aplicaciones", comingSoon:"Función de galería próximamente",
+ adCV:"Monedas, sellos, billetes y tarjetas: identifique, catalogue y guarde su colección.",
+ adHHH:"Relojes de pulsera y de pared: identifique, catalogue y guarde su colección.",
+ adCta:"Consiga las aplicaciones en JosspaTech.com ↗", adNote:"Publique sus artículos aquí con nuestras aplicaciones.",
+ navList:"Publique sus artículos", navGallery:"Galería de muestra",
+ kicker:"Próximamente para coleccionistas", listTitle:"Publique sus artículos aquí con nuestras aplicaciones",
+ listSub:"Los miembros de <strong>Curator’s Vault</strong> y <strong>Handy Horology Helper</strong> mostrarán aquí sus artículos para venta e intercambio: monedas, relojes, sellos, billetes y tarjetas, cada uno con el historial de calificaciones del vendedor a la vista de todos. Estos son <strong>solo artículos de muestra, no están en venta</strong>, mientras la galería se pone en marcha.",
+ step1t:"Catalogue en la aplicación", step1:"Identifique su artículo y guárdelo en su propio museo de colección.",
+ step2t:"Muéstrelo aquí", step2:"Ponga las piezas que quiere vender o intercambiar ante coleccionistas de todas partes.",
+ step3t:"Trate de miembro a miembro", step3:"Los miembros interesados le contactan por la aplicación, con calificaciones, en su propio idioma.",
+ ctaApps:"Consiga Curator’s Vault o Handy Horology Helper ↗",
+ sampleNote:"Artículos de muestra abajo: su colección podría estar aquí.",
+ searchLabel:"Buscar publicaciones de muestra", searchPh:"Pruebe «Morgan», «Rolex», «India»…",
+ intentLabel:"Venta / intercambio", intentAll:"Venta e intercambio", intentSale:"En venta", intentTrade:"Intercambio", intentBoth:"Venta o intercambio",
+ sortLabel:"Ordenar por", sortStanding:"Reputación del vendedor", sortRecent:"Publicados recientemente",
+ sortAsc:"Precio, de menor a mayor", sortDesc:"Precio, de mayor a menor",
+ cat_All:"Todo", cat_Coins:"Monedas", cat_Watches:"Relojes", cat_Stamps:"Sellos", cat_PaperMoney:"Billetes", cat_Cards:"Tarjetas",
+ ownerAsks:"Precio de muestra", tradeOnly:"Solo intercambio", estimated:"Estimado", estRange:"rango estimado",
+ sampleOnly:"No está en venta — solo artículo de muestra",
+ posted:"Publicado hace {n} {unit}", day:"día", days:"días",
+ listedIn:"Publicado en", speaks:"se comunica en",
+ often:"Mencionado a menudo", tap:"Toque para ver la reputación ›", view:"Ver artículo",
+ newMember:"Miembro nuevo", exchanges:"intercambios", memberSince:"miembro desde", positive:"{p}% positivo",
+ rated:"Calificado con {s} de 5 estrellas", noStars:"Aún sin estrellas: miembro nuevo",
+ results:"{n} publicaciones de muestra", resultsOne:"1 publicación de muestra", resultsIn:" en {cat}",
+ sortedBy:" · ordenado por reputación del vendedor", allSample:" · todos datos de muestra",
+ noMatch:"Ninguna publicación de muestra coincide.", noMatchSub:"Pruebe otra búsqueda o categoría.",
+ homeH:"Sus artículos podrían estar aquí",
+ homeP:"Identifique y catalogue monedas, relojes, sellos, billetes y tarjetas en <strong>Curator’s Vault</strong> o <strong>Handy Horology Helper</strong>, y muéstrelos aquí para venta e intercambio.",
+ homeCta:"Visite JosspaTech.com ↗",
+ footHome:"JosspaTech.com — aplicaciones para coleccionistas ↗", footApps:"Para conocer nuestras aplicaciones, haga clic aquí",
+ footSample:"<strong>Sitio de prueba: publicaciones de muestra.</strong> Todos los vendedores, publicaciones, precios, estimaciones y opiniones son datos de muestra, nada de lo mostrado está en venta, y las imágenes son dibujos, no fotografías.",
+ about:"Sobre este artículo", ownerDetails:"Detalles del propietario", sampleImg:"Imagen de muestra.",
+ estDisclaimer:"Solo un rango estimado: no es garantía de valor.",
+ getApp:"Consiga {app} para interactuar",
+ contactSample:"<strong>Solo muestra.</strong> El contacto no está disponible en esta vista previa: los miembros se contactan en la aplicación de JosspaTech.",
+ listedBy:"Publicado por un miembro de Curator’s Vault o Handy Horology Helper. Identifique y catalogue su colección en ",
+ reputation:"Reputación del vendedor", last12:"Últimos 12 meses", byCat:"Por categoría", history:"Historial",
+ trend:"Tendencia reciente: últimas {n} calificaciones, de la más antigua a la más nueva",
+ statPos:"Positivas", statNeu:"Neutrales", statNeg:"Negativas", statPct:"% positivo",
+ posMentions:"menciones positivas", negWord:"negativas",
+ histMember:"Miembro desde", histExchanges:"Intercambios, total",
+ histRated:"Intercambios calificados, últimos 12 meses", histPostings:"Publicaciones de muestra aquí",
+ startMuseum:"Cree su propio museo de colección en ",
+ closeItem:"Cerrar detalles", closeSeller:"Cerrar reputación",
+ breakdownFor:"Reputación de {name}",
+ cat_described:"Artículo como se describió", cat_packaging:"Embalaje", cat_shipping:"Velocidad de envío",
+ cat_communication:"Comunicación", cat_completed:"Completado como se acordó",
+ countries:{"United States":"Estados Unidos","Canada":"Canadá","India":"India","Mexico":"México","Germany":"Alemania","France":"Francia","Italy":"Italia","Brazil":"Brasil","China":"China","Spain":"España"}},
+hi:{banner:"परीक्षण साइट — बिक्री के लिए नहीं — केवल नमूना वस्तुएँ",
+ bannerSub:"कार्य प्रगति पर है — देखें क्या आ रहा है। केवल नमूना वस्तुएँ, बिक्री के लिए नहीं।",
+ eyebrow:"कलेक्टर गैलरी", h1:"कलेक्टर गैलरी",
+ lede:"सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड, जिन्हें Curator’s Vault और Handy Horology Helper के सदस्य बिक्री और अदला-बदली के लिए दिखाएँगे। नीचे की हर वस्तु एक नमूना है जो दिखाती है कि गैलरी कैसी दिखेगी।",
+ adLabel:"हमारे ऐप", comingSoon:"गैलरी सुविधा जल्द आ रही है",
+ adCV:"सिक्के, टिकट, काग़ज़ी मुद्रा और कार्ड — पहचानें, सूचीबद्ध करें और अपना संग्रह संभालें।",
+ adHHH:"घड़ियाँ — पहचानें, सूचीबद्ध करें और अपना संग्रह संभालें।",
+ adCta:"JosspaTech.com पर ऐप पाएँ ↗", adNote:"हमारे ऐप से अपनी वस्तुएँ यहाँ सूचीबद्ध करें।",
+ navList:"अपनी वस्तुएँ सूचीबद्ध करें", navGallery:"नमूना गैलरी",
+ kicker:"संग्रहकर्ताओं के लिए जल्द आ रहा है", listTitle:"हमारे ऐप से अपनी वस्तुएँ यहाँ सूचीबद्ध करें",
+ listSub:"<strong>Curator’s Vault</strong> और <strong>Handy Horology Helper</strong> के सदस्य अपनी वस्तुएँ यहाँ बिक्री और अदला-बदली के लिए दिखाएँगे — सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड, हर एक के साथ विक्रेता का रेटिंग रिकॉर्ड सबके सामने। ये <strong>केवल नमूना वस्तुएँ हैं — बिक्री के लिए नहीं</strong> — जबकि गैलरी शुरू हो रही है।",
+ step1t:"ऐप में सूचीबद्ध करें", step1:"अपनी वस्तु पहचानें और अपने संग्रह संग्रहालय में रखें।",
+ step2t:"यहाँ दिखाएँ", step2:"जो वस्तुएँ बेचना या बदलना चाहते हैं, उन्हें हर जगह के संग्रहकर्ताओं के सामने रखें।",
+ step3t:"सदस्य से सदस्य तक सौदा", step3:"रुचि रखने वाले सदस्य ऐप के ज़रिए, रेटिंग के साथ, आपकी अपनी भाषा में संपर्क करते हैं।",
+ ctaApps:"Curator’s Vault या Handy Horology Helper पाएँ ↗",
+ sampleNote:"नीचे नमूना वस्तुएँ — आपका संग्रह यहाँ सूचीबद्ध हो सकता है।",
+ searchLabel:"नमूना पोस्टिंग खोजें", searchPh:"“Morgan”, “Rolex”, “India” आज़माएँ…",
+ intentLabel:"बिक्री / अदला-बदली", intentAll:"बिक्री और अदला-बदली", intentSale:"बिक्री के लिए", intentTrade:"अदला-बदली", intentBoth:"बिक्री या अदला-बदली",
+ sortLabel:"क्रमबद्ध करें", sortStanding:"विक्रेता की स्थिति", sortRecent:"हाल में पोस्ट किया गया",
+ sortAsc:"माँगा गया मूल्य, कम से अधिक", sortDesc:"माँगा गया मूल्य, अधिक से कम",
+ cat_All:"सभी", cat_Coins:"सिक्के", cat_Watches:"घड़ियाँ", cat_Stamps:"टिकट", cat_PaperMoney:"काग़ज़ी मुद्रा", cat_Cards:"कार्ड",
+ ownerAsks:"नमूना माँगा मूल्य", tradeOnly:"केवल अदला-बदली", estimated:"अनुमानित", estRange:"अनुमानित सीमा",
+ sampleOnly:"बिक्री के लिए नहीं — केवल नमूना वस्तु",
+ posted:"{n} {unit} पहले पोस्ट किया गया", day:"दिन", days:"दिन",
+ listedIn:"सूचीबद्ध स्थान", speaks:"भाषा",
+ often:"अक्सर उल्लेख", tap:"प्रतिष्ठा विवरण के लिए टैप करें ›", view:"वस्तु देखें",
+ newMember:"नया सदस्य", exchanges:"लेन-देन", memberSince:"सदस्य वर्ष", positive:"{p}% सकारात्मक",
+ rated:"5 में से {s} स्टार", noStars:"अभी स्टार रेटिंग नहीं — नया सदस्य",
+ results:"{n} नमूना पोस्टिंग", resultsOne:"1 नमूना पोस्टिंग", resultsIn:" — {cat} में",
+ sortedBy:" · विक्रेता की स्थिति के अनुसार", allSample:" · सभी नमूना डेटा",
+ noMatch:"कोई नमूना पोस्टिंग मेल नहीं खाती।", noMatchSub:"दूसरी खोज या श्रेणी आज़माएँ।",
+ homeH:"आपकी वस्तुएँ यहाँ सूचीबद्ध हो सकती हैं",
+ homeP:"<strong>Curator’s Vault</strong> या <strong>Handy Horology Helper</strong> में सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड पहचानें और सूचीबद्ध करें, फिर उन्हें यहाँ बिक्री और अदला-बदली के लिए दिखाएँ।",
+ homeCta:"JosspaTech.com देखें ↗",
+ footHome:"JosspaTech.com — संग्रहकर्ता ऐप ↗", footApps:"हमारे ऐप के बारे में जानने के लिए यहाँ क्लिक करें",
+ footSample:"<strong>परीक्षण साइट — नमूना पोस्टिंग।</strong> सभी विक्रेता, पोस्टिंग, मूल्य, अनुमान और प्रतिक्रिया नमूना डेटा हैं, दिखाया गया कुछ भी बिक्री के लिए नहीं है, और वस्तु छवियाँ बनाए गए स्थानधारक हैं, तस्वीरें नहीं।",
+ about:"इस वस्तु के बारे में", ownerDetails:"मालिक से विवरण", sampleImg:"नमूना स्थानधारक छवि।",
+ estDisclaimer:"केवल अनुमानित सीमा — मूल्य की गारंटी नहीं।",
+ getApp:"बातचीत के लिए {app} पाएँ",
+ contactSample:"<strong>केवल नमूना।</strong> इस झलक में संपर्क उपलब्ध नहीं है — सदस्य JosspaTech ऐप में एक-दूसरे से संपर्क करते हैं।",
+ listedBy:"Curator’s Vault या Handy Horology Helper के सदस्य द्वारा सूचीबद्ध। अपना संग्रह पहचानें और सूचीबद्ध करें: ",
+ reputation:"विक्रेता की प्रतिष्ठा", last12:"पिछले 12 महीने", byCat:"श्रेणी अनुसार", history:"इतिहास",
+ trend:"हाल का रुझान — पिछली {n} रेटिंग, पुरानी से नई",
+ statPos:"सकारात्मक", statNeu:"तटस्थ", statNeg:"नकारात्मक", statPct:"% सकारात्मक",
+ posMentions:"सकारात्मक उल्लेख", negWord:"नकारात्मक",
+ histMember:"सदस्य वर्ष", histExchanges:"कुल लेन-देन",
+ histRated:"पिछले 12 महीनों में रेट किए गए लेन-देन", histPostings:"इस बोर्ड पर नमूना पोस्टिंग",
+ startMuseum:"अपना संग्रह संग्रहालय शुरू करें: ",
+ closeItem:"विवरण बंद करें", closeSeller:"प्रतिष्ठा बंद करें",
+ breakdownFor:"{name} की प्रतिष्ठा",
+ cat_described:"वस्तु विवरण अनुसार", cat_packaging:"पैकिंग", cat_shipping:"भेजने की गति",
+ cat_communication:"संचार", cat_completed:"समझौते अनुसार पूर्ण",
+ countries:{"United States":"संयुक्त राज्य","Canada":"कनाडा","India":"भारत","Mexico":"मेक्सिको","Germany":"जर्मनी","France":"फ़्रांस","Italy":"इटली","Brazil":"ब्राज़ील","China":"चीन","Spain":"स्पेन"}},
+zh:{banner:"测试站点 — 不出售 — 仅为样品",
+ bannerSub:"正在建设中——来看看即将推出的内容。仅为样品，不出售。",
+ eyebrow:"收藏家画廊", h1:"收藏家画廊",
+ lede:"Curator’s Vault 和 Handy Horology Helper 会员将展示出售和交换的硬币、手表、邮票、纸币和卡片。以下每件物品都是样品，展示画廊将来的样子。",
+ adLabel:"我们的应用", comingSoon:"画廊功能即将推出",
+ adCV:"硬币、邮票、纸币和卡片——识别、编目并保存您的收藏。",
+ adHHH:"手表与时钟——识别、编目并保存您的收藏。",
+ adCta:"在 JosspaTech.com 获取应用 ↗", adNote:"使用我们的应用在此列出您的物品。",
+ navList:"列出您的物品", navGallery:"样品画廊",
+ kicker:"即将为收藏家推出", listTitle:"使用我们的应用在此列出您的物品",
+ listSub:"<strong>Curator’s Vault</strong> 和 <strong>Handy Horology Helper</strong> 的会员将在此展示出售和交换的物品——硬币、手表、邮票、纸币和卡片，每件都附有卖家的评分记录，供所有人查看。这些<strong>仅为样品，不出售</strong>，画廊正在筹备中。",
+ step1t:"在应用中编目", step1:"识别您的物品，并保存在您自己的收藏博物馆中。",
+ step2t:"在此展示", step2:"把您想出售或交换的藏品展示给各地的收藏家。",
+ step3t:"会员之间交易", step3:"感兴趣的会员通过应用联系您，附带评分，使用您自己的语言。",
+ ctaApps:"获取 Curator’s Vault 或 Handy Horology Helper ↗",
+ sampleNote:"以下为样品——您的收藏可以列在这里。",
+ searchLabel:"搜索样品帖子", searchPh:"试试“Morgan”“Rolex”“India”…",
+ intentLabel:"出售 / 交换", intentAll:"出售和交换", intentSale:"出售", intentTrade:"交换", intentBoth:"出售或交换",
+ sortLabel:"排序方式", sortStanding:"卖家信誉", sortRecent:"最近发布",
+ sortAsc:"要价从低到高", sortDesc:"要价从高到低",
+ cat_All:"全部", cat_Coins:"硬币", cat_Watches:"手表", cat_Stamps:"邮票", cat_PaperMoney:"纸币", cat_Cards:"卡片",
+ ownerAsks:"样品要价", tradeOnly:"仅交换", estimated:"估价", estRange:"估计范围",
+ sampleOnly:"不出售 — 仅为样品",
+ posted:"{n} {unit}前发布", day:"天", days:"天",
+ listedIn:"发布于", speaks:"使用语言",
+ often:"经常被提及", tap:"点击查看信誉详情 ›", view:"查看物品",
+ newMember:"新会员", exchanges:"次交易", memberSince:"会员始于", positive:"{p}% 好评",
+ rated:"评分 {s} / 5 星", noStars:"尚无星级评分——新会员",
+ results:"{n} 条样品帖子", resultsOne:"1 条样品帖子", resultsIn:"（{cat}）",
+ sortedBy:" · 按卖家信誉排序", allSample:" · 全部为样品数据",
+ noMatch:"没有匹配的样品帖子。", noMatchSub:"请尝试其他搜索或类别。",
+ homeH:"您的物品可以列在这里",
+ homeP:"在 <strong>Curator’s Vault</strong> 或 <strong>Handy Horology Helper</strong> 中识别并编目硬币、手表、邮票、纸币和卡片，然后在此展示出售和交换。",
+ homeCta:"访问 JosspaTech.com ↗",
+ footHome:"JosspaTech.com — 收藏家应用 ↗", footApps:"点击此处了解我们的应用",
+ footSample:"<strong>测试站点——样品帖子。</strong>所有卖家、帖子、价格、估价和反馈均为样品数据，所示物品均不出售，物品图片为绘制的占位图，并非照片。",
+ about:"关于此物品", ownerDetails:"所有者提供的详情", sampleImg:"样品占位图片。",
+ estDisclaimer:"仅为估计范围——不保证价值。",
+ getApp:"获取 {app} 以互动",
+ contactSample:"<strong>仅为样品。</strong>此预览中无法联系——会员在 JosspaTech 应用中互相联系。",
+ listedBy:"由 Curator’s Vault 或 Handy Horology Helper 会员发布。在此识别并编目您的收藏：",
+ reputation:"卖家信誉", last12:"过去 12 个月", byCat:"按类别", history:"历史",
+ trend:"近期趋势——最近 {n} 条评分，由旧到新",
+ statPos:"好评", statNeu:"中评", statNeg:"差评", statPct:"好评率",
+ posMentions:"条正面提及", negWord:"条负面",
+ histMember:"会员始于", histExchanges:"总交易次数",
+ histRated:"过去 12 个月已评分交易", histPostings:"本版样品帖子",
+ startMuseum:"在此创建您的收藏博物馆：",
+ closeItem:"关闭物品详情", closeSeller:"关闭信誉详情",
+ breakdownFor:"{name} 的信誉详情",
+ cat_described:"物品与描述相符", cat_packaging:"包装", cat_shipping:"发货速度",
+ cat_communication:"沟通", cat_completed:"按约定完成",
+ countries:{"United States":"美国","Canada":"加拿大","India":"印度","Mexico":"墨西哥","Germany":"德国","France":"法国","Italy":"意大利","Brazil":"巴西","China":"中国","Spain":"西班牙"}},
+fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
+ bannerSub:"Travail en cours — jetez un œil à ce qui arrive. Articles d’exemple uniquement, pas à vendre.",
+ eyebrow:"Galerie du Collectionneur", h1:"Galerie du Collectionneur",
+ lede:"Pièces, montres, timbres, billets et cartes que les membres de Curator’s Vault et Handy Horology Helper afficheront à la vente et à l’échange. Chaque article ci-dessous est un exemple montrant l’aspect de la galerie.",
+ adLabel:"Nos applications", comingSoon:"Fonction galerie bientôt disponible",
+ adCV:"Pièces, timbres, billets et cartes — identifiez, cataloguez et conservez votre collection.",
+ adHHH:"Montres et horloges — identifiez, cataloguez et conservez votre collection.",
+ adCta:"Obtenez les applications sur JosspaTech.com ↗", adNote:"Publiez vos articles ici avec nos applications.",
+ navList:"Publiez vos articles", navGallery:"Galerie d’exemples",
+ kicker:"Bientôt pour les collectionneurs", listTitle:"Publiez vos articles ici avec nos applications",
+ listSub:"Les membres de <strong>Curator’s Vault</strong> et de <strong>Handy Horology Helper</strong> afficheront ici leurs articles à la vente et à l’échange — pièces, montres, timbres, billets et cartes, chacun avec l’historique d’évaluation du vendeur visible par tous. Ce sont <strong>des articles d’exemple uniquement — pas à vendre</strong> — pendant que la galerie se met en place.",
+ step1t:"Cataloguez dans l’application", step1:"Identifiez votre article et conservez-le dans votre propre musée de collection.",
+ step2t:"Affichez-le ici", step2:"Présentez les pièces à vendre ou à échanger aux collectionneurs de partout.",
+ step3t:"Traitez de membre à membre", step3:"Les membres intéressés vous contactent via l’application, évaluations à l’appui, dans votre langue.",
+ ctaApps:"Obtenez Curator’s Vault ou Handy Horology Helper ↗",
+ sampleNote:"Articles d’exemple ci-dessous — votre collection pourrait être ici.",
+ searchLabel:"Rechercher des annonces d’exemple", searchPh:"Essayez « Morgan », « Rolex », « Inde »…",
+ intentLabel:"Vente / échange", intentAll:"Vente et échange", intentSale:"À vendre", intentTrade:"Échange", intentBoth:"Vente ou échange",
+ sortLabel:"Trier par", sortStanding:"Réputation du vendeur", sortRecent:"Récemment publiés",
+ sortAsc:"Prix demandé, croissant", sortDesc:"Prix demandé, décroissant",
+ cat_All:"Tout", cat_Coins:"Pièces", cat_Watches:"Montres", cat_Stamps:"Timbres", cat_PaperMoney:"Billets", cat_Cards:"Cartes",
+ ownerAsks:"Prix d’exemple", tradeOnly:"Échange uniquement", estimated:"Estimation", estRange:"fourchette estimée",
+ sampleOnly:"Pas à vendre — article d’exemple uniquement",
+ posted:"Publié il y a {n} {unit}", day:"jour", days:"jours",
+ listedIn:"Publié en", speaks:"communique en",
+ often:"Souvent mentionné", tap:"Touchez pour la réputation ›", view:"Voir l’article",
+ newMember:"Nouveau membre", exchanges:"échanges", memberSince:"membre depuis", positive:"{p} % positif",
+ rated:"Noté {s} sur 5 étoiles", noStars:"Pas encore d’étoiles — nouveau membre",
+ results:"{n} annonces d’exemple", resultsOne:"1 annonce d’exemple", resultsIn:" en {cat}",
+ sortedBy:" · trié par réputation du vendeur", allSample:" · données d’exemple",
+ noMatch:"Aucune annonce d’exemple ne correspond.", noMatchSub:"Essayez une autre recherche ou catégorie.",
+ homeH:"Vos articles pourraient être ici",
+ homeP:"Identifiez et cataloguez pièces, montres, timbres, billets et cartes dans <strong>Curator’s Vault</strong> ou <strong>Handy Horology Helper</strong>, puis affichez-les ici à la vente et à l’échange.",
+ homeCta:"Visitez JosspaTech.com ↗",
+ footHome:"JosspaTech.com — applications pour collectionneurs ↗", footApps:"Pour découvrir nos applications, cliquez ici",
+ footSample:"<strong>Site de test — annonces d’exemple.</strong> Tous les vendeurs, annonces, prix, estimations et avis sont des données d’exemple, rien n’est à vendre, et les images sont des dessins, pas des photographies.",
+ about:"À propos de cet article", ownerDetails:"Détails du propriétaire", sampleImg:"Image d’exemple.",
+ estDisclaimer:"Fourchette estimée uniquement — aucune garantie de valeur.",
+ getApp:"Obtenez {app} pour interagir",
+ contactSample:"<strong>Exemple uniquement.</strong> Le contact n’est pas disponible dans cet aperçu — les membres se contactent dans l’application JosspaTech.",
+ listedBy:"Publié par un membre de Curator’s Vault ou Handy Horology Helper. Identifiez et cataloguez votre collection sur ",
+ reputation:"Réputation du vendeur", last12:"12 derniers mois", byCat:"Par catégorie", history:"Historique",
+ trend:"Tendance récente — {n} dernières évaluations, de la plus ancienne à la plus récente",
+ statPos:"Positives", statNeu:"Neutres", statNeg:"Négatives", statPct:"% positif",
+ posMentions:"mentions positives", negWord:"négatives",
+ histMember:"Membre depuis", histExchanges:"Échanges, total",
+ histRated:"Échanges notés, 12 derniers mois", histPostings:"Annonces d’exemple ici",
+ startMuseum:"Créez votre musée de collection sur ",
+ closeItem:"Fermer les détails", closeSeller:"Fermer la réputation",
+ breakdownFor:"Réputation de {name}",
+ cat_described:"Article conforme à la description", cat_packaging:"Emballage", cat_shipping:"Vitesse d’envoi",
+ cat_communication:"Communication", cat_completed:"Terminé comme convenu",
+ countries:{"United States":"États-Unis","Canada":"Canada","India":"Inde","Mexico":"Mexique","Germany":"Allemagne","France":"France","Italy":"Italie","Brazil":"Brésil","China":"Chine","Spain":"Espagne"}},
+it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
+ bannerSub:"Lavoro in corso — dai un’occhiata a ciò che sta arrivando. Solo articoli di esempio, non in vendita.",
+ eyebrow:"Galleria del Collezionista", h1:"Galleria del Collezionista",
+ lede:"Monete, orologi, francobolli, banconote e carte che i membri di Curator’s Vault e Handy Horology Helper mostreranno in vendita e in scambio. Ogni articolo qui sotto è un esempio di come apparirà la galleria.",
+ adLabel:"Le nostre app", comingSoon:"Funzione galleria in arrivo",
+ adCV:"Monete, francobolli, banconote e carte — identifica, cataloga e conserva la tua collezione.",
+ adHHH:"Orologi da polso e da parete — identifica, cataloga e conserva la tua collezione.",
+ adCta:"Scarica le app su JosspaTech.com ↗", adNote:"Pubblica i tuoi articoli qui con le nostre app.",
+ navList:"Pubblica i tuoi articoli", navGallery:"Galleria di esempio",
+ kicker:"In arrivo per i collezionisti", listTitle:"Pubblica i tuoi articoli qui con le nostre app",
+ listSub:"I membri di <strong>Curator’s Vault</strong> e <strong>Handy Horology Helper</strong> mostreranno qui i loro articoli in vendita e in scambio — monete, orologi, francobolli, banconote e carte, ciascuno con lo storico delle valutazioni del venditore visibile a tutti. Questi sono <strong>solo articoli di esempio — non in vendita</strong> — mentre la galleria prende il via.",
+ step1t:"Cataloga nell’app", step1:"Identifica il tuo articolo e conservalo nel tuo museo personale.",
+ step2t:"Mostralo qui", step2:"Metti i pezzi da vendere o scambiare davanti a collezionisti ovunque.",
+ step3t:"Tratta da membro a membro", step3:"I membri interessati ti contattano tramite l’app, con le valutazioni, nella tua lingua.",
+ ctaApps:"Scarica Curator’s Vault o Handy Horology Helper ↗",
+ sampleNote:"Articoli di esempio qui sotto — la tua collezione potrebbe essere qui.",
+ searchLabel:"Cerca annunci di esempio", searchPh:"Prova «Morgan», «Rolex», «India»…",
+ intentLabel:"Vendita / scambio", intentAll:"Vendita e scambio", intentSale:"In vendita", intentTrade:"Scambio", intentBoth:"Vendita o scambio",
+ sortLabel:"Ordina per", sortStanding:"Reputazione del venditore", sortRecent:"Pubblicati di recente",
+ sortAsc:"Prezzo richiesto, crescente", sortDesc:"Prezzo richiesto, decrescente",
+ cat_All:"Tutto", cat_Coins:"Monete", cat_Watches:"Orologi", cat_Stamps:"Francobolli", cat_PaperMoney:"Banconote", cat_Cards:"Carte",
+ ownerAsks:"Prezzo di esempio", tradeOnly:"Solo scambio", estimated:"Stima", estRange:"intervallo stimato",
+ sampleOnly:"Non in vendita — solo articolo di esempio",
+ posted:"Pubblicato {n} {unit} fa", day:"giorno", days:"giorni",
+ listedIn:"Pubblicato in", speaks:"comunica in",
+ often:"Spesso menzionato", tap:"Tocca per la reputazione ›", view:"Vedi articolo",
+ newMember:"Nuovo membro", exchanges:"scambi", memberSince:"membro dal", positive:"{p}% positivo",
+ rated:"Valutato {s} su 5 stelle", noStars:"Ancora nessuna stella — nuovo membro",
+ results:"{n} annunci di esempio", resultsOne:"1 annuncio di esempio", resultsIn:" in {cat}",
+ sortedBy:" · ordinato per reputazione del venditore", allSample:" · tutti dati di esempio",
+ noMatch:"Nessun annuncio di esempio corrisponde.", noMatchSub:"Prova un’altra ricerca o categoria.",
+ homeH:"I tuoi articoli potrebbero essere qui",
+ homeP:"Identifica e cataloga monete, orologi, francobolli, banconote e carte in <strong>Curator’s Vault</strong> o <strong>Handy Horology Helper</strong>, poi mostrali qui in vendita e in scambio.",
+ homeCta:"Visita JosspaTech.com ↗",
+ footHome:"JosspaTech.com — app per collezionisti ↗", footApps:"Per conoscere le nostre app, clicca qui",
+ footSample:"<strong>Sito di prova — annunci di esempio.</strong> Tutti i venditori, annunci, prezzi, stime e recensioni sono dati di esempio, nulla di quanto mostrato è in vendita, e le immagini sono disegni, non fotografie.",
+ about:"Informazioni su questo articolo", ownerDetails:"Dettagli del proprietario", sampleImg:"Immagine di esempio.",
+ estDisclaimer:"Solo un intervallo stimato — nessuna garanzia di valore.",
+ getApp:"Scarica {app} per interagire",
+ contactSample:"<strong>Solo esempio.</strong> Il contatto non è disponibile in questa anteprima — i membri si contattano nell’app JosspaTech.",
+ listedBy:"Pubblicato da un membro di Curator’s Vault o Handy Horology Helper. Identifica e cataloga la tua collezione su ",
+ reputation:"Reputazione del venditore", last12:"Ultimi 12 mesi", byCat:"Per categoria", history:"Storico",
+ trend:"Andamento recente — ultime {n} valutazioni, dalla più vecchia alla più recente",
+ statPos:"Positive", statNeu:"Neutre", statNeg:"Negative", statPct:"% positivo",
+ posMentions:"menzioni positive", negWord:"negative",
+ histMember:"Membro dal", histExchanges:"Scambi, totale",
+ histRated:"Scambi valutati, ultimi 12 mesi", histPostings:"Annunci di esempio qui",
+ startMuseum:"Crea il tuo museo personale su ",
+ closeItem:"Chiudi dettagli", closeSeller:"Chiudi reputazione",
+ breakdownFor:"Reputazione di {name}",
+ cat_described:"Articolo come descritto", cat_packaging:"Imballaggio", cat_shipping:"Velocità di spedizione",
+ cat_communication:"Comunicazione", cat_completed:"Completato come concordato",
+ countries:{"United States":"Stati Uniti","Canada":"Canada","India":"India","Mexico":"Messico","Germany":"Germania","France":"Francia","Italy":"Italia","Brazil":"Brasile","China":"Cina","Spain":"Spagna"}},
+pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
+ bannerSub:"Trabalho em andamento — veja o que está por vir. Apenas itens de amostra, não estão à venda.",
+ eyebrow:"Galeria do Colecionador", h1:"Galeria do Colecionador",
+ lede:"Moedas, relógios, selos, cédulas e cartas que membros do Curator’s Vault e do Handy Horology Helper exibirão para venda e troca. Cada item abaixo é uma amostra de como a galeria ficará.",
+ adLabel:"Nossos aplicativos", comingSoon:"Recurso de galeria em breve",
+ adCV:"Moedas, selos, cédulas e cartas — identifique, catalogue e guarde sua coleção.",
+ adHHH:"Relógios de pulso e de parede — identifique, catalogue e guarde sua coleção.",
+ adCta:"Baixe os aplicativos em JosspaTech.com ↗", adNote:"Publique seus itens aqui com nossos aplicativos.",
+ navList:"Publique seus itens", navGallery:"Galeria de amostra",
+ kicker:"Em breve para colecionadores", listTitle:"Publique seus itens aqui com nossos aplicativos",
+ listSub:"Membros do <strong>Curator’s Vault</strong> e do <strong>Handy Horology Helper</strong> exibirão aqui seus itens para venda e troca — moedas, relógios, selos, cédulas e cartas, cada um com o histórico de avaliações do vendedor à vista de todos. Estes são <strong>apenas itens de amostra — não estão à venda</strong> — enquanto a galeria começa.",
+ step1t:"Catalogue no aplicativo", step1:"Identifique seu item e guarde-o em seu próprio museu de coleção.",
+ step2t:"Exiba aqui", step2:"Coloque as peças que quer vender ou trocar diante de colecionadores em toda parte.",
+ step3t:"Negocie de membro para membro", step3:"Membros interessados entram em contato pelo aplicativo, com avaliações, no seu idioma.",
+ ctaApps:"Baixe Curator’s Vault ou Handy Horology Helper ↗",
+ sampleNote:"Itens de amostra abaixo — sua coleção poderia estar aqui.",
+ searchLabel:"Buscar anúncios de amostra", searchPh:"Tente “Morgan”, “Rolex”, “Índia”…",
+ intentLabel:"Venda / troca", intentAll:"Venda e troca", intentSale:"À venda", intentTrade:"Troca", intentBoth:"Venda ou troca",
+ sortLabel:"Ordenar por", sortStanding:"Reputação do vendedor", sortRecent:"Publicados recentemente",
+ sortAsc:"Preço pedido, do menor ao maior", sortDesc:"Preço pedido, do maior ao menor",
+ cat_All:"Tudo", cat_Coins:"Moedas", cat_Watches:"Relógios", cat_Stamps:"Selos", cat_PaperMoney:"Cédulas", cat_Cards:"Cartas",
+ ownerAsks:"Preço de amostra", tradeOnly:"Somente troca", estimated:"Estimado", estRange:"faixa estimada",
+ sampleOnly:"Não está à venda — apenas item de amostra",
+ posted:"Publicado há {n} {unit}", day:"dia", days:"dias",
+ listedIn:"Publicado em", speaks:"comunica-se em",
+ often:"Frequentemente mencionado", tap:"Toque para ver a reputação ›", view:"Ver item",
+ newMember:"Novo membro", exchanges:"trocas", memberSince:"membro desde", positive:"{p}% positivo",
+ rated:"Avaliado com {s} de 5 estrelas", noStars:"Ainda sem estrelas — novo membro",
+ results:"{n} anúncios de amostra", resultsOne:"1 anúncio de amostra", resultsIn:" em {cat}",
+ sortedBy:" · ordenado por reputação do vendedor", allSample:" · todos dados de amostra",
+ noMatch:"Nenhum anúncio de amostra corresponde.", noMatchSub:"Tente outra busca ou categoria.",
+ homeH:"Seus itens poderiam estar aqui",
+ homeP:"Identifique e catalogue moedas, relógios, selos, cédulas e cartas no <strong>Curator’s Vault</strong> ou no <strong>Handy Horology Helper</strong> e exiba-os aqui para venda e troca.",
+ homeCta:"Visite JosspaTech.com ↗",
+ footHome:"JosspaTech.com — aplicativos para colecionadores ↗", footApps:"Para conhecer nossos aplicativos, clique aqui",
+ footSample:"<strong>Site de teste — anúncios de amostra.</strong> Todos os vendedores, anúncios, preços, estimativas e avaliações são dados de amostra, nada do que é mostrado está à venda, e as imagens são desenhos, não fotografias.",
+ about:"Sobre este item", ownerDetails:"Detalhes do proprietário", sampleImg:"Imagem de amostra.",
+ estDisclaimer:"Apenas uma faixa estimada — sem garantia de valor.",
+ getApp:"Baixe {app} para interagir",
+ contactSample:"<strong>Apenas amostra.</strong> O contato não está disponível nesta prévia — os membros se contatam no aplicativo JosspaTech.",
+ listedBy:"Publicado por um membro do Curator’s Vault ou Handy Horology Helper. Identifique e catalogue sua coleção em ",
+ reputation:"Reputação do vendedor", last12:"Últimos 12 meses", byCat:"Por categoria", history:"Histórico",
+ trend:"Tendência recente — últimas {n} avaliações, da mais antiga à mais recente",
+ statPos:"Positivas", statNeu:"Neutras", statNeg:"Negativas", statPct:"% positivo",
+ posMentions:"menções positivas", negWord:"negativas",
+ histMember:"Membro desde", histExchanges:"Trocas, total",
+ histRated:"Trocas avaliadas, últimos 12 meses", histPostings:"Anúncios de amostra aqui",
+ startMuseum:"Crie seu museu de coleção em ",
+ closeItem:"Fechar detalhes", closeSeller:"Fechar reputação",
+ breakdownFor:"Reputação de {name}",
+ cat_described:"Item conforme descrito", cat_packaging:"Embalagem", cat_shipping:"Velocidade de envio",
+ cat_communication:"Comunicação", cat_completed:"Concluído como combinado",
+ countries:{"United States":"Estados Unidos","Canada":"Canadá","India":"Índia","Mexico":"México","Germany":"Alemanha","France":"França","Italy":"Itália","Brazil":"Brasil","China":"China","Spain":"Espanha"}},
+de:{banner:"TESTSEITE — Nicht zu verkaufen — nur Beispielartikel",
+ bannerSub:"In Arbeit — sehen Sie sich an, was kommt. Nur Beispielartikel, nicht zu verkaufen.",
+ eyebrow:"Sammler-Galerie", h1:"Sammler-Galerie",
+ lede:"Münzen, Uhren, Briefmarken, Banknoten und Karten, die Mitglieder von Curator’s Vault und Handy Horology Helper zum Verkauf und Tausch zeigen werden. Jeder Artikel unten ist ein Beispiel, wie die Galerie aussehen wird.",
+ adLabel:"Unsere Apps", comingSoon:"Galerie-Funktion demnächst",
+ adCV:"Münzen, Briefmarken, Banknoten und Karten — identifizieren, katalogisieren und Ihre Sammlung bewahren.",
+ adHHH:"Armband- und Wanduhren — identifizieren, katalogisieren und Ihre Sammlung bewahren.",
+ adCta:"Apps auf JosspaTech.com holen ↗", adNote:"Stellen Sie Ihre Artikel hier mit unseren Apps ein.",
+ navList:"Artikel einstellen", navGallery:"Beispiel-Galerie",
+ kicker:"Demnächst für Sammler", listTitle:"Stellen Sie Ihre Artikel hier mit unseren Apps ein",
+ listSub:"Mitglieder von <strong>Curator’s Vault</strong> und <strong>Handy Horology Helper</strong> werden hier ihre Artikel zum Verkauf und Tausch zeigen — Münzen, Uhren, Briefmarken, Banknoten und Karten, jeder mit der Bewertungsbilanz des Verkäufers für alle sichtbar. Dies sind <strong>nur Beispielartikel — nicht zu verkaufen</strong> — während die Galerie anläuft.",
+ step1t:"In der App katalogisieren", step1:"Identifizieren Sie Ihren Artikel und bewahren Sie ihn in Ihrem eigenen Sammlungsmuseum.",
+ step2t:"Hier zeigen", step2:"Zeigen Sie die Stücke, die Sie verkaufen oder tauschen möchten, Sammlern überall.",
+ step3t:"Von Mitglied zu Mitglied", step3:"Interessierte Mitglieder erreichen Sie über die App, mit Bewertungen, in Ihrer Sprache.",
+ ctaApps:"Curator’s Vault oder Handy Horology Helper holen ↗",
+ sampleNote:"Beispielartikel unten — Ihre Sammlung könnte hier stehen.",
+ searchLabel:"Beispielanzeigen suchen", searchPh:"„Morgan“, „Rolex“, „Indien“ versuchen…",
+ intentLabel:"Verkauf / Tausch", intentAll:"Verkauf und Tausch", intentSale:"Zu verkaufen", intentTrade:"Tausch", intentBoth:"Verkauf oder Tausch",
+ sortLabel:"Sortieren nach", sortStanding:"Verkäufer-Ruf", sortRecent:"Zuletzt eingestellt",
+ sortAsc:"Preis, aufsteigend", sortDesc:"Preis, absteigend",
+ cat_All:"Alle", cat_Coins:"Münzen", cat_Watches:"Uhren", cat_Stamps:"Briefmarken", cat_PaperMoney:"Banknoten", cat_Cards:"Karten",
+ ownerAsks:"Beispielpreis", tradeOnly:"Nur Tausch", estimated:"Geschätzt", estRange:"geschätzte Spanne",
+ sampleOnly:"Nicht zu verkaufen — nur Beispielartikel",
+ posted:"Vor {n} {unit} eingestellt", day:"Tag", days:"Tagen",
+ listedIn:"Eingestellt in", speaks:"kommuniziert auf",
+ often:"Oft erwähnt", tap:"Tippen für Ruf-Details ›", view:"Artikel ansehen",
+ newMember:"Neues Mitglied", exchanges:"Tauschgeschäfte", memberSince:"Mitglied seit", positive:"{p} % positiv",
+ rated:"Mit {s} von 5 Sternen bewertet", noStars:"Noch keine Sterne — neues Mitglied",
+ results:"{n} Beispielanzeigen", resultsOne:"1 Beispielanzeige", resultsIn:" in {cat}",
+ sortedBy:" · nach Verkäufer-Ruf sortiert", allSample:" · alle Beispieldaten",
+ noMatch:"Keine Beispielanzeige passt.", noMatchSub:"Versuchen Sie eine andere Suche oder Kategorie.",
+ homeH:"Ihre Artikel könnten hier stehen",
+ homeP:"Identifizieren und katalogisieren Sie Münzen, Uhren, Briefmarken, Banknoten und Karten in <strong>Curator’s Vault</strong> oder <strong>Handy Horology Helper</strong> und zeigen Sie sie hier zum Verkauf und Tausch.",
+ homeCta:"JosspaTech.com besuchen ↗",
+ footHome:"JosspaTech.com — Sammler-Apps ↗", footApps:"Klicken Sie hier, um unsere Apps kennenzulernen",
+ footSample:"<strong>Testseite — Beispielanzeigen.</strong> Alle Verkäufer, Anzeigen, Preise, Schätzungen und Bewertungen sind Beispieldaten, nichts Gezeigtes steht zum Verkauf, und die Bilder sind gezeichnete Platzhalter, keine Fotos.",
+ about:"Über diesen Artikel", ownerDetails:"Details vom Eigentümer", sampleImg:"Beispiel-Platzhalterbild.",
+ estDisclaimer:"Nur geschätzte Spanne — keine Wertgarantie.",
+ getApp:"{app} holen, um zu interagieren",
+ contactSample:"<strong>Nur Beispiel.</strong> Kontakt ist in dieser Vorschau nicht möglich — Mitglieder kontaktieren einander in der JosspaTech-App.",
+ listedBy:"Eingestellt von einem Mitglied von Curator’s Vault oder Handy Horology Helper. Identifizieren und katalogisieren Sie Ihre Sammlung auf ",
+ reputation:"Verkäufer-Ruf", last12:"Letzte 12 Monate", byCat:"Nach Kategorie", history:"Verlauf",
+ trend:"Aktueller Trend — letzte {n} Bewertungen, älteste bis neueste",
+ statPos:"Positiv", statNeu:"Neutral", statNeg:"Negativ", statPct:"% positiv",
+ posMentions:"positive Erwähnungen", negWord:"negativ",
+ histMember:"Mitglied seit", histExchanges:"Tauschgeschäfte gesamt",
+ histRated:"Bewertete Geschäfte, letzte 12 Monate", histPostings:"Beispielanzeigen hier",
+ startMuseum:"Starten Sie Ihr Sammlungsmuseum auf ",
+ closeItem:"Details schließen", closeSeller:"Ruf schließen",
+ breakdownFor:"Ruf von {name}",
+ cat_described:"Artikel wie beschrieben", cat_packaging:"Verpackung", cat_shipping:"Versandgeschwindigkeit",
+ cat_communication:"Kommunikation", cat_completed:"Wie vereinbart abgeschlossen",
+ countries:{"United States":"Vereinigte Staaten","Canada":"Kanada","India":"Indien","Mexico":"Mexiko","Germany":"Deutschland","France":"Frankreich","Italy":"Italien","Brazil":"Brasilien","China":"China","Spain":"Spanien"}}
+};
+
+var state={cat:"All",q:"",intent:"all",sort:"standing",lang:"en"};
+
+function t(k){ var d=T[state.lang]||T.en; return (d&&d[k])||T.en[k]||k; }
+function tf(k,vars){ var s=t(k); Object.keys(vars).forEach(function(v){ s=s.split("{"+v+"}").join(vars[v]); }); return s; }
+function catLabel(c){ return t("cat_"+c.replace(/\s+/g,"")); }
+function intentLabel(i){ return i==="Sale"?t("intentSale"):i==="Trade"?t("intentTrade"):t("intentBoth"); }
+function countryLabel(c){ var d=T[state.lang]||T.en; return (d.countries&&d.countries[c])||c; }
+
+function initialLang(){
+  try{
+    var m=/[?&]lang=([a-z]{2})/i.exec(window.location.search||"");
+    if(m && T[m[1].toLowerCase()]) return m[1].toLowerCase();
+  }catch(e){}
+  var nav=((navigator.language||"en")+"").slice(0,2).toLowerCase();
+  return T[nav]?nav:"en";
+}
+
+function renderLangBar(){
+  var bar=document.getElementById("langBar");
+  bar.innerHTML=LANGS.map(function(l){
+    return '<button type="button" class="lang-btn" data-lang="'+l.code+'" lang="'+l.code+'" aria-pressed="'+(state.lang===l.code)+'">'+l.label+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(bar.querySelectorAll(".lang-btn"),function(b){
+    b.addEventListener("click",function(){ setLang(b.getAttribute("data-lang")); });
+  });
+}
+
+function setLang(code){
+  if(!T[code]) code="en";
+  state.lang=code;
+  document.documentElement.lang=code;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    el.textContent=t(el.getAttribute("data-i18n"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){
+    el.innerHTML=t(el.getAttribute("data-i18n-html"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){
+    el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")));
+  });
+  var id=document.getElementById("itemDialog"), sd=document.getElementById("sellerDialog");
+  if(id&&id.open) id.close();
+  if(sd&&sd.open) sd.close();
+  renderLangBar(); renderPills(); renderGrid();
+}
 
 /* ---------- Helpers ---------- */
 function $(s){return document.querySelector(s)}
 function pctOf(s){ var d=s.pos+s.neg; if(s.pos+s.neu+s.neg<5||d===0) return null; return Math.round(100*s.pos/d); }
 function money(n){ return "$"+n.toLocaleString("en-US"); }
-function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function esc(x){ return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function postedLabel(n){ return tf("posted",{n:n,unit:n===1?t("day"):t("days")}); }
 
-/* At-a-glance stars: 5 stars filled in proportion to % positive
-   (100% = 5 full, 98% = 4.9, 92% = 4.6, 85% = 4.25). New members
-   below the rating threshold get empty stars. */
 function starsHTML(s){
-  var p=pctOf(s);
-  var glyphs="★★★★★";
+  var p=pctOf(s), glyphs="★★★★★";
   if(p===null){
-    return '<span class="stars" role="img" aria-label="No star rating yet — new member">'+glyphs+
+    return '<span class="stars" role="img" aria-label="'+esc(t("noStars"))+'">'+glyphs+
       '<span class="stars-fill" style="width:0%">'+glyphs+'</span></span>';
   }
   var score=(p/20).toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
-  return '<span class="stars" role="img" aria-label="Rated '+score+' out of 5 stars">'+glyphs+
+  return '<span class="stars" role="img" aria-label="'+esc(tf("rated",{s:score}))+'">'+glyphs+
     '<span class="stars-fill" style="width:'+p+'%">'+glyphs+'</span></span>'+
     '<span class="stars-num" aria-hidden="true">'+score+'</span>';
 }
@@ -486,85 +1137,83 @@ function starsHTML(s){
 function sellerLineHTML(s){
   var p=pctOf(s);
   var pctPart = p===null
-    ? '<span class="pct warn">New member</span>'
-    : '<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+p+'% positive</span>';
+    ? '<span class="pct warn">'+esc(t("newMember"))+'</span>'
+    : '<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+esc(tf("positive",{p:p}))+'</span>';
   var oftenCls = s.oftenKind==="flag" ? "often flag" : s.oftenKind==="care" ? "often care" : "often";
   return '<span class="seller-name-row"><span class="seller-name">'+esc(s.name)+'</span>'+starsHTML(s)+'</span>'+
-    '<span class="seller-line">'+pctPart+' · '+s.exchanges+' exchanges · member since '+s.since+'</span>'+
-    '<span class="'+oftenCls+'">Often mentioned: '+esc(s.often)+'</span>'+
-    '<span class="tap-hint">Tap for reputation breakdown ›</span>';
+    '<span class="seller-line">'+pctPart+' · '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</span>'+
+    '<span class="'+oftenCls+'">'+esc(t("often"))+': '+esc(s.often)+'</span>'+
+    '<span class="tap-hint">'+esc(t("tap"))+'</span>';
 }
 
-/* Drawn placeholder visuals (no photographs in this sample) */
+/* Drawn placeholder visuals (sample images, not photographs) */
 function visualSVG(item, uid){
-  var t=item.tone, g="g"+uid;
+  var tone=item.tone, g="g"+uid;
   var defs='<defs><radialGradient id="'+g+'" cx="38%" cy="32%" r="85%">'+
-    '<stop offset="0%" stop-color="'+t[0]+'"/><stop offset="100%" stop-color="'+t[1]+'"/></radialGradient></defs>';
+    '<stop offset="0%" stop-color="'+tone[0]+'"/><stop offset="100%" stop-color="'+tone[1]+'"/></radialGradient></defs>';
   var bg='<rect width="400" height="300" fill="#22303d"/>'+
     '<rect width="400" height="300" fill="url(#'+g+')" opacity="0.35"/>';
-  var body="";
+  var body="", i, a, ticks="";
   if(item.visual==="coin"){
-    var ticks="";
-    for(var i=0;i<48;i++){var a=i*Math.PI/24;
-      ticks+='<line x1="'+(200+Math.cos(a)*104)+'" y1="'+(150+Math.sin(a)*104)+'" x2="'+(200+Math.cos(a)*112)+'" y2="'+(150+Math.sin(a)*112)+'" stroke="'+t[2]+'" stroke-width="2" opacity="0.55"/>';}
-    body='<circle cx="200" cy="150" r="118" fill="url(#'+g+')" stroke="'+t[2]+'" stroke-width="3"/>'+ticks+
-      '<circle cx="200" cy="150" r="92" fill="none" stroke="'+t[2]+'" stroke-width="1.6" opacity="0.7"/>'+
-      '<text x="200" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="21" letter-spacing="3" fill="'+t[2]+'">'+esc(item.sub)+'</text>'+
-      '<text x="200" y="188" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="58" fill="'+t[2]+'">'+esc(item.glyph)+'</text>'+
-      '<text x="200" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="4" fill="'+t[2]+'">'+esc(item.year)+'</text>';
+    for(i=0;i<48;i++){a=i*Math.PI/24;
+      ticks+='<line x1="'+(200+Math.cos(a)*104)+'" y1="'+(150+Math.sin(a)*104)+'" x2="'+(200+Math.cos(a)*112)+'" y2="'+(150+Math.sin(a)*112)+'" stroke="'+tone[2]+'" stroke-width="2" opacity="0.55"/>';}
+    body='<circle cx="200" cy="150" r="118" fill="url(#'+g+')" stroke="'+tone[2]+'" stroke-width="3"/>'+ticks+
+      '<circle cx="200" cy="150" r="92" fill="none" stroke="'+tone[2]+'" stroke-width="1.6" opacity="0.7"/>'+
+      '<text x="200" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="2" fill="'+tone[2]+'">'+esc(item.sub)+'</text>'+
+      '<text x="200" y="188" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="54" fill="'+tone[2]+'">'+esc(item.glyph)+'</text>'+
+      '<text x="200" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="24" letter-spacing="4" fill="'+tone[2]+'">'+esc(item.year)+'</text>';
   } else if(item.visual==="watch"){
-    var ticks2="";
-    for(var j=0;j<12;j++){var b=j*Math.PI/6;
-      ticks2+='<line x1="'+(200+Math.cos(b)*76)+'" y1="'+(150+Math.sin(b)*76)+'" x2="'+(200+Math.cos(b)*88)+'" y2="'+(150+Math.sin(b)*88)+'" stroke="'+t[2]+'" stroke-width="'+(j%3===0?5:2.5)+'"/>';}
-    body='<rect x="172" y="8" width="56" height="284" rx="14" fill="'+t[1]+'"/>'+
-      '<rect x="180" y="8" width="40" height="284" fill="'+t[0]+'" opacity="0.45"/>'+
-      '<circle cx="200" cy="150" r="104" fill="'+t[1]+'" stroke="'+t[0]+'" stroke-width="7"/>'+
-      '<circle cx="200" cy="150" r="92" fill="url(#'+g+')"/>'+ticks2+
-      '<line x1="200" y1="150" x2="200" y2="92" stroke="'+t[2]+'" stroke-width="6" stroke-linecap="round"/>'+
-      '<line x1="200" y1="150" x2="248" y2="172" stroke="'+t[2]+'" stroke-width="5" stroke-linecap="round"/>'+
-      '<circle cx="200" cy="150" r="8" fill="'+t[2]+'"/>'+
-      '<text x="200" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="3" fill="'+t[2]+'">'+esc(item.year)+'</text>'+
-      '<text x="200" y="208" text-anchor="middle" font-size="13" letter-spacing="2" fill="'+t[2]+'">'+esc(item.sub)+'</text>';
+    for(i=0;i<12;i++){a=i*Math.PI/6;
+      ticks+='<line x1="'+(200+Math.cos(a)*76)+'" y1="'+(150+Math.sin(a)*76)+'" x2="'+(200+Math.cos(a)*88)+'" y2="'+(150+Math.sin(a)*88)+'" stroke="'+tone[2]+'" stroke-width="'+(i%3===0?5:2.5)+'"/>';}
+    body='<rect x="172" y="8" width="56" height="284" rx="14" fill="'+tone[1]+'"/>'+
+      '<rect x="180" y="8" width="40" height="284" fill="'+tone[0]+'" opacity="0.45"/>'+
+      '<circle cx="200" cy="150" r="104" fill="'+tone[1]+'" stroke="'+tone[0]+'" stroke-width="7"/>'+
+      '<circle cx="200" cy="150" r="92" fill="url(#'+g+')"/>'+ticks+
+      '<line x1="200" y1="150" x2="200" y2="92" stroke="'+tone[2]+'" stroke-width="6" stroke-linecap="round"/>'+
+      '<line x1="200" y1="150" x2="248" y2="172" stroke="'+tone[2]+'" stroke-width="5" stroke-linecap="round"/>'+
+      '<circle cx="200" cy="150" r="8" fill="'+tone[2]+'"/>'+
+      '<text x="200" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="3" fill="'+tone[2]+'">'+esc(item.year)+'</text>'+
+      '<text x="200" y="208" text-anchor="middle" font-size="13" letter-spacing="2" fill="'+tone[2]+'">'+esc(item.sub)+'</text>';
   } else if(item.visual==="stamp"){
     body='<rect x="108" y="34" width="184" height="232" fill="#efe9dc"/>'+
       '<rect x="108" y="34" width="184" height="232" fill="none" stroke="#efe9dc" stroke-width="10" stroke-dasharray="1 13" stroke-linecap="round"/>'+
       '<rect x="126" y="52" width="148" height="196" fill="url(#'+g+')"/>'+
-      '<circle cx="200" cy="138" r="46" fill="none" stroke="'+t[2]+'" stroke-width="2.5"/>'+
-      '<circle cx="200" cy="126" r="20" fill="'+t[2]+'" opacity="0.85"/>'+
-      '<path d="M168 178 Q200 148 232 178 L232 184 L168 184 Z" fill="'+t[2]+'" opacity="0.85"/>'+
-      '<text x="200" y="80" text-anchor="middle" font-size="15" letter-spacing="2" fill="'+t[2]+'">'+esc(item.sub)+'</text>'+
-      '<text x="200" y="228" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="'+t[2]+'">'+esc(item.glyph)+' · '+esc(item.year)+'</text>';
+      '<circle cx="200" cy="138" r="46" fill="none" stroke="'+tone[2]+'" stroke-width="2.5"/>'+
+      '<circle cx="200" cy="126" r="20" fill="'+tone[2]+'" opacity="0.85"/>'+
+      '<path d="M168 178 Q200 148 232 178 L232 184 L168 184 Z" fill="'+tone[2]+'" opacity="0.85"/>'+
+      '<text x="200" y="80" text-anchor="middle" font-size="14" letter-spacing="2" fill="'+tone[2]+'">'+esc(item.sub)+'</text>'+
+      '<text x="200" y="228" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="32" fill="'+tone[2]+'">'+esc(item.glyph)+' · '+esc(item.year)+'</text>';
   } else if(item.visual==="note"){
-    body='<rect x="42" y="72" width="316" height="156" rx="8" fill="url(#'+g+')" stroke="'+t[2]+'" stroke-width="2.5"/>'+
-      '<rect x="56" y="86" width="288" height="128" fill="none" stroke="'+t[2]+'" stroke-width="1.4" opacity="0.75"/>'+
-      '<circle cx="200" cy="150" r="46" fill="none" stroke="'+t[2]+'" stroke-width="2"/>'+
-      '<circle cx="200" cy="138" r="17" fill="'+t[2]+'" opacity="0.8"/>'+
-      '<path d="M172 182 Q200 156 228 182 Z" fill="'+t[2]+'" opacity="0.8"/>'+
-      '<text x="78" y="118" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="'+t[2]+'">'+esc(item.glyph)+'</text>'+
-      '<text x="322" y="118" text-anchor="end" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="'+t[2]+'">'+esc(item.glyph)+'</text>'+
-      '<text x="78" y="206" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="'+t[2]+'">'+esc(item.glyph)+'</text>'+
-      '<text x="322" y="206" text-anchor="end" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="'+t[2]+'">'+esc(item.glyph)+'</text>'+
-      '<text x="200" y="104" text-anchor="middle" font-size="14" letter-spacing="3" fill="'+t[2]+'">'+esc(item.sub)+'</text>'+
-      '<text x="200" y="212" text-anchor="middle" font-size="15" letter-spacing="3" fill="'+t[2]+'">'+esc(item.year)+'</text>';
-  } else { /* card */
+    body='<rect x="42" y="72" width="316" height="156" rx="8" fill="url(#'+g+')" stroke="'+tone[2]+'" stroke-width="2.5"/>'+
+      '<rect x="56" y="86" width="288" height="128" fill="none" stroke="'+tone[2]+'" stroke-width="1.4" opacity="0.75"/>'+
+      '<circle cx="200" cy="150" r="46" fill="none" stroke="'+tone[2]+'" stroke-width="2"/>'+
+      '<circle cx="200" cy="138" r="17" fill="'+tone[2]+'" opacity="0.8"/>'+
+      '<path d="M172 182 Q200 156 228 182 Z" fill="'+tone[2]+'" opacity="0.8"/>'+
+      '<text x="78" y="118" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="'+tone[2]+'">'+esc(item.glyph)+'</text>'+
+      '<text x="322" y="118" text-anchor="end" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="'+tone[2]+'">'+esc(item.glyph)+'</text>'+
+      '<text x="78" y="206" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="'+tone[2]+'">'+esc(item.glyph)+'</text>'+
+      '<text x="322" y="206" text-anchor="end" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="'+tone[2]+'">'+esc(item.glyph)+'</text>'+
+      '<text x="200" y="104" text-anchor="middle" font-size="13" letter-spacing="3" fill="'+tone[2]+'">'+esc(item.sub)+'</text>'+
+      '<text x="200" y="212" text-anchor="middle" font-size="15" letter-spacing="3" fill="'+tone[2]+'">'+esc(item.year)+'</text>';
+  } else {
     body='<rect x="128" y="26" width="144" height="248" rx="10" fill="#f7f2e4"/>'+
       '<rect x="140" y="38" width="120" height="170" fill="url(#'+g+')"/>'+
-      '<circle cx="200" cy="104" r="26" fill="'+t[2]+'" opacity="0.9"/>'+
-      '<path d="M158 208 Q168 142 200 136 Q232 142 242 208 Z" fill="'+t[2]+'" opacity="0.9"/>'+
-      '<rect x="140" y="216" width="120" height="46" fill="'+t[1]+'"/>'+
-      '<text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="21" fill="'+t[2]+'">'+esc(item.glyph)+' · '+esc(item.year)+'</text>'+
-      '<text x="200" y="256" text-anchor="middle" font-size="11" letter-spacing="2" fill="'+t[2]+'">'+esc(item.sub)+'</text>';
+      '<circle cx="200" cy="104" r="26" fill="'+tone[2]+'" opacity="0.9"/>'+
+      '<path d="M158 208 Q168 142 200 136 Q232 142 242 208 Z" fill="'+tone[2]+'" opacity="0.9"/>'+
+      '<rect x="140" y="216" width="120" height="46" fill="'+tone[1]+'"/>'+
+      '<text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="'+tone[2]+'">'+esc(item.glyph)+' · '+esc(item.year)+'</text>'+
+      '<text x="200" y="256" text-anchor="middle" font-size="10" letter-spacing="2" fill="'+tone[2]+'">'+esc(item.sub)+'</text>';
   }
   return '<svg viewBox="0 0 400 300" role="img" aria-label="Drawn sample placeholder for '+esc(item.title)+' (not a photograph)">'+defs+bg+body+'</svg>';
 }
 
 /* ---------- Gallery ---------- */
-var state={cat:"All",q:"",intent:"all",sort:"standing"};
 var CATS=["All","Coins","Watches","Stamps","Paper Money","Cards"];
+var CAT_KEYS=["described","packaging","shipping","communication","completed"];
 
 function renderPills(){
   $("#catPills").innerHTML=CATS.map(function(c){
-    return '<button type="button" class="pill" data-cat="'+c+'" aria-pressed="'+(state.cat===c)+'">'+c+'</button>';
+    return '<button type="button" class="pill" data-cat="'+c+'" aria-pressed="'+(state.cat===c)+'">'+esc(catLabel(c))+'</button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".pill"),function(b){
     b.addEventListener("click",function(){state.cat=b.getAttribute("data-cat");renderPills();renderGrid();});
@@ -578,14 +1227,14 @@ function visibleItems(){
     if(state.intent!=="all"&&it.intent!==state.intent) return false;
     if(!q) return true;
     var s=SELLERS[it.seller];
-    var hay=(it.title+" "+it.cat+" "+it.facts.join(" ")+" "+
+    var hay=(it.title+" "+it.cat+" "+catLabel(it.cat)+" "+it.facts.join(" ")+" "+
       includedExtras(it).map(function(x){return x[0]+" "+x[2]}).join(" ")+
-      " "+it.location+" "+s.name+" "+s.often).toLowerCase();
+      " "+it.location+" "+s.name+" "+s.often+" "+s.country+" "+countryLabel(s.country)+" "+s.lang).toLowerCase();
     return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
   });
   list.sort(function(a,b){
     if(state.sort==="recent") return a.posted-b.posted;
-    if(state.sort==="price-asc") return (a.asking===null?1e9:a.asking)-(b.asking===null?1e9:b.asking);
+    if(state.sort==="price-asc") return (a.asking===null?1e12:a.asking)-(b.asking===null?1e12:b.asking);
     if(state.sort==="price-desc") return (b.asking===null?-1:b.asking)-(a.asking===null?-1:a.asking);
     var pa=pctOf(SELLERS[a.seller]), pb=pctOf(SELLERS[b.seller]);
     pa=pa===null?-1:pa; pb=pb===null?-1:pb;
@@ -595,35 +1244,40 @@ function visibleItems(){
   return list;
 }
 
+function askingHTML(it){
+  return it.asking===null
+    ? '<div class="asking"><small>'+esc(t("ownerAsks"))+'</small>'+esc(t("tradeOnly"))+'</div>'
+    : '<div class="asking"><small>'+esc(t("ownerAsks"))+'</small>'+money(it.asking)+'</div>';
+}
+
 function cardHTML(it){
   var s=SELLERS[it.seller];
-  var asking = it.asking===null
-    ? '<div class="asking"><small>Owner asks</small>Trade only</div>'
-    : '<div class="asking"><small>Owner asks</small>'+money(it.asking)+'</div>';
   return '<article class="card">'+
     '<div class="visual">'+visualSVG(it,it.id)+
-      '<span class="sample-tag">SAMPLE</span><span class="intent-tag">'+esc(it.intent)+'</span></div>'+
+      '<span class="sample-tag">SAMPLE</span><span class="intent-tag">'+esc(intentLabel(it.intent))+'</span>'+
+      '<span class="origin-tag">'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+'</span></div>'+
     '<div class="card-body">'+
-      '<p class="cat-line">'+esc(it.cat)+'</p>'+
+      '<p class="cat-line">'+esc(catLabel(it.cat))+'</p>'+
       '<h2>'+esc(it.title)+'</h2>'+
       '<ul class="facts">'+it.facts.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul>'+
-      '<div class="money">'+asking+
-        '<div class="estimate">Estimated <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br><span class="small">estimated range</span></div></div>'+
+      '<div class="money">'+askingHTML(it)+
+        '<div class="estimate">'+esc(t("estimated"))+' <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br><span class="small">'+esc(t("estRange"))+'</span></div></div>'+
+      '<p style="margin:0;font-weight:800;color:var(--red);font-size:.92rem">'+esc(t("sampleOnly"))+'</p>'+
       (it.disagree?'<p class="disagree" style="margin:0;font-size:.92rem">'+esc(it.ownerAs)+'</p>':"")+
-      '<p class="meta-line"><span>'+esc(it.location)+'</span><span>Posted '+it.posted+(it.posted===1?" day":" days")+' ago</span></p>'+
-      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="Reputation breakdown for '+esc(s.name)+'">'+sellerLineHTML(s)+'</button>'+
-      '<div class="card-actions"><button type="button" class="btn" data-item="'+it.id+'">View item</button></div>'+
+      '<p class="meta-line"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+' ('+esc(it.location)+')</span>'+
+      '<span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span><span>'+esc(postedLabel(it.posted))+'</span></p>'+
+      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{name:s.name}))+'">'+sellerLineHTML(s)+'</button>'+
+      '<div class="card-actions"><button type="button" class="btn" data-item="'+it.id+'">'+esc(t("view"))+'</button></div>'+
     '</div></article>';
 }
 
 function renderGrid(){
   var list=visibleItems();
-  $("#resultsLine").textContent=list.length+" sample posting"+(list.length===1?"":"s")+
-    (state.cat!=="All"?" in "+state.cat:"")+
-    (state.sort==="standing"?" · sorted by seller standing":"")+
-    " · all sample data";
+  $("#resultsLine").textContent=(list.length===1?t("resultsOne"):tf("results",{n:list.length}))+
+    (state.cat!=="All"?tf("resultsIn",{cat:catLabel(state.cat)}):"")+
+    (state.sort==="standing"?t("sortedBy"):"")+t("allSample");
   $("#grid").innerHTML=list.length?list.map(cardHTML).join("")
-    :'<div class="empty"><p><strong>No sample postings match.</strong></p><p>Try a different search or category.</p></div>';
+    :'<div class="empty"><p><strong>'+esc(t("noMatch"))+'</strong></p><p>'+esc(t("noMatchSub"))+'</p></div>';
   Array.prototype.forEach.call(document.querySelectorAll("[data-item]"),function(b){
     b.addEventListener("click",function(){openItem(b.getAttribute("data-item"));});
   });
@@ -640,32 +1294,31 @@ function openItem(id){
   var facts=Object.keys(it.catalog).map(function(k){
     return "<dt>"+esc(k)+"</dt><dd>"+esc(it.catalog[k])+"</dd>"}).join("");
   $("#itemDialogIn").innerHTML=
-    '<div class="dialog-head"><div><p class="cat-line">'+esc(it.cat)+' · '+esc(it.intent)+' · SAMPLE</p>'+
-    '<h2 id="itemDialogTitle">'+esc(it.title)+'</h2></div>'+
-    '<button type="button" class="close-btn" data-close aria-label="Close item details">✕</button></div>'+
+    '<div class="dialog-head"><div><p class="cat-line">'+esc(catLabel(it.cat))+' · '+esc(intentLabel(it.intent))+' · SAMPLE</p>'+
+    '<h2 id="itemDialogTitle">'+esc(it.title)+'</h2>'+
+    '<p style="margin:6px 0 0;font-weight:800;color:var(--red)">'+esc(t("sampleOnly"))+'</p></div>'+
+    '<button type="button" class="close-btn" data-close aria-label="'+esc(t("closeItem"))+'">✕</button></div>'+
     '<div class="detail-grid"><div>'+
       '<div class="detail-visual">'+visualSVG(it,it.id+"d")+'</div>'+
-      '<p class="small" style="margin-top:8px">Sample placeholder image.</p>'+
-      '<div class="money" style="margin-top:12px">'+
-        (it.asking===null?'<div class="asking"><small>Owner asks</small>Trade only</div>'
-          :'<div class="asking"><small>Owner asks</small>'+money(it.asking)+'</div>')+
-        '<div class="estimate">Estimated <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br>'+
-        '<span class="small">Estimated range only — not a guarantee of value.</span></div></div>'+
-      '<p class="meta-line" style="margin-top:12px"><span>'+esc(it.location)+'</span><span>Posted '+it.posted+(it.posted===1?" day":" days")+' ago</span></p>'+
+      '<p class="small" style="margin-top:8px">'+esc(t("sampleImg"))+'</p>'+
+      '<div class="money" style="margin-top:12px">'+askingHTML(it)+
+        '<div class="estimate">'+esc(t("estimated"))+' <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br>'+
+        '<span class="small">'+esc(t("estDisclaimer"))+'</span></div></div>'+
+      '<p class="meta-line" style="margin-top:12px"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+' ('+esc(it.location)+')</span>'+
+      '<span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span><span>'+esc(postedLabel(it.posted))+'</span></p>'+
     '</div><div>'+
-      '<div class="layer"><h3>About this item</h3>'+
+      '<div class="layer"><h3>'+esc(t("about"))+'</h3>'+
         '<dl class="fact-table">'+facts+'</dl>'+
         (it.disagree?'<p class="disagree" style="margin-top:10px">'+esc(it.ownerAs)+'</p>':"")+'</div>'+
-      (includedExtras(it).length ? '<div class="layer"><h3>Details from the owner</h3>'+includedExtras(it).map(function(x){return '<p><strong>'+esc(x[0])+':</strong> '+esc(x[2])+'</p>'}).join("")+'</div>' : '')+
+      (includedExtras(it).length ? '<div class="layer"><h3>'+esc(t("ownerDetails"))+'</h3>'+includedExtras(it).map(function(x){return '<p><strong>'+esc(x[0])+':</strong> '+esc(x[2])+'</p>'}).join("")+'</div>' : '')+
       (it.disagree?'<div class="flag-box t2"><h3>Mint mark not confirmed</h3><p>The mint mark isn’t readable in the photo. Ask the owner for a close-up before agreeing to a deal.</p></div>':"")+
-      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="Reputation breakdown for '+esc(s.name)+'">'+sellerLineHTML(s)+'</button>'+
+      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{name:s.name}))+'">'+sellerLineHTML(s)+'</button>'+
       '<div style="display:grid;gap:10px;margin-top:14px">'+
-        '<button type="button" class="btn" id="contactBtn">Get '+appName+' to interact</button>'+
-        '<div class="notice" id="contactNotice" hidden><p><strong>Sample only.</strong> Contact isn’t available in this preview — members contact each other in the JosspaTech app.</p></div>'+
+        '<button type="button" class="btn" id="contactBtn">'+esc(tf("getApp",{app:appName}))+'</button>'+
+        '<div class="notice" id="contactNotice" hidden><p>'+t("contactSample")+'</p></div>'+
       '</div>'+
     '</div>'+
-    '<p class="attribution">Listed by a Curator’s Vault or Handy Horology Helper member. '+
-    'Identify and catalog your own collection at <a href="https://josspatech.com/">josspatech.com&nbsp;↗</a></p>';
+    '<p class="attribution">'+esc(t("listedBy"))+'<a href="https://josspatech.com/">josspatech.com&nbsp;↗</a></p>';
   var dlg=$("#itemDialog");
   wireDialog(dlg);
   $("#contactBtn").addEventListener("click",function(){$("#contactNotice").hidden=false;});
@@ -681,51 +1334,52 @@ function openSeller(key){
   var p=pctOf(s);
   var last12=s.pos+s.neu+s.neg;
   var active=ITEMS.filter(function(i){return i.seller===key}).length;
-  var cats=Object.keys(CAT_LABELS).map(function(k){
+  var cats=CAT_KEYS.map(function(k){
     var c=s.cats[k], tot=c[0]+c[1];
     var pw=tot?Math.round(100*c[0]/tot):0;
-    return '<div class="cat-bar"><div class="row"><strong>'+CAT_LABELS[k]+'</strong>'+
-      '<span>'+c[0]+' positive mention'+(c[0]===1?"":"s")+' · '+c[1]+' negative</span></div>'+
-      '<div class="bar" role="img" aria-label="'+CAT_LABELS[k]+': '+c[0]+' positive mentions, '+c[1]+' negative">'+
+    return '<div class="cat-bar"><div class="row"><strong>'+esc(t("cat_"+k))+'</strong>'+
+      '<span>'+c[0]+' '+esc(t("posMentions"))+' · '+c[1]+' '+esc(t("negWord"))+'</span></div>'+
+      '<div class="bar" role="img" aria-label="'+esc(t("cat_"+k))+': '+c[0]+' '+esc(t("posMentions"))+', '+c[1]+' '+esc(t("negWord"))+'">'+
       '<div class="p" style="width:'+pw+'%"></div><div class="n" style="width:'+(100-pw)+'%"></div></div>'+
       (s.catNotes&&s.catNotes[k]?'<p class="small" style="margin:6px 0 0">'+esc(s.catNotes[k])+'</p>':"")+'</div>';
   }).join("");
-  var trend=s.trend.map(function(t){
-    if(t==="p")return '<span class="tp" title="Positive">+</span>';
-    if(t==="u")return '<span class="tu" title="Neutral">0</span>';
+  var trend=s.trend.map(function(x){
+    if(x==="p")return '<span class="tp" title="Positive">+</span>';
+    if(x==="u")return '<span class="tu" title="Neutral">0</span>';
     return '<span class="tn" title="Negative">−</span>';
   }).join("");
   var flags=s.flags.map(function(f){
     return '<div class="flag-box '+f.kind+'"><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p></div>';
   }).join("");
   $("#sellerDialogIn").innerHTML=
-    '<div class="dialog-head"><div><p class="cat-line">Seller reputation · SAMPLE</p>'+
+    '<div class="dialog-head"><div><p class="cat-line">'+esc(t("reputation"))+' · SAMPLE</p>'+
     '<h2 id="sellerDialogTitle"><span class="seller-name-row">'+esc(s.name)+starsHTML(s)+'</span></h2>'+
-    '<p class="seller-line" style="margin:6px 0 0">'+(p===null?'<span class="pct warn">New member</span>':'<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+p+'% positive</span>')+
-    ' · '+s.exchanges+' exchanges · member since '+s.since+'</p>'+
-    '<p class="often" style="margin:2px 0 0">Often mentioned: '+esc(s.often)+'</p></div>'+
-    '<button type="button" class="close-btn" data-close aria-label="Close reputation breakdown">✕</button></div>'+
+    '<p class="seller-line" style="margin:6px 0 0">'+(p===null?'<span class="pct warn">'+esc(t("newMember"))+'</span>':'<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+esc(tf("positive",{p:p}))+'</span>')+
+    ' · '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</p>'+
+    '<p class="meta-line" style="margin-top:4px"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+'</span><span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span></p>'+
+    '<p class="often" style="margin:2px 0 0">'+esc(t("often"))+': '+esc(s.often)+'</p></div>'+
+    '<button type="button" class="close-btn" data-close aria-label="'+esc(t("closeSeller"))+'">✕</button></div>'+
     flags+
-    '<h3 class="subhead">Last 12 months</h3>'+
+    '<h3 class="subhead">'+esc(t("last12"))+'</h3>'+
     '<div class="stat-row">'+
-      '<div class="stat pos"><div class="big">'+s.pos+'</div><div class="lbl">Positive</div></div>'+
-      '<div class="stat neu"><div class="big">'+s.neu+'</div><div class="lbl">Neutral</div></div>'+
-      '<div class="stat neg"><div class="big">'+s.neg+'</div><div class="lbl">Negative</div></div>'+
-      '<div class="stat"><div class="big">'+(p===null?"—":p+"%")+'</div><div class="lbl">% positive</div></div>'+
+      '<div class="stat pos"><div class="big">'+s.pos+'</div><div class="lbl">'+esc(t("statPos"))+'</div></div>'+
+      '<div class="stat neu"><div class="big">'+s.neu+'</div><div class="lbl">'+esc(t("statNeu"))+'</div></div>'+
+      '<div class="stat neg"><div class="big">'+s.neg+'</div><div class="lbl">'+esc(t("statNeg"))+'</div></div>'+
+      '<div class="stat"><div class="big">'+(p===null?"—":p+"%")+'</div><div class="lbl">'+esc(t("statPct"))+'</div></div>'+
     '</div>'+
-    '<h3 class="subhead">By category</h3>'+
+    '<h3 class="subhead">'+esc(t("byCat"))+'</h3>'+
     '<div class="cat-bars">'+cats+'</div>'+
-    '<h3 class="subhead">History</h3>'+
+    '<h3 class="subhead">'+esc(t("history"))+'</h3>'+
     '<dl class="fact-table">'+
-      '<dt>Member since</dt><dd>'+s.since+'</dd>'+
-      '<dt>Exchanges, all time</dt><dd>'+s.exchanges+'</dd>'+
-      '<dt>Rated exchanges, last 12 months</dt><dd>'+last12+'</dd>'+
-      '<dt>Sample postings on this board</dt><dd>'+active+'</dd>'+
+      '<dt>'+esc(t("histMember"))+'</dt><dd>'+s.since+'</dd>'+
+      '<dt>'+esc(t("histExchanges"))+'</dt><dd>'+s.exchanges+'</dd>'+
+      '<dt>'+esc(t("histRated"))+'</dt><dd>'+last12+'</dd>'+
+      '<dt>'+esc(t("histPostings"))+'</dt><dd>'+active+'</dd>'+
     '</dl>'+
-    '<h3 class="subhead">Recent trend — last '+s.trend.length+' ratings, oldest to newest</h3>'+
-    '<div class="trend" role="img" aria-label="Recent ratings: '+s.trend.map(function(t){return t==="p"?"positive":t==="u"?"neutral":"negative"}).join(", ")+'">'+trend+'</div>'+
-    '<p class="attribution">'+
-    'Start your own collection museum at <a href="https://josspatech.com/">josspatech.com&nbsp;↗</a></p>';
+    '<h3 class="subhead">'+esc(tf("trend",{n:s.trend.length}))+'</h3>'+
+    '<div class="trend" role="img" aria-label="Recent ratings: '+s.trend.map(function(x){return x==="p"?"positive":x==="u"?"neutral":"negative"}).join(", ")+'">'+trend+'</div>'+
+    '<p class="attribution">'+esc(t("startMuseum"))+
+    '<a href="https://josspatech.com/">josspatech.com&nbsp;↗</a></p>';
   var dlg=$("#sellerDialog");
   wireDialog(dlg);
   dlg.showModal();
@@ -742,9 +1396,7 @@ function wireDialog(dlg){
 $("#search").addEventListener("input",function(e){state.q=e.target.value;renderGrid();});
 $("#intent").addEventListener("change",function(e){state.intent=e.target.value;renderGrid();});
 $("#sort").addEventListener("change",function(e){state.sort=e.target.value;renderGrid();});
-renderPills(); renderGrid();
-
-
+setLang(initialLang());
 </script>
 </body>
 </html>
