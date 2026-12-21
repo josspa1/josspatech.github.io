@@ -133,6 +133,10 @@ nav.jump a.home:hover{filter:brightness(1.1)}
   box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .visual{position:relative;aspect-ratio:4/3;background:#22303d}
 .visual svg{width:100%;height:100%;display:block}
+button.visual{display:block;width:100%;border:none;padding:0;cursor:zoom-in;text-align:left}
+button.visual:focus-visible{outline-offset:-3px}
+.enlarge-tag{position:absolute;bottom:10px;right:10px;background:rgba(10,22,34,.82);color:#fff;font-weight:700;
+  font-size:.78rem;padding:6px 10px;border-radius:999px}
 .sample-tag{position:absolute;top:10px;left:10px;background:#8a1f1f;color:#fff;font-weight:800;
   font-size:.72rem;letter-spacing:.1em;padding:5px 9px;border-radius:6px}
 .intent-tag{position:absolute;top:10px;right:10px;background:rgba(10,22,34,.82);color:#fff;font-weight:700;
@@ -167,7 +171,6 @@ nav.jump a.home:hover{filter:brightness(1.1)}
 .seller-line .pct.warn{color:var(--amber)}
 .seller-line .pct.bad{color:var(--red)}
 .tap-hint{font-size:.78rem;color:var(--blue);font-weight:700}
-.card-actions{display:grid}
 .btn{min-height:46px;border-radius:11px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
   font-weight:700;padding:11px 18px}
 .btn:hover{filter:brightness(1.15)}
@@ -206,8 +209,7 @@ dialog::backdrop{background:rgba(8,18,28,.62)}
 .dialog-head h2{font-family:"Source Serif 4",Georgia,serif;margin:0;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15}
 .close-btn{min-height:44px;min-width:44px;border-radius:50%;border:1.5px solid var(--line);
   background:var(--surface2);font-size:1.15rem;font-weight:800;flex:none}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
-@media (max-width:720px){.detail-grid{grid-template-columns:1fr}}
+.blowup{margin-top:18px;display:grid;gap:14px}
 .detail-visual{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .detail-visual svg{width:100%;display:block;aspect-ratio:4/3}
 .layer{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface2);margin-bottom:14px}
@@ -651,8 +653,8 @@ en:{banner:"TEST SITE — Not for sale — sample items only",
  sampleOnly:"Not for sale — sample item only",
  posted:"Posted {n} {unit} ago", day:"day", days:"days",
  listedIn:"Listed in", speaks:"communicates in",
- tap:"Tap for seller reputation breakdown ›", sellerRating:"Seller rating", nameHidden:"name hidden", ratingNote:"Ratings reflect past exchanges with this seller — not a guarantee that an item is genuine.", view:"View item",
- newMember:"New member", exchanges:"exchanges", memberSince:"member since", positive:"{p}% positive",
+ tap:"Tap for seller reputation breakdown ›", sellerRating:"Seller rating", nameHidden:"name hidden", ratingNote:"Ratings reflect past exchanges with this seller — not a guarantee that an item is genuine.",
+ enlarge:"Tap to enlarge", newMember:"New member", exchanges:"exchanges", memberSince:"member since", positive:"{p}% positive",
  rated:"Seller rating: {s} out of 5 stars", noStars:"No seller star rating yet — new member",
  results:"{n} sample postings", resultsOne:"1 sample posting", resultsIn:" in {cat}",
  sortedBy:" · sorted by seller standing", allSample:" · all sample data",
@@ -703,8 +705,8 @@ es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra
  sampleOnly:"No está en venta — solo artículo de muestra",
  posted:"Publicado hace {n} {unit}", day:"día", days:"días",
  listedIn:"Publicado en", speaks:"se comunica en",
- tap:"Toque para ver la reputación del vendedor ›", sellerRating:"Calificación del vendedor", nameHidden:"nombre oculto", ratingNote:"Las calificaciones reflejan intercambios anteriores con este vendedor, no garantizan que un artículo sea auténtico.", view:"Ver artículo",
- newMember:"Miembro nuevo", exchanges:"intercambios", memberSince:"miembro desde", positive:"{p}% positivo",
+ tap:"Toque para ver la reputación del vendedor ›", sellerRating:"Calificación del vendedor", nameHidden:"nombre oculto", ratingNote:"Las calificaciones reflejan intercambios anteriores con este vendedor, no garantizan que un artículo sea auténtico.",
+ enlarge:"Toque para ampliar", newMember:"Miembro nuevo", exchanges:"intercambios", memberSince:"miembro desde", positive:"{p}% positivo",
  rated:"Calificación del vendedor: {s} de 5 estrellas", noStars:"Aún sin calificación del vendedor: miembro nuevo",
  results:"{n} publicaciones de muestra", resultsOne:"1 publicación de muestra", resultsIn:" en {cat}",
  sortedBy:" · ordenado por reputación del vendedor", allSample:" · todos datos de muestra",
@@ -755,8 +757,8 @@ hi:{banner:"परीक्षण साइट — बिक्री के ल
  sampleOnly:"बिक्री के लिए नहीं — केवल नमूना वस्तु",
  posted:"{n} {unit} पहले पोस्ट किया गया", day:"दिन", days:"दिन",
  listedIn:"सूचीबद्ध स्थान", speaks:"भाषा",
- tap:"विक्रेता प्रतिष्ठा विवरण के लिए टैप करें ›", sellerRating:"विक्रेता रेटिंग", nameHidden:"नाम छिपा है", ratingNote:"रेटिंग इस विक्रेता के साथ पिछले लेन-देन को दर्शाती है — यह वस्तु के असली होने की गारंटी नहीं है।", view:"वस्तु देखें",
- newMember:"नया सदस्य", exchanges:"लेन-देन", memberSince:"सदस्य वर्ष", positive:"{p}% सकारात्मक",
+ tap:"विक्रेता प्रतिष्ठा विवरण के लिए टैप करें ›", sellerRating:"विक्रेता रेटिंग", nameHidden:"नाम छिपा है", ratingNote:"रेटिंग इस विक्रेता के साथ पिछले लेन-देन को दर्शाती है — यह वस्तु के असली होने की गारंटी नहीं है।",
+ enlarge:"बड़ा देखने के लिए टैप करें", newMember:"नया सदस्य", exchanges:"लेन-देन", memberSince:"सदस्य वर्ष", positive:"{p}% सकारात्मक",
  rated:"विक्रेता रेटिंग: 5 में से {s} स्टार", noStars:"अभी विक्रेता स्टार रेटिंग नहीं — नया सदस्य",
  results:"{n} नमूना पोस्टिंग", resultsOne:"1 नमूना पोस्टिंग", resultsIn:" — {cat} में",
  sortedBy:" · विक्रेता की स्थिति के अनुसार", allSample:" · सभी नमूना डेटा",
@@ -807,8 +809,8 @@ zh:{banner:"测试站点 — 不出售 — 仅为样品",
  sampleOnly:"不出售 — 仅为样品",
  posted:"{n} {unit}前发布", day:"天", days:"天",
  listedIn:"发布于", speaks:"使用语言",
- tap:"点击查看卖家信誉详情 ›", sellerRating:"卖家评分", nameHidden:"姓名已隐藏", ratingNote:"评分反映与该卖家的过往交易，并不保证物品为真品。", view:"查看物品",
- newMember:"新会员", exchanges:"次交易", memberSince:"会员始于", positive:"{p}% 好评",
+ tap:"点击查看卖家信誉详情 ›", sellerRating:"卖家评分", nameHidden:"姓名已隐藏", ratingNote:"评分反映与该卖家的过往交易，并不保证物品为真品。",
+ enlarge:"点击放大", newMember:"新会员", exchanges:"次交易", memberSince:"会员始于", positive:"{p}% 好评",
  rated:"卖家评分：{s} / 5 星", noStars:"尚无卖家星级评分——新会员",
  results:"{n} 条样品帖子", resultsOne:"1 条样品帖子", resultsIn:"（{cat}）",
  sortedBy:" · 按卖家信誉排序", allSample:" · 全部为样品数据",
@@ -859,8 +861,8 @@ fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
  sampleOnly:"Pas à vendre — article d’exemple uniquement",
  posted:"Publié il y a {n} {unit}", day:"jour", days:"jours",
  listedIn:"Publié en", speaks:"communique en",
- tap:"Touchez pour la réputation du vendeur ›", sellerRating:"Évaluation du vendeur", nameHidden:"nom masqué", ratingNote:"Les évaluations reflètent les échanges passés avec ce vendeur — elles ne garantissent pas l’authenticité d’un article.", view:"Voir l’article",
- newMember:"Nouveau membre", exchanges:"échanges", memberSince:"membre depuis", positive:"{p} % positif",
+ tap:"Touchez pour la réputation du vendeur ›", sellerRating:"Évaluation du vendeur", nameHidden:"nom masqué", ratingNote:"Les évaluations reflètent les échanges passés avec ce vendeur — elles ne garantissent pas l’authenticité d’un article.",
+ enlarge:"Touchez pour agrandir", newMember:"Nouveau membre", exchanges:"échanges", memberSince:"membre depuis", positive:"{p} % positif",
  rated:"Évaluation du vendeur : {s} sur 5 étoiles", noStars:"Pas encore d’évaluation du vendeur — nouveau membre",
  results:"{n} annonces d’exemple", resultsOne:"1 annonce d’exemple", resultsIn:" en {cat}",
  sortedBy:" · trié par réputation du vendeur", allSample:" · données d’exemple",
@@ -911,8 +913,8 @@ it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
  sampleOnly:"Non in vendita — solo articolo di esempio",
  posted:"Pubblicato {n} {unit} fa", day:"giorno", days:"giorni",
  listedIn:"Pubblicato in", speaks:"comunica in",
- tap:"Tocca per la reputazione del venditore ›", sellerRating:"Valutazione del venditore", nameHidden:"nome nascosto", ratingNote:"Le valutazioni riflettono gli scambi passati con questo venditore, non garantiscono che un articolo sia autentico.", view:"Vedi articolo",
- newMember:"Nuovo membro", exchanges:"scambi", memberSince:"membro dal", positive:"{p}% positivo",
+ tap:"Tocca per la reputazione del venditore ›", sellerRating:"Valutazione del venditore", nameHidden:"nome nascosto", ratingNote:"Le valutazioni riflettono gli scambi passati con questo venditore, non garantiscono che un articolo sia autentico.",
+ enlarge:"Tocca per ingrandire", newMember:"Nuovo membro", exchanges:"scambi", memberSince:"membro dal", positive:"{p}% positivo",
  rated:"Valutazione del venditore: {s} su 5 stelle", noStars:"Ancora nessuna valutazione del venditore — nuovo membro",
  results:"{n} annunci di esempio", resultsOne:"1 annuncio di esempio", resultsIn:" in {cat}",
  sortedBy:" · ordinato per reputazione del venditore", allSample:" · tutti dati di esempio",
@@ -963,8 +965,8 @@ pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
  sampleOnly:"Não está à venda — apenas item de amostra",
  posted:"Publicado há {n} {unit}", day:"dia", days:"dias",
  listedIn:"Publicado em", speaks:"comunica-se em",
- tap:"Toque para ver a reputação do vendedor ›", sellerRating:"Avaliação do vendedor", nameHidden:"nome oculto", ratingNote:"As avaliações refletem trocas anteriores com este vendedor — não garantem que um item seja autêntico.", view:"Ver item",
- newMember:"Novo membro", exchanges:"trocas", memberSince:"membro desde", positive:"{p}% positivo",
+ tap:"Toque para ver a reputação do vendedor ›", sellerRating:"Avaliação do vendedor", nameHidden:"nome oculto", ratingNote:"As avaliações refletem trocas anteriores com este vendedor — não garantem que um item seja autêntico.",
+ enlarge:"Toque para ampliar", newMember:"Novo membro", exchanges:"trocas", memberSince:"membro desde", positive:"{p}% positivo",
  rated:"Avaliação do vendedor: {s} de 5 estrelas", noStars:"Ainda sem avaliação do vendedor — novo membro",
  results:"{n} anúncios de amostra", resultsOne:"1 anúncio de amostra", resultsIn:" em {cat}",
  sortedBy:" · ordenado por reputação do vendedor", allSample:" · todos dados de amostra",
@@ -1015,8 +1017,8 @@ de:{banner:"TESTSEITE — Nicht zu verkaufen — nur Beispielartikel",
  sampleOnly:"Nicht zu verkaufen — nur Beispielartikel",
  posted:"Vor {n} {unit} eingestellt", day:"Tag", days:"Tagen",
  listedIn:"Eingestellt in", speaks:"kommuniziert auf",
- tap:"Tippen für Verkäufer-Reputation ›", sellerRating:"Verkäuferbewertung", nameHidden:"Name verborgen", ratingNote:"Bewertungen spiegeln frühere Geschäfte mit diesem Verkäufer wider — sie garantieren nicht, dass ein Artikel echt ist.", view:"Artikel ansehen",
- newMember:"Neues Mitglied", exchanges:"Tauschgeschäfte", memberSince:"Mitglied seit", positive:"{p} % positiv",
+ tap:"Tippen für Verkäufer-Reputation ›", sellerRating:"Verkäuferbewertung", nameHidden:"Name verborgen", ratingNote:"Bewertungen spiegeln frühere Geschäfte mit diesem Verkäufer wider — sie garantieren nicht, dass ein Artikel echt ist.",
+ enlarge:"Tippen zum Vergrößern", newMember:"Neues Mitglied", exchanges:"Tauschgeschäfte", memberSince:"Mitglied seit", positive:"{p} % positiv",
  rated:"Verkäuferbewertung: {s} von 5 Sternen", noStars:"Noch keine Verkäuferbewertung — neues Mitglied",
  results:"{n} Beispielanzeigen", resultsOne:"1 Beispielanzeige", resultsIn:" in {cat}",
  sortedBy:" · nach Verkäufer-Ruf sortiert", allSample:" · alle Beispieldaten",
@@ -1121,7 +1123,7 @@ function sellerLineHTML(s,compact){
 }
 
 /* Drawn placeholder visuals (sample images, not photographs) */
-function visualSVG(item, uid){
+function visualSVG(item, uid, decorative){
   var tone=item.tone, g="g"+uid;
   var defs='<defs><radialGradient id="'+g+'" cx="38%" cy="32%" r="85%">'+
     '<stop offset="0%" stop-color="'+tone[0]+'"/><stop offset="100%" stop-color="'+tone[1]+'"/></radialGradient></defs>';
@@ -1178,7 +1180,8 @@ function visualSVG(item, uid){
       '<text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="'+tone[2]+'">'+esc(item.glyph)+' · '+esc(item.year)+'</text>'+
       '<text x="200" y="256" text-anchor="middle" font-size="10" letter-spacing="2" fill="'+tone[2]+'">'+esc(item.sub)+'</text>';
   }
-  return '<svg viewBox="0 0 400 300" role="img" aria-label="Drawn sample placeholder for '+esc(item.title)+' (not a photograph)">'+defs+bg+body+'</svg>';
+  var a11y=decorative?'aria-hidden="true" focusable="false"':'role="img" aria-label="Drawn sample placeholder for '+esc(item.title)+' (not a photograph)"';
+  return '<svg viewBox="0 0 400 300" '+a11y+'>'+defs+bg+body+'</svg>';
 }
 
 /* ---------- Gallery ---------- */
@@ -1227,14 +1230,14 @@ function askingHTML(it){
 function cardHTML(it){
   var s=SELLERS[it.seller];
   return '<article class="card">'+
-    '<div class="visual">'+visualSVG(it,it.id)+
-      '<span class="sample-tag">SAMPLE</span></div>'+
+    '<button type="button" class="visual" data-item="'+it.id+'" aria-label="'+esc(t("enlarge"))+': '+esc(it.title)+'">'+visualSVG(it,it.id,true)+
+      '<span class="sample-tag">SAMPLE</span>'+
+      '<span class="enlarge-tag">⛶ '+esc(t("enlarge"))+'</span></button>'+
     '<div class="card-body">'+
       '<h2>'+esc(it.title)+'</h2>'+
       '<div class="money">'+askingHTML(it)+'</div>'+
       '<p style="margin:0;font-weight:800;color:var(--red);font-size:.92rem">'+esc(t("sampleOnly"))+'</p>'+
-      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{handle:s.handle}))+'">'+sellerLineHTML(s,true)+'</button>'+
-      '<div class="card-actions"><button type="button" class="btn" data-item="'+it.id+'">'+esc(t("view"))+'</button></div>'+
+      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{handle:s.handle}))+'">'+sellerLineHTML(s)+'</button>'+
     '</div></article>';
 }
 
@@ -1258,32 +1261,21 @@ function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x});
   var s=SELLERS[it.seller];
   var appName=it.cat==="Watches"?"Handy Horology Helper":"Curator’s Vault";
-  var facts=Object.keys(it.catalog).map(function(k){
-    return "<dt>"+esc(k)+"</dt><dd>"+esc(it.catalog[k])+"</dd>"}).join("");
   $("#itemDialogIn").innerHTML=
-    '<div class="dialog-head"><div><p class="cat-line">'+esc(catLabel(it.cat))+' · '+esc(intentLabel(it.intent))+' · SAMPLE</p>'+
+    '<div class="dialog-head"><div>'+
     '<h2 id="itemDialogTitle">'+esc(it.title)+'</h2>'+
     '<p style="margin:6px 0 0;font-weight:800;color:var(--red)">'+esc(t("sampleOnly"))+'</p></div>'+
     '<button type="button" class="close-btn" data-close aria-label="'+esc(t("closeItem"))+'">✕</button></div>'+
-    '<div class="detail-grid"><div>'+
+    '<div class="blowup">'+
       '<div class="detail-visual">'+visualSVG(it,it.id+"d")+'</div>'+
-      '<p class="small" style="margin-top:8px">'+esc(t("sampleImg"))+'</p>'+
-      '<div class="money" style="margin-top:12px">'+askingHTML(it)+'</div>'+
-      '<p class="meta-line" style="margin-top:12px"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+' ('+esc(it.location)+')</span>'+
-      '<span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span><span>'+esc(postedLabel(it.posted))+'</span></p>'+
-    '</div><div>'+
-      '<div class="layer"><h3>'+esc(t("about"))+'</h3>'+
-        '<dl class="fact-table">'+facts+'</dl>'+
-        (it.disagree?'<p class="disagree" style="margin-top:10px">'+esc(it.ownerAs)+'</p>':"")+'</div>'+
-      (includedExtras(it).length ? '<div class="layer"><h3>'+esc(t("ownerDetails"))+'</h3>'+includedExtras(it).map(function(x){return '<p><strong>'+esc(x[0])+':</strong> '+esc(x[2])+'</p>'}).join("")+'</div>' : '')+
-      (it.disagree?'<div class="flag-box t2"><h3>Mint mark not confirmed</h3><p>The mint mark isn’t readable in the photo. Ask the owner for a close-up before agreeing to a deal.</p></div>':"")+
+      '<p class="small" style="margin:0">'+esc(t("sampleImg"))+'</p>'+
+      '<div class="money">'+askingHTML(it)+'</div>'+
       '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{handle:s.handle}))+'">'+sellerLineHTML(s)+'</button>'+
-      '<div style="display:grid;gap:10px;margin-top:14px">'+
+      '<div style="display:grid;gap:10px">'+
         '<button type="button" class="btn" id="contactBtn">'+esc(tf("getApp",{app:appName}))+'</button>'+
         '<div class="notice" id="contactNotice" hidden><p>'+t("contactSample")+'</p></div>'+
       '</div>'+
-    '</div>'+
-    '<p class="attribution">'+esc(t("listedBy"))+'<a href="https://josspatech.com/">josspatech.com&nbsp;↗</a></p>';
+    '</div>';
   var dlg=$("#itemDialog");
   wireDialog(dlg);
   $("#contactBtn").addEventListener("click",function(){$("#contactNotice").hidden=false;});
