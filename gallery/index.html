@@ -147,27 +147,25 @@ nav.jump a.home:hover{filter:brightness(1.1)}
 .money{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;border-top:1px dashed var(--line);padding-top:10px}
 .asking{font-size:1.35rem;font-weight:800}
 .asking small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.estimate{color:var(--muted);font-size:.92rem}
-.estimate strong{color:var(--ink)}
 .disagree{color:var(--amber);font-weight:700}
 .meta-line{margin:0;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 14px}
 .seller-btn{margin-top:auto;text-align:left;background:none;border:none;border-top:1px solid var(--line);
   padding:13px 2px 2px;min-height:44px;display:grid;gap:2px;width:100%}
-.seller-btn:hover .seller-line{text-decoration:underline}
-.seller-name{font-weight:800}
+.seller-btn:hover .tap-hint{text-decoration:underline}
+.seller-handle{font-weight:800}
+.name-hidden{font-weight:600;font-size:.85rem;color:var(--muted)}
+.seller-rating-label{font-weight:800}
+.rating-note{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
 .seller-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px}
 .stars{position:relative;display:inline-block;font-size:1.12rem;line-height:1.15;letter-spacing:2px;
   color:var(--star-empty);white-space:nowrap;flex:none}
 .stars-fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:var(--star)}
 .stars-num{font-weight:800;font-size:.95rem;color:var(--ink)}
 .dialog-head .stars{font-size:1.3rem}
-.seller-line{font-size:.95rem}
+.seller-line{font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .seller-line .pct{font-weight:800;color:var(--teal)}
 .seller-line .pct.warn{color:var(--amber)}
 .seller-line .pct.bad{color:var(--red)}
-.often{font-size:.88rem;color:var(--muted)}
-.often.flag{color:var(--red);font-weight:700}
-.often.care{color:var(--amber);font-weight:700}
 .tap-hint{font-size:.78rem;color:var(--blue);font-weight:700}
 .card-actions{display:grid}
 .btn{min-height:46px;border-radius:11px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
@@ -352,7 +350,7 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
       <a href="#gallery" data-i18n="navGallery">Sample gallery</a>
     </nav>
     <p class="apps-note"><a href="https://josspatech.com/" data-i18n="footApps">To learn about our apps, click here</a></p>
-    <p data-i18n-html="footSample"><strong>Test site — sample listings.</strong> All sellers, listings, prices, estimates, and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.</p>
+    <p data-i18n-html="footSample"><strong>Test site — sample listings.</strong> All sellers, listings, prices and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.</p>
   </footer>
 </main>
 
@@ -368,226 +366,211 @@ h3.subhead{margin:24px 0 6px;font-size:1.08rem}
 
 /* ---------- Sample data (all invented) ---------- */
 var SELLERS = {
-  elena: { name:"Elena R.", country:"United States", lang:"English", since:2024, exchanges:112, pos:78, neu:2, neg:1,
-    often:"exactly as described, packed well", oftenKind:"good",
+  c6147: { handle:"Collector-6147", country:"United States", lang:"English", since:2024, exchanges:112, pos:78, neu:2, neg:1,
     cats:{described:[61,0],packaging:[48,1],shipping:[39,1],communication:[33,0],completed:[70,0]},
     trend:["p","p","p","p","u","p","p","p","p","p"],
     flags:[{kind:"good",title:"No problems mentioned",text:"No recurring problem mentioned in the last 12 months. The single negative was a shipping delay the seller flagged to the buyer in advance."}] },
-  walter: { name:"Walter B.", country:"United States", lang:"English", since:2025, exchanges:57, pos:44, neu:3, neg:1,
-    often:"slow shipping", oftenKind:"care",
+  c2093: { handle:"Collector-2093", country:"United States", lang:"English", since:2025, exchanges:57, pos:44, neu:3, neg:1,
     cats:{described:[38,0],packaging:[29,0],shipping:[18,7],communication:[24,3],completed:[41,0]},
     trend:["p","p","u","p","p","p","u","p","p","p"],
     flags:[{kind:"t2",title:"Slow shipping mentioned often",text:"7 buyers mentioned shipping slower than agreed. Items arrive as described and well packed; they just take a while. Order ahead, not the week before a show."}] },
-  dana: { name:"Dana P.", country:"United States", lang:"English", since:2024, exchanges:71, pos:48, neu:2, neg:2,
-    often:"item not as described", oftenKind:"flag",
+  c8550: { handle:"Collector-8550", country:"United States", lang:"English", since:2024, exchanges:71, pos:48, neu:2, neg:2,
     cats:{described:[31,4],packaging:[22,1],shipping:[26,1],communication:[20,2],completed:[40,2]},
     trend:["p","p","p","n","p","u","p","n","u","p"],
     flags:[{kind:"t1",title:"Item not as described mentioned often",text:"4 buyers in 12 months said the item differed from its listing description, from 4 different people. Ask for close-up photos of the details that carry the value before agreeing to a deal."},
            {kind:"t1",title:"Deal not completed as agreed",text:"2 buyers reported an agreed deal that was not completed."}] },
-  sam: { name:"Sam T.", country:"Canada", lang:"English", since:2026, exchanges:3, pos:3, neu:0, neg:0,
-    often:"new member — building a record", oftenKind:"new",
+  c1376: { handle:"Collector-1376", country:"Canada", lang:"English", since:2026, exchanges:3, pos:3, neu:0, neg:0,
     cats:{described:[3,0],packaging:[2,0],shipping:[2,0],communication:[2,0],completed:[3,0]},
     trend:["p","p","p"],
     flags:[{kind:"t3",title:"New member",text:"3 exchanges so far, all rated positive. A small first deal is the usual way in with a new member."}] },
-  ruth: { name:"Ruth M.", country:"United States", lang:"English", since:2025, exchanges:44, pos:36, neu:2, neg:1,
-    often:"poor packing — arrived damaged", oftenKind:"care",
+  c4902: { handle:"Collector-4902", country:"United States", lang:"English", since:2025, exchanges:44, pos:36, neu:2, neg:1,
     cats:{described:[30,0],packaging:[14,5],shipping:[24,1],communication:[21,0],completed:[34,0]},
     trend:["p","p","u","p","p","n","p","p","u","p"],
     flags:[{kind:"t2",title:"Poor packing mentioned often",text:"5 buyers mentioned packing that let the item arrive damaged or at risk. Descriptions are accurate; the box is the problem. Worth asking for rigid, padded packing before paying — damage to a collectible is permanent."}] },
-  henry: { name:"Henry L.", country:"United States", lang:"English", since:2025, exchanges:34, pos:29, neu:0, neg:0,
-    often:"fast shipping, easy to deal with", oftenKind:"good",
+  c7268: { handle:"Collector-7268", country:"United States", lang:"English", since:2025, exchanges:34, pos:29, neu:0, neg:0,
     cats:{described:[25,0],packaging:[20,0],shipping:[21,0],communication:[18,0],completed:[28,0]},
     trend:["p","p","p","p","p","p","p","p","p","p"],
     flags:[{kind:"good",title:"No problems mentioned",text:"Every rated exchange in the last 12 months was positive."}] },
-  joan: { name:"Joan P.", country:"United States", lang:"English", since:2024, exchanges:52, pos:38, neu:3, neg:2,
-    often:"hard to reach during deal", oftenKind:"friction",
+  c3519: { handle:"Collector-3519", country:"United States", lang:"English", since:2024, exchanges:52, pos:38, neu:3, neg:2,
     cats:{described:[32,1],packaging:[25,0],shipping:[22,2],communication:[15,6],completed:[35,1]},
     catNotes:{communication:"Hard to reach during deal ×5 · no response to initial contact ×1."},
     trend:["p","u","p","p","n","p","u","p","p","p"],
-    flags:[{kind:"t3",title:"Hard to reach during deal, mentioned often",text:"5 buyers said Joan was hard to reach once a deal was underway — slow updates after agreement, questions answered days later. Deals that complete are described accurately; staying in touch during the deal is the slow part."}] },
-  priya: { name:"Priya S.", country:"India", lang:"हिन्दी", since:2025, exchanges:63, pos:52, neu:1, neg:0,
-    often:"exactly as described, quick replies", oftenKind:"good",
+    flags:[{kind:"t3",title:"Hard to reach during deal, mentioned often",text:"5 buyers said this member was hard to reach once a deal was underway — slow updates after agreement, questions answered days later. Deals that complete are described accurately; staying in touch during the deal is the slow part."}] },
+  c4821: { handle:"Collector-4821", country:"India", lang:"हिन्दी", since:2025, exchanges:63, pos:52, neu:1, neg:0,
     cats:{described:[44,0],packaging:[36,0],shipping:[30,2],communication:[40,0],completed:[48,0]},
     trend:["p","p","p","p","p","u","p","p","p","p"],
-    flags:[{kind:"good",title:"No problems mentioned",text:"Every rated exchange in the last 12 months was positive or neutral. Priya communicates in Hindi; contact messages are shown to each member in their own language."}] },
-  carlos: { name:"Carlos M.", country:"Mexico", lang:"Español", since:2024, exchanges:89, pos:66, neu:3, neg:2,
-    often:"well packed, fair prices", oftenKind:"good",
+    flags:[{kind:"good",title:"No problems mentioned",text:"Every rated exchange in the last 12 months was positive or neutral. This member communicates in Hindi; contact messages are shown to each member in their own language."}] },
+  c9044: { handle:"Collector-9044", country:"Mexico", lang:"Español", since:2024, exchanges:89, pos:66, neu:3, neg:2,
     cats:{described:[55,1],packaging:[50,0],shipping:[41,3],communication:[47,1],completed:[60,1]},
     trend:["p","p","u","p","p","n","p","p","p","p"],
-    flags:[{kind:"good",title:"No recurring problems",text:"Two negatives in 12 months, both about international shipping time. Carlos communicates in Spanish; contact messages are shown to each member in their own language."}] },
-  hans: { name:"Hans W.", country:"Germany", lang:"Deutsch", since:2024, exchanges:97, pos:74, neu:2, neg:1,
-    often:"precise descriptions, fast shipping", oftenKind:"good",
+    flags:[{kind:"good",title:"No recurring problems",text:"Two negatives in 12 months, both about international shipping time. This member communicates in Spanish; contact messages are shown to each member in their own language."}] },
+  c2681: { handle:"Collector-2681", country:"Germany", lang:"Deutsch", since:2024, exchanges:97, pos:74, neu:2, neg:1,
     cats:{described:[66,0],packaging:[58,0],shipping:[55,1],communication:[49,0],completed:[68,0]},
     trend:["p","p","p","p","p","p","u","p","p","p"],
-    flags:[{kind:"good",title:"No problems mentioned",text:"Descriptions are noted for precision. Hans communicates in German; contact messages are shown to each member in their own language."}] },
-  marie: { name:"Marie D.", country:"France", lang:"Français", since:2025, exchanges:41, pos:33, neu:2, neg:1,
-    often:"beautifully packed", oftenKind:"good",
+    flags:[{kind:"good",title:"No problems mentioned",text:"Descriptions are noted for precision. This member communicates in German; contact messages are shown to each member in their own language."}] },
+  c5730: { handle:"Collector-5730", country:"France", lang:"Français", since:2025, exchanges:41, pos:33, neu:2, neg:1,
     cats:{described:[28,1],packaging:[30,0],shipping:[22,2],communication:[25,1],completed:[30,0]},
     trend:["p","u","p","p","p","p","n","p","p","p"],
-    flags:[{kind:"good",title:"No recurring problems",text:"Packing is mentioned again and again. Marie communicates in French; contact messages are shown to each member in their own language."}] },
-  lucia: { name:"Lucia F.", country:"Italy", lang:"Italiano", since:2025, exchanges:38, pos:30, neu:1, neg:1,
-    often:"honest grading", oftenKind:"good",
+    flags:[{kind:"good",title:"No recurring problems",text:"Packing is mentioned again and again. This member communicates in French; contact messages are shown to each member in their own language."}] },
+  c8196: { handle:"Collector-8196", country:"Italy", lang:"Italiano", since:2025, exchanges:38, pos:30, neu:1, neg:1,
     cats:{described:[26,0],packaging:[21,1],shipping:[19,2],communication:[22,0],completed:[27,0]},
     trend:["p","p","p","u","p","p","p","n","p","p"],
-    flags:[{kind:"good",title:"No recurring problems",text:"Grading is described as conservative and honest. Lucia communicates in Italian; contact messages are shown to each member in their own language."}] },
-  rafael: { name:"Rafael C.", country:"Brazil", lang:"Português", since:2026, exchanges:12, pos:10, neu:1, neg:0,
-    often:"friendly, ships quickly", oftenKind:"good",
+    flags:[{kind:"good",title:"No recurring problems",text:"Grading is described as conservative and honest. This member communicates in Italian; contact messages are shown to each member in their own language."}] },
+  c1463: { handle:"Collector-1463", country:"Brazil", lang:"Português", since:2026, exchanges:12, pos:10, neu:1, neg:0,
     cats:{described:[9,0],packaging:[8,0],shipping:[9,0],communication:[10,0],completed:[10,0]},
     trend:["p","p","u","p","p","p","p","p","p","p"],
-    flags:[{kind:"t3",title:"Building a record",text:"12 exchanges so far, none negative. Rafael communicates in Portuguese; contact messages are shown to each member in their own language."}] },
-  wei: { name:"Wei L.", country:"China", lang:"中文", since:2024, exchanges:104, pos:81, neu:2, neg:2,
-    often:"exactly as described", oftenKind:"good",
+    flags:[{kind:"t3",title:"Building a record",text:"12 exchanges so far, none negative. This member communicates in Portuguese; contact messages are shown to each member in their own language."}] },
+  c6927: { handle:"Collector-6927", country:"China", lang:"中文", since:2024, exchanges:104, pos:81, neu:2, neg:2,
     cats:{described:[70,1],packaging:[62,0],shipping:[50,4],communication:[58,1],completed:[74,1]},
     trend:["p","p","p","n","p","p","p","u","p","p"],
-    flags:[{kind:"good",title:"No recurring problems",text:"A long record with descriptions buyers trust. Wei communicates in Chinese; contact messages are shown to each member in their own language."}] },
-  sofia: { name:"Sofia G.", country:"Spain", lang:"Español", since:2025, exchanges:47, pos:37, neu:2, neg:1,
-    often:"careful packing, clear photos", oftenKind:"good",
+    flags:[{kind:"good",title:"No recurring problems",text:"A long record with descriptions buyers trust. This member communicates in Chinese; contact messages are shown to each member in their own language."}] },
+  c3058: { handle:"Collector-3058", country:"Spain", lang:"Español", since:2025, exchanges:47, pos:37, neu:2, neg:1,
     cats:{described:[31,0],packaging:[29,0],shipping:[24,2],communication:[27,1],completed:[33,0]},
     trend:["p","p","u","p","p","p","p","p","n","p"],
-    flags:[{kind:"good",title:"No recurring problems",text:"Clear photos and careful packing come up often. Sofia communicates in Spanish; contact messages are shown to each member in their own language."}] }
+    flags:[{kind:"good",title:"No recurring problems",text:"Clear photos and careful packing come up often. This member communicates in Spanish; contact messages are shown to each member in their own language."}] }
 };
 
 var ITEMS = [
-  { id:"morgan93", cat:"Coins", seller:"elena", intent:"Sale", asking:14500, est:[11000,16000], posted:1,
+  { id:"morgan93", cat:"Coins", seller:"c6147", intent:"Sale", asking:14500, posted:1,
     title:"1893-S Morgan Dollar — key date",
     facts:["90% silver","Key date","San Francisco mint","Sample listing"],
     catalog:{Denomination:"One dollar",Composition:"90% silver, 10% copper",Weight:"26.73 g",Diameter:"38.1 mm",Mint:"San Francisco (S)"},
     ownerAs:"Owner's listing.", condition:"About uncirculated (sample)",
     location:"New England", visual:"coin", glyph:"$1", year:"1893", sub:"MORGAN · S", tone:["#d6dae0","#848d99","#2c343c"] },
-  { id:"rolex", cat:"Watches", seller:"henry", intent:"Sale", asking:12800, est:[10500,14000], posted:1,
+  { id:"rolex", cat:"Watches", seller:"c7268", intent:"Sale", asking:12800, posted:1,
     title:"Rolex Submariner Date, 41 mm",
     facts:["Automatic","41 mm","Box and papers","Sample listing"],
     catalog:{Brand:"Rolex",Type:"Dive watch, automatic",Case:"41 mm stainless",Included:"Box and papers (sample)"},
     ownerAs:"Owner's listing.", condition:"Excellent (sample)",
     location:"Southeast", visual:"watch", glyph:"R", year:"ROLEX", sub:"SUBMARINER DATE", tone:["#2c4a3e","#12241c","#e9f2ec"] },
-  { id:"t206", cat:"Cards", seller:"elena", intent:"Sale or trade", asking:25000, est:[18000,32000], posted:2,
+  { id:"t206", cat:"Cards", seller:"c6147", intent:"Sale or trade", asking:25000, posted:2,
     title:"T206-style tobacco card, Honus Wagner pose",
     facts:["Tobacco card era","Sample listing","Ungraded"],
     catalog:{Set:"T206-style tobacco card",Player:"Honus Wagner pose",Grading:"Ungraded — sample"},
     ownerAs:"Sample listing in the style of the famous T206 card.", condition:"Good for the era (sample)",
     location:"New England", visual:"card", glyph:"HW", year:"T206", sub:"TOBACCO CARD · SAMPLE", tone:["#8a5a33","#402a14","#f7ecd8"] },
-  { id:"jenny", cat:"Stamps", seller:"joan", intent:"Sale", asking:795000, est:[600000,1000000], posted:3,
+  { id:"jenny", cat:"Stamps", seller:"c3519", intent:"Sale", asking:795000, posted:3,
     title:"1918 Inverted Jenny 24¢ airmail stamp — sample",
     facts:["24¢ airmail","Inverted center","Sample listing"],
     catalog:{Country:"United States",Issue:"1918 24¢ airmail, inverted center",Format:"Single, sample listing"},
     ownerAs:"Sample listing of the famous inverted-center airmail stamp.", condition:"Mint, hinged (sample)",
     location:"Great Lakes", visual:"stamp", glyph:"24¢", year:"1918", sub:"U.S. AIR MAIL", tone:["#a33b3b","#4d1717","#f6e8e2"] },
-  { id:"morgan", cat:"Coins", seller:"elena", intent:"Sale", asking:82, est:[60,90], posted:2,
+  { id:"morgan", cat:"Coins", seller:"c6147", intent:"Sale", asking:82, posted:2,
     title:"1881-S Morgan Dollar",
     facts:["90% silver","26.73 g","38.1 mm","San Francisco mint"],
     catalog:{Denomination:"One dollar",Composition:"90% silver, 10% copper",Weight:"26.73 g",Diameter:"38.1 mm",Mint:"San Francisco (S)"},
     ownerAs:"Owner's listing.", condition:"Extremely fine",
     location:"New England", visual:"coin", glyph:"$1", year:"1881", sub:"MORGAN · S", tone:["#c8ccd2","#7d8590","#2c343c"] },
-  { id:"lincoln", cat:"Coins", seller:"dana", intent:"Sale or trade", asking:640, est:[18,30], posted:5,
+  { id:"lincoln", cat:"Coins", seller:"c8550", intent:"Sale or trade", asking:640, posted:5,
     title:"1909 V.D.B. Lincoln Cent — mint mark unclear",
     facts:["Bronze","3.11 g","19 mm","V.D.B. reverse"],
     catalog:{Denomination:"One cent",Composition:"Bronze",Weight:"3.11 g",Diameter:"19 mm",Mint:"Unclear from photo"},
     ownerAs:"Owner identifies this as 1909-S V.D.B. (San Francisco); the mint mark is not readable in the photo.",
     disagree:true, condition:"Very fine",
     location:"Mid-Atlantic", visual:"coin", glyph:"1¢", year:"1909", sub:"V · D · B", tone:["#d29a6b","#9c5a2e","#3a2413"] },
-  { id:"rupee", cat:"Coins", seller:"priya", intent:"Sale", asking:24, est:[15,30], posted:2,
+  { id:"rupee", cat:"Coins", seller:"c4821", intent:"Sale", asking:24, posted:2,
     title:"1947 India One Rupee",
     facts:["Nickel","1947 issue","Listed in India"],
     catalog:{Denomination:"One rupee",Country:"India",Year:"1947",Composition:"Nickel"},
     ownerAs:"Owner's listing.", condition:"Very fine",
     location:"Delhi region", visual:"coin", glyph:"₹1", year:"1947", sub:"INDIA · ONE RUPEE", tone:["#c9c2b4","#857c68","#33302a"] },
-  { id:"peso", cat:"Coins", seller:"carlos", intent:"Sale or trade", asking:210, est:[160,240], posted:4,
+  { id:"peso", cat:"Coins", seller:"c9044", intent:"Sale or trade", asking:210, posted:4,
     title:"1910 Mexico Peso “Caballito”",
     facts:["Silver","1910 issue","Listed in Mexico"],
     catalog:{Denomination:"One peso",Country:"Mexico",Year:"1910",Composition:"Silver"},
     ownerAs:"Owner's listing.", condition:"Extremely fine",
     location:"Mexico City", visual:"coin", glyph:"$1", year:"1910", sub:"MÉXICO · UN PESO", tone:["#cfd4d8","#7e8891","#2b333a"] },
-  { id:"mercury", cat:"Coins", seller:"sofia", intent:"Sale", asking:950, est:[750,1100], posted:6,
+  { id:"mercury", cat:"Coins", seller:"c3058", intent:"Sale", asking:950, posted:6,
     title:"1916-D Mercury Dime — key date",
     facts:["90% silver","Key date","Denver mint"],
     catalog:{Denomination:"Ten cents",Composition:"90% silver",Year:"1916",Mint:"Denver (D)"},
     ownerAs:"Owner's listing.", condition:"Very good",
     location:"Madrid", visual:"coin", glyph:"10¢", year:"1916", sub:"MERCURY · D", tone:["#c2c9cf","#767f88","#2a3138"] },
-  { id:"fatman", cat:"Coins", seller:"wei", intent:"Sale", asking:180, est:[140,220], posted:3,
+  { id:"fatman", cat:"Coins", seller:"c6927", intent:"Sale", asking:180, posted:3,
     title:"1914 China Yuan Shih-kai Dollar",
     facts:["Silver dollar","1914 issue","Listed in China"],
     catalog:{Denomination:"One yuan / dollar",Country:"China",Year:"1914",Composition:"Silver"},
     ownerAs:"Owner's listing.", condition:"Extremely fine",
     location:"Shanghai", visual:"coin", glyph:"壹圓", year:"1914", sub:"CHINA · ONE DOLLAR", tone:["#ccd0d4","#7d848c","#2c3136"] },
-  { id:"seiko", cat:"Watches", seller:"walter", intent:"Sale or trade", asking:240, est:[180,260], posted:3,
+  { id:"seiko", cat:"Watches", seller:"c2093", intent:"Sale or trade", asking:240, posted:3,
     title:"Seiko 5 Automatic, 21-jewel",
     facts:["Automatic","21 jewels","Stainless case","Day-date"],
     catalog:{Brand:"Seiko",Type:"Automatic wristwatch",Movement:"21-jewel automatic",Case:"Stainless steel",Dial:"Day-date"},
     ownerAs:"Serviced and running well.", condition:"Good, running",
     location:"Midwest", visual:"watch", glyph:"5", year:"SEIKO", sub:"AUTOMATIC · 21 JEWELS", tone:["#3d5a73","#16283a","#dfe9f2"] },
-  { id:"hamilton", cat:"Watches", seller:"henry", intent:"Sale", asking:410, est:[360,450], posted:1,
+  { id:"hamilton", cat:"Watches", seller:"c7268", intent:"Sale", asking:410, posted:1,
     title:"Hamilton Khaki Field Mechanical 38 mm",
     facts:["Manual wind","38 mm","Sapphire crystal","Box and papers"],
     catalog:{Brand:"Hamilton",Type:"Field watch, manual wind",Case:"38 mm stainless",Crystal:"Sapphire",Included:"Box and papers"},
     ownerAs:"Owner's listing.", condition:"Like new",
     location:"Southeast", visual:"watch", glyph:"H", year:"HAMILTON", sub:"KHAKI FIELD · 38 MM", tone:["#4a5548","#1e2a20","#eef2e6"] },
-  { id:"speedmaster", cat:"Watches", seller:"hans", intent:"Sale", asking:5200, est:[4500,5800], posted:2,
+  { id:"speedmaster", cat:"Watches", seller:"c2681", intent:"Sale", asking:5200, posted:2,
     title:"Omega Speedmaster Professional Moonwatch",
     facts:["Manual wind chronograph","42 mm","Listed in Germany"],
     catalog:{Brand:"Omega",Type:"Chronograph, manual wind",Case:"42 mm stainless"},
     ownerAs:"Owner's listing.", condition:"Excellent",
     location:"Munich", visual:"watch", glyph:"Ω", year:"OMEGA", sub:"SPEEDMASTER", tone:["#3a3f45","#15181c","#eceff2"] },
-  { id:"cartier", cat:"Watches", seller:"marie", intent:"Sale or trade", asking:3400, est:[2900,3800], posted:5,
+  { id:"cartier", cat:"Watches", seller:"c5730", intent:"Sale or trade", asking:3400, posted:5,
     title:"Cartier Tank, quartz",
     facts:["Quartz","Tank case","Listed in France"],
     catalog:{Brand:"Cartier",Type:"Tank, quartz",Case:"Stainless steel"},
     ownerAs:"Owner's listing.", condition:"Very good",
     location:"Lyon", visual:"watch", glyph:"C", year:"CARTIER", sub:"TANK", tone:["#e4ddcf","#8a7f68","#3a342a"] },
-  { id:"elgin", cat:"Watches", seller:"joan", intent:"Trade", asking:null, est:[150,230], posted:11,
+  { id:"elgin", cat:"Watches", seller:"c3519", intent:"Trade", asking:null, posted:11,
     title:"Elgin pocket watch, circa 1912",
     facts:["Pocket watch","Open face","Gold-filled case"],
     catalog:{Brand:"Elgin",Type:"Pocket watch, open face",Era:"Circa 1912",Case:"Gold-filled",Movement:"Serial not photographed"},
     ownerAs:"A family piece, running but not serviced.", condition:"Running, unserviced",
     location:"Great Lakes", visual:"watch", glyph:"E", year:"ELGIN", sub:"POCKET WATCH · c.1912", tone:["#8a6d3b","#3d2f16","#faf3df"] },
-  { id:"pennyblack", cat:"Stamps", seller:"ruth", intent:"Sale", asking:175, est:[120,200], posted:6,
+  { id:"pennyblack", cat:"Stamps", seller:"c4902", intent:"Sale", asking:175, posted:6,
     title:"Great Britain 1840 Penny Black",
     facts:["Imperforate","Used","Red Maltese cross cancel"],
     catalog:{Country:"Great Britain",Issue:"1840 Penny Black",Format:"Imperforate, used",Cancel:"Red Maltese cross",Plate:"Not determined"},
     ownerAs:"Owner identifies this as plate 6.", condition:"Used, three margins",
     location:"Pacific Northwest", visual:"stamp", glyph:"1d", year:"1840", sub:"POSTAGE · ONE PENNY", tone:["#3a3f45","#14171b","#e8e4da"] },
-  { id:"presidential", cat:"Stamps", seller:"sam", intent:"Sale", asking:38, est:[25,40], posted:4,
+  { id:"presidential", cat:"Stamps", seller:"c1376", intent:"Sale", asking:38, posted:4,
     title:"U.S. 1938 Presidential Series, partial set",
     facts:["Mint","Never hinged","1938 issue"],
     catalog:{Country:"United States",Issue:"1938 Presidential series",Format:"Partial set, mint",Gum:"Never hinged"},
     ownerAs:"18 of 32 values present.", condition:"Mint never hinged",
     location:"Mountain West", visual:"stamp", glyph:"US", year:"1938", sub:"PRESIDENTIAL SERIES", tone:["#5b4a7a","#2a2140","#efeafd"] },
-  { id:"gandhi", cat:"Stamps", seller:"priya", intent:"Sale", asking:320, est:[250,380], posted:7,
+  { id:"gandhi", cat:"Stamps", seller:"c4821", intent:"Sale", asking:320, posted:7,
     title:"1948 India Gandhi 10-Rupee Stamp",
     facts:["1948 issue","High value","Listed in India"],
     catalog:{Country:"India",Issue:"1948 Gandhi memorial",Denomination:"10 rupees"},
     ownerAs:"Owner's listing.", condition:"Mint, lightly hinged",
     location:"Mumbai", visual:"stamp", glyph:"₹10", year:"1948", sub:"INDIA · GANDHI", tone:["#7a5a3b","#38260f","#f5ead6"] },
-  { id:"twodollar", cat:"Paper Money", seller:"elena", intent:"Sale", asking:48, est:[35,55], posted:7,
+  { id:"twodollar", cat:"Paper Money", seller:"c6147", intent:"Sale", asking:48, posted:7,
     title:"1928 $2 United States Note, red seal",
     facts:["Red seal","United States Note","Small size"],
     catalog:{Denomination:"Two dollars",Type:"United States Note",Series:"1928",Seal:"Red",Size:"Small size"},
     ownerAs:"Owner's listing.", condition:"Very fine",
     location:"New England", visual:"note", glyph:"2", year:"1928", sub:"UNITED STATES NOTE", tone:["#7a8b6f","#33402c","#f2f0e2"] },
-  { id:"silvercert", cat:"Paper Money", seller:"joan", intent:"Sale or trade", asking:65, est:[45,70], posted:9,
+  { id:"silvercert", cat:"Paper Money", seller:"c3519", intent:"Sale or trade", asking:65, posted:9,
     title:"1934 $10 Silver Certificate, blue seal",
     facts:["Blue seal","Silver Certificate","1934 series"],
     catalog:{Denomination:"Ten dollars",Type:"Silver Certificate",Series:"1934",Seal:"Blue",Size:"Small size"},
     ownerAs:"Owner records this as a star-note replacement.", condition:"Fine",
     location:"Great Lakes", visual:"note", glyph:"10", year:"1934", sub:"SILVER CERTIFICATE", tone:["#6f8296","#2c3e50","#eef3f8"] },
-  { id:"fivehundred", cat:"Paper Money", seller:"walter", intent:"Sale", asking:1400, est:[1100,1600], posted:8,
+  { id:"fivehundred", cat:"Paper Money", seller:"c2093", intent:"Sale", asking:1400, posted:8,
     title:"1934 $500 Federal Reserve Note",
     facts:["High denomination","1934 series","Sample listing"],
     catalog:{Denomination:"Five hundred dollars",Type:"Federal Reserve Note",Series:"1934",Size:"Small size"},
     ownerAs:"Owner's listing.", condition:"Very fine",
     location:"Midwest", visual:"note", glyph:"500", year:"1934", sub:"FEDERAL RESERVE NOTE", tone:["#6f7d6a","#2e382c","#f0f2e6"] },
-  { id:"cruzeiros", cat:"Paper Money", seller:"rafael", intent:"Sale or trade", asking:45, est:[30,55], posted:4,
+  { id:"cruzeiros", cat:"Paper Money", seller:"c1463", intent:"Sale or trade", asking:45, posted:4,
     title:"1943 Brazil 100 Cruzeiros Note",
     facts:["1943 issue","Listed in Brazil"],
     catalog:{Denomination:"100 cruzeiros",Country:"Brazil",Year:"1943"},
     ownerAs:"Owner's listing.", condition:"Fine",
     location:"São Paulo", visual:"note", glyph:"100", year:"1943", sub:"BRASIL · CEM CRUZEIROS", tone:["#5f7d8a","#26383f","#eaf2f4"] },
-  { id:"henderson", cat:"Cards", seller:"ruth", intent:"Sale", asking:120, est:[85,140], posted:2,
+  { id:"henderson", cat:"Cards", seller:"c4902", intent:"Sale", asking:120, posted:2,
     title:"1980 Topps Rickey Henderson rookie card",
     facts:["1980 Topps","Rookie card","Ungraded"],
     catalog:{Set:"1980 Topps baseball",Player:"Rickey Henderson",Card:"Rookie card",Grading:"Ungraded — raw"},
-    ownerAs:"Condition is the owner's estimate.", condition:"Near mint (owner estimate)",
+    ownerAs:"Condition is the owner's assessment.", condition:"Near mint (owner assessment)",
     location:"Pacific Northwest", visual:"card", glyph:"RH", year:"1980", sub:"TOPPS · ROOKIE", tone:["#2e6b4f","#123527","#f5eeda"] },
-  { id:"mantle", cat:"Cards", seller:"sam", intent:"Sale", asking:18000, est:[13000,22000], posted:9,
+  { id:"mantle", cat:"Cards", seller:"c1376", intent:"Sale", asking:18000, posted:9,
     title:"1952 Topps-style Mickey Mantle card",
     facts:["1952 Topps style","Sample listing","Ungraded"],
     catalog:{Set:"1952 Topps-style baseball",Player:"Mickey Mantle pose",Grading:"Ungraded — sample"},
@@ -597,7 +580,7 @@ var ITEMS = [
 
 /* Sample details shown with each listing. */
 var EXTRAS = {
-  morgan93:[["Condition notes",1,"About uncirculated by the owner's estimate. Not for sale — sample item only."],["Provenance",0,""]],
+  morgan93:[["Condition notes",1,"About uncirculated by the owner's assessment. Not for sale — sample item only."],["Provenance",0,""]],
   rolex:[["Condition notes",1,"Excellent, light wear only. Not for sale — sample item only."],["Accessories",1,"Box and papers included (sample)."],["Service history",0,""]],
   t206:[["Condition notes",1,"Good for the tobacco-card era. Not for sale — sample item only."],["Provenance",0,""]],
   jenny:[["Condition notes",1,"Mint, hinged. Not for sale — sample item only."],["Certificate",0,""]],
@@ -628,9 +611,9 @@ var EXTRAS = {
               ["Owner correction",0,""],["Provenance",0,""]],
   fivehundred:[["Condition notes",1,"Very fine, one light center fold. Not for sale — sample item only."],["Provenance",0,""]],
   cruzeiros:[["Condition notes",1,"Fine, bright colors, no tears."],["Owner notes",0,""]],
-  henderson:[["Condition notes",1,"Near mint by the owner's estimate. Corners sharp; centering off left-right. Ungraded."],
+  henderson:[["Condition notes",1,"Near mint by the owner's assessment. Corners sharp; centering off left-right. Ungraded."],
              ["Provenance",0,""],["Purchase receipt",0,""]],
-  mantle:[["Condition notes",1,"Very good by the owner's estimate. Not for sale — sample item only."],["Provenance",0,""]]
+  mantle:[["Condition notes",1,"Very good by the owner's assessment. Not for sale — sample item only."],["Provenance",0,""]]
 };
 function extrasOf(it){ return EXTRAS[it.id]||[]; }
 function includedExtras(it){ return extrasOf(it).filter(function(x){return x[1]}); }
@@ -653,7 +636,7 @@ en:{banner:"TEST SITE — Not for sale — sample items only",
  adCta:"Get the apps at JosspaTech.com ↗", adNote:"List your items here using our apps.",
  navList:"List your items", navGallery:"Sample gallery",
  kicker:"Coming soon for collectors", listTitle:"List your items here using our apps",
- listSub:"Members of <strong>Curator’s Vault</strong> and <strong>Handy Horology Helper</strong> will display their items here for sale and trade — coins, watches, stamps, paper money, and cards, each with the seller’s rating record for everyone to see. These are <strong>sample items only — not for sale</strong> — while the gallery gets rolling.",
+ listSub:"Members of <strong>Curator’s Vault</strong> and <strong>Handy Horology Helper</strong> will display their items here for sale and trade — coins, watches, stamps, paper money, and cards, each with the seller’s rating record for everyone to see and the seller’s name hidden. These are <strong>sample items only — not for sale</strong> — while the gallery gets rolling.",
  step1t:"Catalog it in the app", step1:"Identify your item and keep it in your own collection museum.",
  step2t:"Display it here", step2:"Put the pieces you want to sell or trade in front of collectors everywhere.",
  step3t:"Deal member to member", step3:"Interested members reach you through the app, ratings attached, in your own language.",
@@ -664,13 +647,13 @@ en:{banner:"TEST SITE — Not for sale — sample items only",
  sortLabel:"Sort by", sortStanding:"Seller standing", sortRecent:"Recently posted",
  sortAsc:"Asking price, low to high", sortDesc:"Asking price, high to low",
  cat_All:"All", cat_Coins:"Coins", cat_Watches:"Watches", cat_Stamps:"Stamps", cat_PaperMoney:"Paper Money", cat_Cards:"Cards",
- ownerAsks:"Sample asking price", tradeOnly:"Trade only", estimated:"Estimated", estRange:"estimated range",
+ ownerAsks:"Sample asking price", tradeOnly:"Trade only",
  sampleOnly:"Not for sale — sample item only",
  posted:"Posted {n} {unit} ago", day:"day", days:"days",
  listedIn:"Listed in", speaks:"communicates in",
- often:"Often mentioned", tap:"Tap for reputation breakdown ›", view:"View item",
+ tap:"Tap for seller reputation breakdown ›", sellerRating:"Seller rating", nameHidden:"name hidden", ratingNote:"Ratings reflect past exchanges with this seller — not a guarantee that an item is genuine.", view:"View item",
  newMember:"New member", exchanges:"exchanges", memberSince:"member since", positive:"{p}% positive",
- rated:"Rated {s} out of 5 stars", noStars:"No star rating yet — new member",
+ rated:"Seller rating: {s} out of 5 stars", noStars:"No seller star rating yet — new member",
  results:"{n} sample postings", resultsOne:"1 sample posting", resultsIn:" in {cat}",
  sortedBy:" · sorted by seller standing", allSample:" · all sample data",
  noMatch:"No sample postings match.", noMatchSub:"Try a different search or category.",
@@ -678,9 +661,8 @@ en:{banner:"TEST SITE — Not for sale — sample items only",
  homeP:"Identify and catalog coins, watches, stamps, paper money, and cards in <strong>Curator’s Vault</strong> or <strong>Handy Horology Helper</strong>, then display them here for sale and trade.",
  homeCta:"Visit JosspaTech.com ↗",
  footHome:"JosspaTech.com — collector apps ↗", footApps:"To learn about our apps, click here",
- footSample:"<strong>Test site — sample listings.</strong> All sellers, listings, prices, estimates, and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.",
+ footSample:"<strong>Test site — sample listings.</strong> All sellers, listings, prices and feedback are sample data, nothing shown is for sale, and item images are drawn placeholders, not photographs.",
  about:"About this item", ownerDetails:"Details from the owner", sampleImg:"Sample placeholder image.",
- estDisclaimer:"Estimated range only — not a guarantee of value.",
  getApp:"Get {app} to interact",
  contactSample:"<strong>Sample only.</strong> Contact isn’t available in this preview — members contact each other in the JosspaTech app.",
  listedBy:"Listed by a Curator’s Vault or Handy Horology Helper member. Identify and catalog your own collection at ",
@@ -691,8 +673,8 @@ en:{banner:"TEST SITE — Not for sale — sample items only",
  histMember:"Member since", histExchanges:"Exchanges, all time",
  histRated:"Rated exchanges, last 12 months", histPostings:"Sample postings on this board",
  startMuseum:"Start your own collection museum at ",
- closeItem:"Close item details", closeSeller:"Close reputation breakdown",
- breakdownFor:"Reputation breakdown for {name}",
+ closeItem:"Close item details", closeSeller:"Close seller reputation breakdown",
+ breakdownFor:"Seller reputation breakdown for {handle}",
  cat_described:"Item as described", cat_packaging:"Packaging", cat_shipping:"Shipping speed",
  cat_communication:"Communication", cat_completed:"Completed as agreed",
  countries:{"United States":"United States","Canada":"Canada","India":"India","Mexico":"Mexico","Germany":"Germany","France":"France","Italy":"Italy","Brazil":"Brazil","China":"China","Spain":"Spain"}},
@@ -706,7 +688,7 @@ es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra
  adCta:"Consiga las aplicaciones en JosspaTech.com ↗", adNote:"Publique sus artículos aquí con nuestras aplicaciones.",
  navList:"Publique sus artículos", navGallery:"Galería de muestra",
  kicker:"Próximamente para coleccionistas", listTitle:"Publique sus artículos aquí con nuestras aplicaciones",
- listSub:"Los miembros de <strong>Curator’s Vault</strong> y <strong>Handy Horology Helper</strong> mostrarán aquí sus artículos para venta e intercambio: monedas, relojes, sellos, billetes y tarjetas, cada uno con el historial de calificaciones del vendedor a la vista de todos. Estos son <strong>solo artículos de muestra, no están en venta</strong>, mientras la galería se pone en marcha.",
+ listSub:"Los miembros de <strong>Curator’s Vault</strong> y <strong>Handy Horology Helper</strong> mostrarán aquí sus artículos para venta e intercambio: monedas, relojes, sellos, billetes y tarjetas, cada uno con el historial de calificaciones del vendedor a la vista de todos y el nombre del vendedor oculto. Estos son <strong>solo artículos de muestra, no están en venta</strong>, mientras la galería se pone en marcha.",
  step1t:"Catalogue en la aplicación", step1:"Identifique su artículo y guárdelo en su propio museo de colección.",
  step2t:"Muéstrelo aquí", step2:"Ponga las piezas que quiere vender o intercambiar ante coleccionistas de todas partes.",
  step3t:"Trate de miembro a miembro", step3:"Los miembros interesados le contactan por la aplicación, con calificaciones, en su propio idioma.",
@@ -717,13 +699,13 @@ es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra
  sortLabel:"Ordenar por", sortStanding:"Reputación del vendedor", sortRecent:"Publicados recientemente",
  sortAsc:"Precio, de menor a mayor", sortDesc:"Precio, de mayor a menor",
  cat_All:"Todo", cat_Coins:"Monedas", cat_Watches:"Relojes", cat_Stamps:"Sellos", cat_PaperMoney:"Billetes", cat_Cards:"Tarjetas",
- ownerAsks:"Precio de muestra", tradeOnly:"Solo intercambio", estimated:"Estimado", estRange:"rango estimado",
+ ownerAsks:"Precio de muestra", tradeOnly:"Solo intercambio",
  sampleOnly:"No está en venta — solo artículo de muestra",
  posted:"Publicado hace {n} {unit}", day:"día", days:"días",
  listedIn:"Publicado en", speaks:"se comunica en",
- often:"Mencionado a menudo", tap:"Toque para ver la reputación ›", view:"Ver artículo",
+ tap:"Toque para ver la reputación del vendedor ›", sellerRating:"Calificación del vendedor", nameHidden:"nombre oculto", ratingNote:"Las calificaciones reflejan intercambios anteriores con este vendedor, no garantizan que un artículo sea auténtico.", view:"Ver artículo",
  newMember:"Miembro nuevo", exchanges:"intercambios", memberSince:"miembro desde", positive:"{p}% positivo",
- rated:"Calificado con {s} de 5 estrellas", noStars:"Aún sin estrellas: miembro nuevo",
+ rated:"Calificación del vendedor: {s} de 5 estrellas", noStars:"Aún sin calificación del vendedor: miembro nuevo",
  results:"{n} publicaciones de muestra", resultsOne:"1 publicación de muestra", resultsIn:" en {cat}",
  sortedBy:" · ordenado por reputación del vendedor", allSample:" · todos datos de muestra",
  noMatch:"Ninguna publicación de muestra coincide.", noMatchSub:"Pruebe otra búsqueda o categoría.",
@@ -731,9 +713,8 @@ es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra
  homeP:"Identifique y catalogue monedas, relojes, sellos, billetes y tarjetas en <strong>Curator’s Vault</strong> o <strong>Handy Horology Helper</strong>, y muéstrelos aquí para venta e intercambio.",
  homeCta:"Visite JosspaTech.com ↗",
  footHome:"JosspaTech.com — aplicaciones para coleccionistas ↗", footApps:"Para conocer nuestras aplicaciones, haga clic aquí",
- footSample:"<strong>Sitio de prueba: publicaciones de muestra.</strong> Todos los vendedores, publicaciones, precios, estimaciones y opiniones son datos de muestra, nada de lo mostrado está en venta, y las imágenes son dibujos, no fotografías.",
+ footSample:"<strong>Sitio de prueba: publicaciones de muestra.</strong> Todos los vendedores, publicaciones, precios y opiniones son datos de muestra, nada de lo mostrado está en venta, y las imágenes son dibujos, no fotografías.",
  about:"Sobre este artículo", ownerDetails:"Detalles del propietario", sampleImg:"Imagen de muestra.",
- estDisclaimer:"Solo un rango estimado: no es garantía de valor.",
  getApp:"Consiga {app} para interactuar",
  contactSample:"<strong>Solo muestra.</strong> El contacto no está disponible en esta vista previa: los miembros se contactan en la aplicación de JosspaTech.",
  listedBy:"Publicado por un miembro de Curator’s Vault o Handy Horology Helper. Identifique y catalogue su colección en ",
@@ -744,8 +725,8 @@ es:{banner:"SITIO DE PRUEBA — No está en venta — solo artículos de muestra
  histMember:"Miembro desde", histExchanges:"Intercambios, total",
  histRated:"Intercambios calificados, últimos 12 meses", histPostings:"Publicaciones de muestra aquí",
  startMuseum:"Cree su propio museo de colección en ",
- closeItem:"Cerrar detalles", closeSeller:"Cerrar reputación",
- breakdownFor:"Reputación de {name}",
+ closeItem:"Cerrar detalles", closeSeller:"Cerrar reputación del vendedor",
+ breakdownFor:"Reputación del vendedor {handle}",
  cat_described:"Artículo como se describió", cat_packaging:"Embalaje", cat_shipping:"Velocidad de envío",
  cat_communication:"Comunicación", cat_completed:"Completado como se acordó",
  countries:{"United States":"Estados Unidos","Canada":"Canadá","India":"India","Mexico":"México","Germany":"Alemania","France":"Francia","Italy":"Italia","Brazil":"Brasil","China":"China","Spain":"España"}},
@@ -759,7 +740,7 @@ hi:{banner:"परीक्षण साइट — बिक्री के ल
  adCta:"JosspaTech.com पर ऐप पाएँ ↗", adNote:"हमारे ऐप से अपनी वस्तुएँ यहाँ सूचीबद्ध करें।",
  navList:"अपनी वस्तुएँ सूचीबद्ध करें", navGallery:"नमूना गैलरी",
  kicker:"संग्रहकर्ताओं के लिए जल्द आ रहा है", listTitle:"हमारे ऐप से अपनी वस्तुएँ यहाँ सूचीबद्ध करें",
- listSub:"<strong>Curator’s Vault</strong> और <strong>Handy Horology Helper</strong> के सदस्य अपनी वस्तुएँ यहाँ बिक्री और अदला-बदली के लिए दिखाएँगे — सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड, हर एक के साथ विक्रेता का रेटिंग रिकॉर्ड सबके सामने। ये <strong>केवल नमूना वस्तुएँ हैं — बिक्री के लिए नहीं</strong> — जबकि गैलरी शुरू हो रही है।",
+ listSub:"<strong>Curator’s Vault</strong> और <strong>Handy Horology Helper</strong> के सदस्य अपनी वस्तुएँ यहाँ बिक्री और अदला-बदली के लिए दिखाएँगे — सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड, हर एक के साथ विक्रेता का रेटिंग रिकॉर्ड सबके सामने और विक्रेता का नाम छिपा हुआ। ये <strong>केवल नमूना वस्तुएँ हैं — बिक्री के लिए नहीं</strong> — जबकि गैलरी शुरू हो रही है।",
  step1t:"ऐप में सूचीबद्ध करें", step1:"अपनी वस्तु पहचानें और अपने संग्रह संग्रहालय में रखें।",
  step2t:"यहाँ दिखाएँ", step2:"जो वस्तुएँ बेचना या बदलना चाहते हैं, उन्हें हर जगह के संग्रहकर्ताओं के सामने रखें।",
  step3t:"सदस्य से सदस्य तक सौदा", step3:"रुचि रखने वाले सदस्य ऐप के ज़रिए, रेटिंग के साथ, आपकी अपनी भाषा में संपर्क करते हैं।",
@@ -770,13 +751,13 @@ hi:{banner:"परीक्षण साइट — बिक्री के ल
  sortLabel:"क्रमबद्ध करें", sortStanding:"विक्रेता की स्थिति", sortRecent:"हाल में पोस्ट किया गया",
  sortAsc:"माँगा गया मूल्य, कम से अधिक", sortDesc:"माँगा गया मूल्य, अधिक से कम",
  cat_All:"सभी", cat_Coins:"सिक्के", cat_Watches:"घड़ियाँ", cat_Stamps:"टिकट", cat_PaperMoney:"काग़ज़ी मुद्रा", cat_Cards:"कार्ड",
- ownerAsks:"नमूना माँगा मूल्य", tradeOnly:"केवल अदला-बदली", estimated:"अनुमानित", estRange:"अनुमानित सीमा",
+ ownerAsks:"नमूना माँगा मूल्य", tradeOnly:"केवल अदला-बदली",
  sampleOnly:"बिक्री के लिए नहीं — केवल नमूना वस्तु",
  posted:"{n} {unit} पहले पोस्ट किया गया", day:"दिन", days:"दिन",
  listedIn:"सूचीबद्ध स्थान", speaks:"भाषा",
- often:"अक्सर उल्लेख", tap:"प्रतिष्ठा विवरण के लिए टैप करें ›", view:"वस्तु देखें",
+ tap:"विक्रेता प्रतिष्ठा विवरण के लिए टैप करें ›", sellerRating:"विक्रेता रेटिंग", nameHidden:"नाम छिपा है", ratingNote:"रेटिंग इस विक्रेता के साथ पिछले लेन-देन को दर्शाती है — यह वस्तु के असली होने की गारंटी नहीं है।", view:"वस्तु देखें",
  newMember:"नया सदस्य", exchanges:"लेन-देन", memberSince:"सदस्य वर्ष", positive:"{p}% सकारात्मक",
- rated:"5 में से {s} स्टार", noStars:"अभी स्टार रेटिंग नहीं — नया सदस्य",
+ rated:"विक्रेता रेटिंग: 5 में से {s} स्टार", noStars:"अभी विक्रेता स्टार रेटिंग नहीं — नया सदस्य",
  results:"{n} नमूना पोस्टिंग", resultsOne:"1 नमूना पोस्टिंग", resultsIn:" — {cat} में",
  sortedBy:" · विक्रेता की स्थिति के अनुसार", allSample:" · सभी नमूना डेटा",
  noMatch:"कोई नमूना पोस्टिंग मेल नहीं खाती।", noMatchSub:"दूसरी खोज या श्रेणी आज़माएँ।",
@@ -784,9 +765,8 @@ hi:{banner:"परीक्षण साइट — बिक्री के ल
  homeP:"<strong>Curator’s Vault</strong> या <strong>Handy Horology Helper</strong> में सिक्के, घड़ियाँ, टिकट, काग़ज़ी मुद्रा और कार्ड पहचानें और सूचीबद्ध करें, फिर उन्हें यहाँ बिक्री और अदला-बदली के लिए दिखाएँ।",
  homeCta:"JosspaTech.com देखें ↗",
  footHome:"JosspaTech.com — संग्रहकर्ता ऐप ↗", footApps:"हमारे ऐप के बारे में जानने के लिए यहाँ क्लिक करें",
- footSample:"<strong>परीक्षण साइट — नमूना पोस्टिंग।</strong> सभी विक्रेता, पोस्टिंग, मूल्य, अनुमान और प्रतिक्रिया नमूना डेटा हैं, दिखाया गया कुछ भी बिक्री के लिए नहीं है, और वस्तु छवियाँ बनाए गए स्थानधारक हैं, तस्वीरें नहीं।",
+ footSample:"<strong>परीक्षण साइट — नमूना पोस्टिंग।</strong> सभी विक्रेता, पोस्टिंग, मूल्य और प्रतिक्रिया नमूना डेटा हैं, दिखाया गया कुछ भी बिक्री के लिए नहीं है, और वस्तु छवियाँ बनाए गए स्थानधारक हैं, तस्वीरें नहीं।",
  about:"इस वस्तु के बारे में", ownerDetails:"मालिक से विवरण", sampleImg:"नमूना स्थानधारक छवि।",
- estDisclaimer:"केवल अनुमानित सीमा — मूल्य की गारंटी नहीं।",
  getApp:"बातचीत के लिए {app} पाएँ",
  contactSample:"<strong>केवल नमूना।</strong> इस झलक में संपर्क उपलब्ध नहीं है — सदस्य JosspaTech ऐप में एक-दूसरे से संपर्क करते हैं।",
  listedBy:"Curator’s Vault या Handy Horology Helper के सदस्य द्वारा सूचीबद्ध। अपना संग्रह पहचानें और सूचीबद्ध करें: ",
@@ -797,8 +777,8 @@ hi:{banner:"परीक्षण साइट — बिक्री के ल
  histMember:"सदस्य वर्ष", histExchanges:"कुल लेन-देन",
  histRated:"पिछले 12 महीनों में रेट किए गए लेन-देन", histPostings:"इस बोर्ड पर नमूना पोस्टिंग",
  startMuseum:"अपना संग्रह संग्रहालय शुरू करें: ",
- closeItem:"विवरण बंद करें", closeSeller:"प्रतिष्ठा बंद करें",
- breakdownFor:"{name} की प्रतिष्ठा",
+ closeItem:"विवरण बंद करें", closeSeller:"विक्रेता प्रतिष्ठा बंद करें",
+ breakdownFor:"{handle} की विक्रेता प्रतिष्ठा",
  cat_described:"वस्तु विवरण अनुसार", cat_packaging:"पैकिंग", cat_shipping:"भेजने की गति",
  cat_communication:"संचार", cat_completed:"समझौते अनुसार पूर्ण",
  countries:{"United States":"संयुक्त राज्य","Canada":"कनाडा","India":"भारत","Mexico":"मेक्सिको","Germany":"जर्मनी","France":"फ़्रांस","Italy":"इटली","Brazil":"ब्राज़ील","China":"चीन","Spain":"स्पेन"}},
@@ -812,7 +792,7 @@ zh:{banner:"测试站点 — 不出售 — 仅为样品",
  adCta:"在 JosspaTech.com 获取应用 ↗", adNote:"使用我们的应用在此列出您的物品。",
  navList:"列出您的物品", navGallery:"样品画廊",
  kicker:"即将为收藏家推出", listTitle:"使用我们的应用在此列出您的物品",
- listSub:"<strong>Curator’s Vault</strong> 和 <strong>Handy Horology Helper</strong> 的会员将在此展示出售和交换的物品——硬币、手表、邮票、纸币和卡片，每件都附有卖家的评分记录，供所有人查看。这些<strong>仅为样品，不出售</strong>，画廊正在筹备中。",
+ listSub:"<strong>Curator’s Vault</strong> 和 <strong>Handy Horology Helper</strong> 的会员将在此展示出售和交换的物品——硬币、手表、邮票、纸币和卡片，每件都附有卖家的评分记录，供所有人查看，卖家姓名保持隐藏。这些<strong>仅为样品，不出售</strong>，画廊正在筹备中。",
  step1t:"在应用中编目", step1:"识别您的物品，并保存在您自己的收藏博物馆中。",
  step2t:"在此展示", step2:"把您想出售或交换的藏品展示给各地的收藏家。",
  step3t:"会员之间交易", step3:"感兴趣的会员通过应用联系您，附带评分，使用您自己的语言。",
@@ -823,13 +803,13 @@ zh:{banner:"测试站点 — 不出售 — 仅为样品",
  sortLabel:"排序方式", sortStanding:"卖家信誉", sortRecent:"最近发布",
  sortAsc:"要价从低到高", sortDesc:"要价从高到低",
  cat_All:"全部", cat_Coins:"硬币", cat_Watches:"手表", cat_Stamps:"邮票", cat_PaperMoney:"纸币", cat_Cards:"卡片",
- ownerAsks:"样品要价", tradeOnly:"仅交换", estimated:"估价", estRange:"估计范围",
+ ownerAsks:"样品要价", tradeOnly:"仅交换",
  sampleOnly:"不出售 — 仅为样品",
  posted:"{n} {unit}前发布", day:"天", days:"天",
  listedIn:"发布于", speaks:"使用语言",
- often:"经常被提及", tap:"点击查看信誉详情 ›", view:"查看物品",
+ tap:"点击查看卖家信誉详情 ›", sellerRating:"卖家评分", nameHidden:"姓名已隐藏", ratingNote:"评分反映与该卖家的过往交易，并不保证物品为真品。", view:"查看物品",
  newMember:"新会员", exchanges:"次交易", memberSince:"会员始于", positive:"{p}% 好评",
- rated:"评分 {s} / 5 星", noStars:"尚无星级评分——新会员",
+ rated:"卖家评分：{s} / 5 星", noStars:"尚无卖家星级评分——新会员",
  results:"{n} 条样品帖子", resultsOne:"1 条样品帖子", resultsIn:"（{cat}）",
  sortedBy:" · 按卖家信誉排序", allSample:" · 全部为样品数据",
  noMatch:"没有匹配的样品帖子。", noMatchSub:"请尝试其他搜索或类别。",
@@ -837,9 +817,8 @@ zh:{banner:"测试站点 — 不出售 — 仅为样品",
  homeP:"在 <strong>Curator’s Vault</strong> 或 <strong>Handy Horology Helper</strong> 中识别并编目硬币、手表、邮票、纸币和卡片，然后在此展示出售和交换。",
  homeCta:"访问 JosspaTech.com ↗",
  footHome:"JosspaTech.com — 收藏家应用 ↗", footApps:"点击此处了解我们的应用",
- footSample:"<strong>测试站点——样品帖子。</strong>所有卖家、帖子、价格、估价和反馈均为样品数据，所示物品均不出售，物品图片为绘制的占位图，并非照片。",
+ footSample:"<strong>测试站点——样品帖子。</strong>所有卖家、帖子、价格和反馈均为样品数据，所示物品均不出售，物品图片为绘制的占位图，并非照片。",
  about:"关于此物品", ownerDetails:"所有者提供的详情", sampleImg:"样品占位图片。",
- estDisclaimer:"仅为估计范围——不保证价值。",
  getApp:"获取 {app} 以互动",
  contactSample:"<strong>仅为样品。</strong>此预览中无法联系——会员在 JosspaTech 应用中互相联系。",
  listedBy:"由 Curator’s Vault 或 Handy Horology Helper 会员发布。在此识别并编目您的收藏：",
@@ -850,8 +829,8 @@ zh:{banner:"测试站点 — 不出售 — 仅为样品",
  histMember:"会员始于", histExchanges:"总交易次数",
  histRated:"过去 12 个月已评分交易", histPostings:"本版样品帖子",
  startMuseum:"在此创建您的收藏博物馆：",
- closeItem:"关闭物品详情", closeSeller:"关闭信誉详情",
- breakdownFor:"{name} 的信誉详情",
+ closeItem:"关闭物品详情", closeSeller:"关闭卖家信誉详情",
+ breakdownFor:"{handle} 的卖家信誉详情",
  cat_described:"物品与描述相符", cat_packaging:"包装", cat_shipping:"发货速度",
  cat_communication:"沟通", cat_completed:"按约定完成",
  countries:{"United States":"美国","Canada":"加拿大","India":"印度","Mexico":"墨西哥","Germany":"德国","France":"法国","Italy":"意大利","Brazil":"巴西","China":"中国","Spain":"西班牙"}},
@@ -865,7 +844,7 @@ fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
  adCta:"Obtenez les applications sur JosspaTech.com ↗", adNote:"Publiez vos articles ici avec nos applications.",
  navList:"Publiez vos articles", navGallery:"Galerie d’exemples",
  kicker:"Bientôt pour les collectionneurs", listTitle:"Publiez vos articles ici avec nos applications",
- listSub:"Les membres de <strong>Curator’s Vault</strong> et de <strong>Handy Horology Helper</strong> afficheront ici leurs articles à la vente et à l’échange — pièces, montres, timbres, billets et cartes, chacun avec l’historique d’évaluation du vendeur visible par tous. Ce sont <strong>des articles d’exemple uniquement — pas à vendre</strong> — pendant que la galerie se met en place.",
+ listSub:"Les membres de <strong>Curator’s Vault</strong> et de <strong>Handy Horology Helper</strong> afficheront ici leurs articles à la vente et à l’échange — pièces, montres, timbres, billets et cartes, chacun avec l’historique d’évaluation du vendeur visible par tous et le nom du vendeur masqué. Ce sont <strong>des articles d’exemple uniquement — pas à vendre</strong> — pendant que la galerie se met en place.",
  step1t:"Cataloguez dans l’application", step1:"Identifiez votre article et conservez-le dans votre propre musée de collection.",
  step2t:"Affichez-le ici", step2:"Présentez les pièces à vendre ou à échanger aux collectionneurs de partout.",
  step3t:"Traitez de membre à membre", step3:"Les membres intéressés vous contactent via l’application, évaluations à l’appui, dans votre langue.",
@@ -876,13 +855,13 @@ fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
  sortLabel:"Trier par", sortStanding:"Réputation du vendeur", sortRecent:"Récemment publiés",
  sortAsc:"Prix demandé, croissant", sortDesc:"Prix demandé, décroissant",
  cat_All:"Tout", cat_Coins:"Pièces", cat_Watches:"Montres", cat_Stamps:"Timbres", cat_PaperMoney:"Billets", cat_Cards:"Cartes",
- ownerAsks:"Prix d’exemple", tradeOnly:"Échange uniquement", estimated:"Estimation", estRange:"fourchette estimée",
+ ownerAsks:"Prix d’exemple", tradeOnly:"Échange uniquement",
  sampleOnly:"Pas à vendre — article d’exemple uniquement",
  posted:"Publié il y a {n} {unit}", day:"jour", days:"jours",
  listedIn:"Publié en", speaks:"communique en",
- often:"Souvent mentionné", tap:"Touchez pour la réputation ›", view:"Voir l’article",
+ tap:"Touchez pour la réputation du vendeur ›", sellerRating:"Évaluation du vendeur", nameHidden:"nom masqué", ratingNote:"Les évaluations reflètent les échanges passés avec ce vendeur — elles ne garantissent pas l’authenticité d’un article.", view:"Voir l’article",
  newMember:"Nouveau membre", exchanges:"échanges", memberSince:"membre depuis", positive:"{p} % positif",
- rated:"Noté {s} sur 5 étoiles", noStars:"Pas encore d’étoiles — nouveau membre",
+ rated:"Évaluation du vendeur : {s} sur 5 étoiles", noStars:"Pas encore d’évaluation du vendeur — nouveau membre",
  results:"{n} annonces d’exemple", resultsOne:"1 annonce d’exemple", resultsIn:" en {cat}",
  sortedBy:" · trié par réputation du vendeur", allSample:" · données d’exemple",
  noMatch:"Aucune annonce d’exemple ne correspond.", noMatchSub:"Essayez une autre recherche ou catégorie.",
@@ -890,9 +869,8 @@ fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
  homeP:"Identifiez et cataloguez pièces, montres, timbres, billets et cartes dans <strong>Curator’s Vault</strong> ou <strong>Handy Horology Helper</strong>, puis affichez-les ici à la vente et à l’échange.",
  homeCta:"Visitez JosspaTech.com ↗",
  footHome:"JosspaTech.com — applications pour collectionneurs ↗", footApps:"Pour découvrir nos applications, cliquez ici",
- footSample:"<strong>Site de test — annonces d’exemple.</strong> Tous les vendeurs, annonces, prix, estimations et avis sont des données d’exemple, rien n’est à vendre, et les images sont des dessins, pas des photographies.",
+ footSample:"<strong>Site de test — annonces d’exemple.</strong> Tous les vendeurs, annonces, prix et avis sont des données d’exemple, rien n’est à vendre, et les images sont des dessins, pas des photographies.",
  about:"À propos de cet article", ownerDetails:"Détails du propriétaire", sampleImg:"Image d’exemple.",
- estDisclaimer:"Fourchette estimée uniquement — aucune garantie de valeur.",
  getApp:"Obtenez {app} pour interagir",
  contactSample:"<strong>Exemple uniquement.</strong> Le contact n’est pas disponible dans cet aperçu — les membres se contactent dans l’application JosspaTech.",
  listedBy:"Publié par un membre de Curator’s Vault ou Handy Horology Helper. Identifiez et cataloguez votre collection sur ",
@@ -903,8 +881,8 @@ fr:{banner:"SITE DE TEST — Pas à vendre — articles d’exemple uniquement",
  histMember:"Membre depuis", histExchanges:"Échanges, total",
  histRated:"Échanges notés, 12 derniers mois", histPostings:"Annonces d’exemple ici",
  startMuseum:"Créez votre musée de collection sur ",
- closeItem:"Fermer les détails", closeSeller:"Fermer la réputation",
- breakdownFor:"Réputation de {name}",
+ closeItem:"Fermer les détails", closeSeller:"Fermer la réputation du vendeur",
+ breakdownFor:"Réputation du vendeur {handle}",
  cat_described:"Article conforme à la description", cat_packaging:"Emballage", cat_shipping:"Vitesse d’envoi",
  cat_communication:"Communication", cat_completed:"Terminé comme convenu",
  countries:{"United States":"États-Unis","Canada":"Canada","India":"Inde","Mexico":"Mexique","Germany":"Allemagne","France":"France","Italy":"Italie","Brazil":"Brésil","China":"Chine","Spain":"Espagne"}},
@@ -918,7 +896,7 @@ it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
  adCta:"Scarica le app su JosspaTech.com ↗", adNote:"Pubblica i tuoi articoli qui con le nostre app.",
  navList:"Pubblica i tuoi articoli", navGallery:"Galleria di esempio",
  kicker:"In arrivo per i collezionisti", listTitle:"Pubblica i tuoi articoli qui con le nostre app",
- listSub:"I membri di <strong>Curator’s Vault</strong> e <strong>Handy Horology Helper</strong> mostreranno qui i loro articoli in vendita e in scambio — monete, orologi, francobolli, banconote e carte, ciascuno con lo storico delle valutazioni del venditore visibile a tutti. Questi sono <strong>solo articoli di esempio — non in vendita</strong> — mentre la galleria prende il via.",
+ listSub:"I membri di <strong>Curator’s Vault</strong> e <strong>Handy Horology Helper</strong> mostreranno qui i loro articoli in vendita e in scambio — monete, orologi, francobolli, banconote e carte, ciascuno con lo storico delle valutazioni del venditore visibile a tutti e il nome del venditore nascosto. Questi sono <strong>solo articoli di esempio — non in vendita</strong> — mentre la galleria prende il via.",
  step1t:"Cataloga nell’app", step1:"Identifica il tuo articolo e conservalo nel tuo museo personale.",
  step2t:"Mostralo qui", step2:"Metti i pezzi da vendere o scambiare davanti a collezionisti ovunque.",
  step3t:"Tratta da membro a membro", step3:"I membri interessati ti contattano tramite l’app, con le valutazioni, nella tua lingua.",
@@ -929,13 +907,13 @@ it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
  sortLabel:"Ordina per", sortStanding:"Reputazione del venditore", sortRecent:"Pubblicati di recente",
  sortAsc:"Prezzo richiesto, crescente", sortDesc:"Prezzo richiesto, decrescente",
  cat_All:"Tutto", cat_Coins:"Monete", cat_Watches:"Orologi", cat_Stamps:"Francobolli", cat_PaperMoney:"Banconote", cat_Cards:"Carte",
- ownerAsks:"Prezzo di esempio", tradeOnly:"Solo scambio", estimated:"Stima", estRange:"intervallo stimato",
+ ownerAsks:"Prezzo di esempio", tradeOnly:"Solo scambio",
  sampleOnly:"Non in vendita — solo articolo di esempio",
  posted:"Pubblicato {n} {unit} fa", day:"giorno", days:"giorni",
  listedIn:"Pubblicato in", speaks:"comunica in",
- often:"Spesso menzionato", tap:"Tocca per la reputazione ›", view:"Vedi articolo",
+ tap:"Tocca per la reputazione del venditore ›", sellerRating:"Valutazione del venditore", nameHidden:"nome nascosto", ratingNote:"Le valutazioni riflettono gli scambi passati con questo venditore, non garantiscono che un articolo sia autentico.", view:"Vedi articolo",
  newMember:"Nuovo membro", exchanges:"scambi", memberSince:"membro dal", positive:"{p}% positivo",
- rated:"Valutato {s} su 5 stelle", noStars:"Ancora nessuna stella — nuovo membro",
+ rated:"Valutazione del venditore: {s} su 5 stelle", noStars:"Ancora nessuna valutazione del venditore — nuovo membro",
  results:"{n} annunci di esempio", resultsOne:"1 annuncio di esempio", resultsIn:" in {cat}",
  sortedBy:" · ordinato per reputazione del venditore", allSample:" · tutti dati di esempio",
  noMatch:"Nessun annuncio di esempio corrisponde.", noMatchSub:"Prova un’altra ricerca o categoria.",
@@ -943,9 +921,8 @@ it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
  homeP:"Identifica e cataloga monete, orologi, francobolli, banconote e carte in <strong>Curator’s Vault</strong> o <strong>Handy Horology Helper</strong>, poi mostrali qui in vendita e in scambio.",
  homeCta:"Visita JosspaTech.com ↗",
  footHome:"JosspaTech.com — app per collezionisti ↗", footApps:"Per conoscere le nostre app, clicca qui",
- footSample:"<strong>Sito di prova — annunci di esempio.</strong> Tutti i venditori, annunci, prezzi, stime e recensioni sono dati di esempio, nulla di quanto mostrato è in vendita, e le immagini sono disegni, non fotografie.",
+ footSample:"<strong>Sito di prova — annunci di esempio.</strong> Tutti i venditori, annunci, prezzi e recensioni sono dati di esempio, nulla di quanto mostrato è in vendita, e le immagini sono disegni, non fotografie.",
  about:"Informazioni su questo articolo", ownerDetails:"Dettagli del proprietario", sampleImg:"Immagine di esempio.",
- estDisclaimer:"Solo un intervallo stimato — nessuna garanzia di valore.",
  getApp:"Scarica {app} per interagire",
  contactSample:"<strong>Solo esempio.</strong> Il contatto non è disponibile in questa anteprima — i membri si contattano nell’app JosspaTech.",
  listedBy:"Pubblicato da un membro di Curator’s Vault o Handy Horology Helper. Identifica e cataloga la tua collezione su ",
@@ -956,8 +933,8 @@ it:{banner:"SITO DI PROVA — Non in vendita — solo articoli di esempio",
  histMember:"Membro dal", histExchanges:"Scambi, totale",
  histRated:"Scambi valutati, ultimi 12 mesi", histPostings:"Annunci di esempio qui",
  startMuseum:"Crea il tuo museo personale su ",
- closeItem:"Chiudi dettagli", closeSeller:"Chiudi reputazione",
- breakdownFor:"Reputazione di {name}",
+ closeItem:"Chiudi dettagli", closeSeller:"Chiudi reputazione del venditore",
+ breakdownFor:"Reputazione del venditore {handle}",
  cat_described:"Articolo come descritto", cat_packaging:"Imballaggio", cat_shipping:"Velocità di spedizione",
  cat_communication:"Comunicazione", cat_completed:"Completato come concordato",
  countries:{"United States":"Stati Uniti","Canada":"Canada","India":"India","Mexico":"Messico","Germany":"Germania","France":"Francia","Italy":"Italia","Brazil":"Brasile","China":"Cina","Spain":"Spagna"}},
@@ -971,7 +948,7 @@ pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
  adCta:"Baixe os aplicativos em JosspaTech.com ↗", adNote:"Publique seus itens aqui com nossos aplicativos.",
  navList:"Publique seus itens", navGallery:"Galeria de amostra",
  kicker:"Em breve para colecionadores", listTitle:"Publique seus itens aqui com nossos aplicativos",
- listSub:"Membros do <strong>Curator’s Vault</strong> e do <strong>Handy Horology Helper</strong> exibirão aqui seus itens para venda e troca — moedas, relógios, selos, cédulas e cartas, cada um com o histórico de avaliações do vendedor à vista de todos. Estes são <strong>apenas itens de amostra — não estão à venda</strong> — enquanto a galeria começa.",
+ listSub:"Membros do <strong>Curator’s Vault</strong> e do <strong>Handy Horology Helper</strong> exibirão aqui seus itens para venda e troca — moedas, relógios, selos, cédulas e cartas, cada um com o histórico de avaliações do vendedor à vista de todos e o nome do vendedor oculto. Estes são <strong>apenas itens de amostra — não estão à venda</strong> — enquanto a galeria começa.",
  step1t:"Catalogue no aplicativo", step1:"Identifique seu item e guarde-o em seu próprio museu de coleção.",
  step2t:"Exiba aqui", step2:"Coloque as peças que quer vender ou trocar diante de colecionadores em toda parte.",
  step3t:"Negocie de membro para membro", step3:"Membros interessados entram em contato pelo aplicativo, com avaliações, no seu idioma.",
@@ -982,13 +959,13 @@ pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
  sortLabel:"Ordenar por", sortStanding:"Reputação do vendedor", sortRecent:"Publicados recentemente",
  sortAsc:"Preço pedido, do menor ao maior", sortDesc:"Preço pedido, do maior ao menor",
  cat_All:"Tudo", cat_Coins:"Moedas", cat_Watches:"Relógios", cat_Stamps:"Selos", cat_PaperMoney:"Cédulas", cat_Cards:"Cartas",
- ownerAsks:"Preço de amostra", tradeOnly:"Somente troca", estimated:"Estimado", estRange:"faixa estimada",
+ ownerAsks:"Preço de amostra", tradeOnly:"Somente troca",
  sampleOnly:"Não está à venda — apenas item de amostra",
  posted:"Publicado há {n} {unit}", day:"dia", days:"dias",
  listedIn:"Publicado em", speaks:"comunica-se em",
- often:"Frequentemente mencionado", tap:"Toque para ver a reputação ›", view:"Ver item",
+ tap:"Toque para ver a reputação do vendedor ›", sellerRating:"Avaliação do vendedor", nameHidden:"nome oculto", ratingNote:"As avaliações refletem trocas anteriores com este vendedor — não garantem que um item seja autêntico.", view:"Ver item",
  newMember:"Novo membro", exchanges:"trocas", memberSince:"membro desde", positive:"{p}% positivo",
- rated:"Avaliado com {s} de 5 estrelas", noStars:"Ainda sem estrelas — novo membro",
+ rated:"Avaliação do vendedor: {s} de 5 estrelas", noStars:"Ainda sem avaliação do vendedor — novo membro",
  results:"{n} anúncios de amostra", resultsOne:"1 anúncio de amostra", resultsIn:" em {cat}",
  sortedBy:" · ordenado por reputação do vendedor", allSample:" · todos dados de amostra",
  noMatch:"Nenhum anúncio de amostra corresponde.", noMatchSub:"Tente outra busca ou categoria.",
@@ -996,9 +973,8 @@ pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
  homeP:"Identifique e catalogue moedas, relógios, selos, cédulas e cartas no <strong>Curator’s Vault</strong> ou no <strong>Handy Horology Helper</strong> e exiba-os aqui para venda e troca.",
  homeCta:"Visite JosspaTech.com ↗",
  footHome:"JosspaTech.com — aplicativos para colecionadores ↗", footApps:"Para conhecer nossos aplicativos, clique aqui",
- footSample:"<strong>Site de teste — anúncios de amostra.</strong> Todos os vendedores, anúncios, preços, estimativas e avaliações são dados de amostra, nada do que é mostrado está à venda, e as imagens são desenhos, não fotografias.",
+ footSample:"<strong>Site de teste — anúncios de amostra.</strong> Todos os vendedores, anúncios, preços e avaliações são dados de amostra, nada do que é mostrado está à venda, e as imagens são desenhos, não fotografias.",
  about:"Sobre este item", ownerDetails:"Detalhes do proprietário", sampleImg:"Imagem de amostra.",
- estDisclaimer:"Apenas uma faixa estimada — sem garantia de valor.",
  getApp:"Baixe {app} para interagir",
  contactSample:"<strong>Apenas amostra.</strong> O contato não está disponível nesta prévia — os membros se contatam no aplicativo JosspaTech.",
  listedBy:"Publicado por um membro do Curator’s Vault ou Handy Horology Helper. Identifique e catalogue sua coleção em ",
@@ -1009,8 +985,8 @@ pt:{banner:"SITE DE TESTE — Não está à venda — apenas itens de amostra",
  histMember:"Membro desde", histExchanges:"Trocas, total",
  histRated:"Trocas avaliadas, últimos 12 meses", histPostings:"Anúncios de amostra aqui",
  startMuseum:"Crie seu museu de coleção em ",
- closeItem:"Fechar detalhes", closeSeller:"Fechar reputação",
- breakdownFor:"Reputação de {name}",
+ closeItem:"Fechar detalhes", closeSeller:"Fechar reputação do vendedor",
+ breakdownFor:"Reputação do vendedor {handle}",
  cat_described:"Item conforme descrito", cat_packaging:"Embalagem", cat_shipping:"Velocidade de envio",
  cat_communication:"Comunicação", cat_completed:"Concluído como combinado",
  countries:{"United States":"Estados Unidos","Canada":"Canadá","India":"Índia","Mexico":"México","Germany":"Alemanha","France":"França","Italy":"Itália","Brazil":"Brasil","China":"China","Spain":"Espanha"}},
@@ -1024,7 +1000,7 @@ de:{banner:"TESTSEITE — Nicht zu verkaufen — nur Beispielartikel",
  adCta:"Apps auf JosspaTech.com holen ↗", adNote:"Stellen Sie Ihre Artikel hier mit unseren Apps ein.",
  navList:"Artikel einstellen", navGallery:"Beispiel-Galerie",
  kicker:"Demnächst für Sammler", listTitle:"Stellen Sie Ihre Artikel hier mit unseren Apps ein",
- listSub:"Mitglieder von <strong>Curator’s Vault</strong> und <strong>Handy Horology Helper</strong> werden hier ihre Artikel zum Verkauf und Tausch zeigen — Münzen, Uhren, Briefmarken, Banknoten und Karten, jeder mit der Bewertungsbilanz des Verkäufers für alle sichtbar. Dies sind <strong>nur Beispielartikel — nicht zu verkaufen</strong> — während die Galerie anläuft.",
+ listSub:"Mitglieder von <strong>Curator’s Vault</strong> und <strong>Handy Horology Helper</strong> werden hier ihre Artikel zum Verkauf und Tausch zeigen — Münzen, Uhren, Briefmarken, Banknoten und Karten, jeder mit der Bewertungsbilanz des Verkäufers für alle sichtbar und verborgenem Verkäufernamen. Dies sind <strong>nur Beispielartikel — nicht zu verkaufen</strong> — während die Galerie anläuft.",
  step1t:"In der App katalogisieren", step1:"Identifizieren Sie Ihren Artikel und bewahren Sie ihn in Ihrem eigenen Sammlungsmuseum.",
  step2t:"Hier zeigen", step2:"Zeigen Sie die Stücke, die Sie verkaufen oder tauschen möchten, Sammlern überall.",
  step3t:"Von Mitglied zu Mitglied", step3:"Interessierte Mitglieder erreichen Sie über die App, mit Bewertungen, in Ihrer Sprache.",
@@ -1035,13 +1011,13 @@ de:{banner:"TESTSEITE — Nicht zu verkaufen — nur Beispielartikel",
  sortLabel:"Sortieren nach", sortStanding:"Verkäufer-Ruf", sortRecent:"Zuletzt eingestellt",
  sortAsc:"Preis, aufsteigend", sortDesc:"Preis, absteigend",
  cat_All:"Alle", cat_Coins:"Münzen", cat_Watches:"Uhren", cat_Stamps:"Briefmarken", cat_PaperMoney:"Banknoten", cat_Cards:"Karten",
- ownerAsks:"Beispielpreis", tradeOnly:"Nur Tausch", estimated:"Geschätzt", estRange:"geschätzte Spanne",
+ ownerAsks:"Beispielpreis", tradeOnly:"Nur Tausch",
  sampleOnly:"Nicht zu verkaufen — nur Beispielartikel",
  posted:"Vor {n} {unit} eingestellt", day:"Tag", days:"Tagen",
  listedIn:"Eingestellt in", speaks:"kommuniziert auf",
- often:"Oft erwähnt", tap:"Tippen für Ruf-Details ›", view:"Artikel ansehen",
+ tap:"Tippen für Verkäufer-Reputation ›", sellerRating:"Verkäuferbewertung", nameHidden:"Name verborgen", ratingNote:"Bewertungen spiegeln frühere Geschäfte mit diesem Verkäufer wider — sie garantieren nicht, dass ein Artikel echt ist.", view:"Artikel ansehen",
  newMember:"Neues Mitglied", exchanges:"Tauschgeschäfte", memberSince:"Mitglied seit", positive:"{p} % positiv",
- rated:"Mit {s} von 5 Sternen bewertet", noStars:"Noch keine Sterne — neues Mitglied",
+ rated:"Verkäuferbewertung: {s} von 5 Sternen", noStars:"Noch keine Verkäuferbewertung — neues Mitglied",
  results:"{n} Beispielanzeigen", resultsOne:"1 Beispielanzeige", resultsIn:" in {cat}",
  sortedBy:" · nach Verkäufer-Ruf sortiert", allSample:" · alle Beispieldaten",
  noMatch:"Keine Beispielanzeige passt.", noMatchSub:"Versuchen Sie eine andere Suche oder Kategorie.",
@@ -1049,21 +1025,20 @@ de:{banner:"TESTSEITE — Nicht zu verkaufen — nur Beispielartikel",
  homeP:"Identifizieren und katalogisieren Sie Münzen, Uhren, Briefmarken, Banknoten und Karten in <strong>Curator’s Vault</strong> oder <strong>Handy Horology Helper</strong> und zeigen Sie sie hier zum Verkauf und Tausch.",
  homeCta:"JosspaTech.com besuchen ↗",
  footHome:"JosspaTech.com — Sammler-Apps ↗", footApps:"Klicken Sie hier, um unsere Apps kennenzulernen",
- footSample:"<strong>Testseite — Beispielanzeigen.</strong> Alle Verkäufer, Anzeigen, Preise, Schätzungen und Bewertungen sind Beispieldaten, nichts Gezeigtes steht zum Verkauf, und die Bilder sind gezeichnete Platzhalter, keine Fotos.",
+ footSample:"<strong>Testseite — Beispielanzeigen.</strong> Alle Verkäufer, Anzeigen, Preise und Bewertungen sind Beispieldaten, nichts Gezeigtes steht zum Verkauf, und die Bilder sind gezeichnete Platzhalter, keine Fotos.",
  about:"Über diesen Artikel", ownerDetails:"Details vom Eigentümer", sampleImg:"Beispiel-Platzhalterbild.",
- estDisclaimer:"Nur geschätzte Spanne — keine Wertgarantie.",
  getApp:"{app} holen, um zu interagieren",
  contactSample:"<strong>Nur Beispiel.</strong> Kontakt ist in dieser Vorschau nicht möglich — Mitglieder kontaktieren einander in der JosspaTech-App.",
  listedBy:"Eingestellt von einem Mitglied von Curator’s Vault oder Handy Horology Helper. Identifizieren und katalogisieren Sie Ihre Sammlung auf ",
- reputation:"Verkäufer-Ruf", last12:"Letzte 12 Monate", byCat:"Nach Kategorie", history:"Verlauf",
+ reputation:"Verkäufer-Reputation", last12:"Letzte 12 Monate", byCat:"Nach Kategorie", history:"Verlauf",
  trend:"Aktueller Trend — letzte {n} Bewertungen, älteste bis neueste",
  statPos:"Positiv", statNeu:"Neutral", statNeg:"Negativ", statPct:"% positiv",
  posMentions:"positive Erwähnungen", negWord:"negativ",
  histMember:"Mitglied seit", histExchanges:"Tauschgeschäfte gesamt",
  histRated:"Bewertete Geschäfte, letzte 12 Monate", histPostings:"Beispielanzeigen hier",
  startMuseum:"Starten Sie Ihr Sammlungsmuseum auf ",
- closeItem:"Details schließen", closeSeller:"Ruf schließen",
- breakdownFor:"Ruf von {name}",
+ closeItem:"Details schließen", closeSeller:"Verkäufer-Reputation schließen",
+ breakdownFor:"Verkäufer-Reputation von {handle}",
  cat_described:"Artikel wie beschrieben", cat_packaging:"Verpackung", cat_shipping:"Versandgeschwindigkeit",
  cat_communication:"Kommunikation", cat_completed:"Wie vereinbart abgeschlossen",
  countries:{"United States":"Vereinigte Staaten","Canada":"Kanada","India":"Indien","Mexico":"Mexiko","Germany":"Deutschland","France":"Frankreich","Italy":"Italien","Brazil":"Brasilien","China":"China","Spain":"Spanien"}}
@@ -1130,20 +1105,19 @@ function starsHTML(s){
   }
   var score=(p/20).toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
   return '<span class="stars" role="img" aria-label="'+esc(tf("rated",{s:score}))+'">'+glyphs+
-    '<span class="stars-fill" style="width:'+p+'%">'+glyphs+'</span></span>'+
-    '<span class="stars-num" aria-hidden="true">'+score+'</span>';
+    '<span class="stars-fill" style="width:'+p+'%">'+glyphs+'</span></span>';
 }
 
-function sellerLineHTML(s){
+function sellerLineHTML(s,compact){
   var p=pctOf(s);
   var pctPart = p===null
     ? '<span class="pct warn">'+esc(t("newMember"))+'</span>'
     : '<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+esc(tf("positive",{p:p}))+'</span>';
-  var oftenCls = s.oftenKind==="flag" ? "often flag" : s.oftenKind==="care" ? "often care" : "often";
-  return '<span class="seller-name-row"><span class="seller-name">'+esc(s.name)+'</span>'+starsHTML(s)+'</span>'+
-    '<span class="seller-line">'+pctPart+' · '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</span>'+
-    '<span class="'+oftenCls+'">'+esc(t("often"))+': '+esc(s.often)+'</span>'+
-    '<span class="tap-hint">'+esc(t("tap"))+'</span>';
+  return '<span class="seller-name-row"><span class="seller-handle">'+esc(s.handle)+'</span>'+
+    '<span class="name-hidden">· '+esc(t("nameHidden"))+'</span></span>'+
+    '<span class="seller-line"><span class="seller-rating-label">'+esc(t("sellerRating"))+':</span>'+starsHTML(s)+pctPart+
+    '<span>· '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</span></span>'+
+    (compact ? '' : '<span class="tap-hint">'+esc(t("tap"))+'</span>');
 }
 
 /* Drawn placeholder visuals (sample images, not photographs) */
@@ -1229,7 +1203,7 @@ function visibleItems(){
     var s=SELLERS[it.seller];
     var hay=(it.title+" "+it.cat+" "+catLabel(it.cat)+" "+it.facts.join(" ")+" "+
       includedExtras(it).map(function(x){return x[0]+" "+x[2]}).join(" ")+
-      " "+it.location+" "+s.name+" "+s.often+" "+s.country+" "+countryLabel(s.country)+" "+s.lang).toLowerCase();
+      " "+it.location+" "+s.handle+" "+s.country+" "+countryLabel(s.country)+" "+s.lang).toLowerCase();
     return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
   });
   list.sort(function(a,b){
@@ -1254,19 +1228,12 @@ function cardHTML(it){
   var s=SELLERS[it.seller];
   return '<article class="card">'+
     '<div class="visual">'+visualSVG(it,it.id)+
-      '<span class="sample-tag">SAMPLE</span><span class="intent-tag">'+esc(intentLabel(it.intent))+'</span>'+
-      '<span class="origin-tag">'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+'</span></div>'+
+      '<span class="sample-tag">SAMPLE</span></div>'+
     '<div class="card-body">'+
-      '<p class="cat-line">'+esc(catLabel(it.cat))+'</p>'+
       '<h2>'+esc(it.title)+'</h2>'+
-      '<ul class="facts">'+it.facts.map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul>'+
-      '<div class="money">'+askingHTML(it)+
-        '<div class="estimate">'+esc(t("estimated"))+' <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br><span class="small">'+esc(t("estRange"))+'</span></div></div>'+
+      '<div class="money">'+askingHTML(it)+'</div>'+
       '<p style="margin:0;font-weight:800;color:var(--red);font-size:.92rem">'+esc(t("sampleOnly"))+'</p>'+
-      (it.disagree?'<p class="disagree" style="margin:0;font-size:.92rem">'+esc(it.ownerAs)+'</p>':"")+
-      '<p class="meta-line"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+' ('+esc(it.location)+')</span>'+
-      '<span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span><span>'+esc(postedLabel(it.posted))+'</span></p>'+
-      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{name:s.name}))+'">'+sellerLineHTML(s)+'</button>'+
+      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{handle:s.handle}))+'">'+sellerLineHTML(s,true)+'</button>'+
       '<div class="card-actions"><button type="button" class="btn" data-item="'+it.id+'">'+esc(t("view"))+'</button></div>'+
     '</div></article>';
 }
@@ -1301,9 +1268,7 @@ function openItem(id){
     '<div class="detail-grid"><div>'+
       '<div class="detail-visual">'+visualSVG(it,it.id+"d")+'</div>'+
       '<p class="small" style="margin-top:8px">'+esc(t("sampleImg"))+'</p>'+
-      '<div class="money" style="margin-top:12px">'+askingHTML(it)+
-        '<div class="estimate">'+esc(t("estimated"))+' <strong>'+money(it.est[0])+'–'+money(it.est[1])+'</strong><br>'+
-        '<span class="small">'+esc(t("estDisclaimer"))+'</span></div></div>'+
+      '<div class="money" style="margin-top:12px">'+askingHTML(it)+'</div>'+
       '<p class="meta-line" style="margin-top:12px"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+' ('+esc(it.location)+')</span>'+
       '<span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span><span>'+esc(postedLabel(it.posted))+'</span></p>'+
     '</div><div>'+
@@ -1312,7 +1277,7 @@ function openItem(id){
         (it.disagree?'<p class="disagree" style="margin-top:10px">'+esc(it.ownerAs)+'</p>':"")+'</div>'+
       (includedExtras(it).length ? '<div class="layer"><h3>'+esc(t("ownerDetails"))+'</h3>'+includedExtras(it).map(function(x){return '<p><strong>'+esc(x[0])+':</strong> '+esc(x[2])+'</p>'}).join("")+'</div>' : '')+
       (it.disagree?'<div class="flag-box t2"><h3>Mint mark not confirmed</h3><p>The mint mark isn’t readable in the photo. Ask the owner for a close-up before agreeing to a deal.</p></div>':"")+
-      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{name:s.name}))+'">'+sellerLineHTML(s)+'</button>'+
+      '<button type="button" class="seller-btn" data-seller="'+it.seller+'" aria-label="'+esc(tf("breakdownFor",{handle:s.handle}))+'">'+sellerLineHTML(s)+'</button>'+
       '<div style="display:grid;gap:10px;margin-top:14px">'+
         '<button type="button" class="btn" id="contactBtn">'+esc(tf("getApp",{app:appName}))+'</button>'+
         '<div class="notice" id="contactNotice" hidden><p>'+t("contactSample")+'</p></div>'+
@@ -1353,11 +1318,14 @@ function openSeller(key){
   }).join("");
   $("#sellerDialogIn").innerHTML=
     '<div class="dialog-head"><div><p class="cat-line">'+esc(t("reputation"))+' · SAMPLE</p>'+
-    '<h2 id="sellerDialogTitle"><span class="seller-name-row">'+esc(s.name)+starsHTML(s)+'</span></h2>'+
-    '<p class="seller-line" style="margin:6px 0 0">'+(p===null?'<span class="pct warn">'+esc(t("newMember"))+'</span>':'<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+esc(tf("positive",{p:p}))+'</span>')+
-    ' · '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</p>'+
+    '<h2 id="sellerDialogTitle"><span class="seller-name-row"><span class="seller-handle">'+esc(s.handle)+'</span>'+
+    '<span class="name-hidden">· '+esc(t("nameHidden"))+'</span></span></h2>'+
+    '<p class="seller-line" style="margin:6px 0 0"><span class="seller-rating-label">'+esc(t("sellerRating"))+':</span>'+starsHTML(s)+
+    (p===null?'<span class="pct warn">'+esc(t("newMember"))+'</span>':'<span class="pct'+(p>=98?"":p>=96?" warn":" bad")+'">'+esc(tf("positive",{p:p}))+'</span>')+
+    '<span>· '+s.exchanges+' '+esc(t("exchanges"))+' · '+esc(t("memberSince"))+' '+s.since+'</span></p>'+
+    '<p class="rating-note">'+esc(t("ratingNote"))+'</p>'+
     '<p class="meta-line" style="margin-top:4px"><span>'+esc(t("listedIn"))+': '+esc(countryLabel(s.country))+'</span><span>'+esc(t("speaks"))+' '+esc(s.lang)+'</span></p>'+
-    '<p class="often" style="margin:2px 0 0">'+esc(t("often"))+': '+esc(s.often)+'</p></div>'+
+    '</div>'+
     '<button type="button" class="close-btn" data-close aria-label="'+esc(t("closeSeller"))+'">✕</button></div>'+
     flags+
     '<h3 class="subhead">'+esc(t("last12"))+'</h3>'+
