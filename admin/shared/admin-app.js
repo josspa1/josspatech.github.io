@@ -36,15 +36,17 @@
    * _site_visits pulls have knocked free PocketHost offline (404 mid-page).
    * Hard stop at 40 pages (8k rows) so a bad call cannot keep paging forever.
    */
-  async function listAllRecords(collection, filter, fields) {
-    const pageSize = 200;
-    const maxPages = 40;
+  async function listAllRecords(collection, filter, fields, opts) {
+    const pageSize = (opts && opts.pageSize) || 200;
+    const maxPages = (opts && opts.maxPages) || 40;
+    const pauseMs = (opts && opts.pauseMs) || 0;
     let page = 1;
     const out = [];
     while (true) {
       const params = new URLSearchParams({ perPage: String(pageSize), page: String(page) });
       if (filter) params.set("filter", filter);
       if (fields) params.set("fields", fields);
+      if (opts && opts.sort) params.set("sort", opts.sort);
       const res = await pbAuth(`/api/collections/${encodeURIComponent(collection)}/records?${params}`);
       if (!res.ok) throw new Error(`List ${collection} failed (${res.status})`);
       const data = await res.json();
@@ -52,6 +54,7 @@
       if (out.length >= (data.totalItems || 0) || (data.items || []).length === 0) break;
       page++;
       if (page > maxPages) break;
+      if (pauseMs) await new Promise((r) => setTimeout(r, pauseMs));
     }
     return out;
   }

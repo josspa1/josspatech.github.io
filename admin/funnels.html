@@ -325,8 +325,8 @@
   </div>
   <script src="shared/admin-nav.js?v=cc-funnels-reconcile-20261212"></script>
   <script src="shared/admin-common.js?v=cc-funnels-reconcile-20261212"></script>
-  <script src="shared/admin-app.js?v=cc-funnels-reconcile-20261212"></script>
-  <script src="shared/funnel-counts.js?v=cc-stats-split-20261216"></script>
+  <script src="shared/admin-app.js?v=cc-job107-20261228"></script>
+  <script src="shared/funnel-counts.js?v=cc-job107-20261228"></script>
   <script>
     let fnRange = "today";
     let fnPlat = "all";
@@ -1305,10 +1305,13 @@
         } catch (_) {
           /* list may still work; use Wake database if this keeps failing */
         }
+        // The 90-day lookback holds far more than the default 8k-row cap: fetch newest first,
+        // with room for the whole lookback, so the selected window is never the part cut off.
         fnCacheRows = await listAllRecords(
           "_site_visits",
           fnListFilter(),
-          "id,page,created,session_id,referrer_host,referrer_raw,source"
+          "id,page,created,session_id,referrer_host,referrer_raw,source",
+          { sort: "-created", pageSize: 500, maxPages: 80, pauseMs: 350 }
         );
         fnRender(fnCacheRows);
       } catch (e) {

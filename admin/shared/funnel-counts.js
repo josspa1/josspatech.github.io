@@ -390,7 +390,8 @@
 
   function fcCheckoutErrorReason(event) {
     const e = String(event || "");
-    const m = e.match(/^checkout_error_[a-z0-9]+__(.+)$/i);
+    // Apps write checkout_error__<reason>; an app suffix (checkout_error_hhh__<reason>) is optional.
+    const m = e.match(/^checkout_error(?:_[a-z0-9]+)?__(.+)$/i);
     if (m) return m[1];
     if (/^checkout_error(_|$)/i.test(e)) return "(no reason)";
     return "(no reason)";
